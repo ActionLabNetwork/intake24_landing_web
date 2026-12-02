@@ -34,7 +34,7 @@ A Vue-native alternative is Nuxt with static generation. It fits a team that wan
 
 ## The monorepo `apps/portal`
 
-What it is: an Express server rendering Nunjucks pages (`index`, `features`, `validation`, `output`, `localisation`, `open-source`, `publications`, `recall`, `feedback`, `contacts`) plus per-organisation `privacy` and `terms` for `mrc-epid` and `newcastle`, with its own sitemap. Its templates were last changed in August 2024. The engineering handbook (`docs/handbook/pages/eng-architecture.md`) calls it a "respondent self-registration portal", which does not match the code.
+What it is: an Express server rendering Nunjucks pages (`index`, `features`, `validation`, `output`, `localisation`, `open-source`, `publications`, `recall`, `feedback`, `contacts`) plus per-organisation `privacy` and `terms` for `mrc-epid` and `newcastle`, with its own sitemap. Its page templates have not changed since August 2024, though its build tooling is still maintained (recent tsdown bundling, Vitest and `.env` loading commits), so it remains part of the monorepo build. The case for retiring it rests on what it serves, not on neglect. The engineering handbook (`docs/handbook/pages/eng-architecture.md`) calls it a "respondent self-registration portal", which does not match the code.
 
 Why it should be retired from the Action Lab deployment:
 - It is a second marketing site with older figures (for example the UK-only "over 2800 foods" stated as if global) and a different look, so it competes with intake24.app and intake24.org for the same searches.

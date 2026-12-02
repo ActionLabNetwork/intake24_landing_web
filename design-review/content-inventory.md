@@ -52,7 +52,7 @@ Section order on the page: region banner, hero, "What is Intake24?" with video, 
 | `step-1.png` to `step-5.png` | Redrawn survey screens: meal list with time picker, food search, banana portion choice, "Who you eat with" and supplements, final review | The most product-specific images on the site. All alt "Product image" |
 | `intake-impacts-logos.png` | Food Standards Scotland, Food Standards Agency, Australian Bureau of Statistics, Food Standards Australia New Zealand, Office for Health Improvement and Disparities, NoHoW, NYU Abu Dhabi | Renders at 0×0 px on the live site at both widths, so the "Impact" section shows an empty gap under "government national surveys:". One flattened PNG, alt "Intake24's Impact Logo"; the FSANZ mark is near-illegible at this size. Logo use needs each organisation's permission confirmed |
 | `flags-image.png` | Row of country flags | One PNG, alt "Flags image"; screen readers get no country names |
-| `testimonial-1/2/3.svg` | Participant quote cards as images | Quote text is inside the SVG, so it is unreadable to screen readers and search engines |
+| `testimonial-1/2/3.png` | Participant survey charts as raster images (imported by `BaseCarousel.vue`; SVG versions also sit unused in `src/assets`) | Quote text and percentages are baked into the pixels, so screen readers and search engines get only alt "Testimonial slide" |
 | `cta-2-image.png` | Illustration in the closing CTA card | alt "CTA Image" |
 
 ### Calls to action on the home page
