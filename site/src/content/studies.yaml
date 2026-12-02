@@ -1,0 +1,54 @@
+# Surveys and studies that have used Intake24 (Table 1 on About), from the project history.
+# `highlight: true` puts the row in the summary on Home.
+- id: npas-2023
+  year: '2023'
+  name: National Nutrition and Physical Activity Survey
+  country: Australia
+  partners: ABS, FSANZ, Monash University
+  highlight: true
+  order: 1
+- id: malaysia-2022
+  year: '2022'
+  name: Malay, Mandarin and Tamil versions
+  country: Malaysia
+  partners: Monash Malaysia
+  tbc: validation status
+  order: 2
+- id: south-asia-biobank
+  year: '2019'
+  name: South Asia Biobank
+  country: Sri Lanka, India, Pakistan, Bangladesh
+  partners: Cambridge University and local country teams
+  highlight: true
+  order: 3
+- id: ndns
+  year: 2018 on
+  name: National Diet and Nutrition Survey
+  country: United Kingdom
+  partners: Cambridge, Monash and Newcastle Universities
+  highlight: true
+  order: 4
+- id: shes-pilot
+  year: '2018'
+  name: Scottish Health Survey pilot
+  country: Scotland
+  partners: Newcastle University
+  order: 5
+- id: nohow
+  year: '2016'
+  name: NoHoW
+  country: Portugal, Denmark
+  partners: Newcastle University, Parker Institute, University of Lisbon
+  order: 6
+- id: uae-healthy-futures
+  year: '2016'
+  name: UAE Healthy Futures (Arabic, right to left)
+  country: United Arab Emirates
+  partners: Newcastle University, NYU Abu Dhabi
+  order: 7
+- id: lilacs
+  year: '2015'
+  name: LiLACS, adults aged 80 and over
+  country: New Zealand
+  partners: Newcastle University, University of Auckland
+  order: 8

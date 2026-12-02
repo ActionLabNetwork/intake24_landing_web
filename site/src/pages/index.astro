@@ -4,11 +4,11 @@ import Base from '../layouts/Base.astro';
 import PageBand from '../components/PageBand.astro';
 import Rich from '../components/Rich.astro';
 import Tbc from '../components/Tbc.astro';
-import Conflict from '../components/Conflict.astro';
 import Arrow from '../components/Arrow.astro';
 import PortionLadder from '../components/PortionLadder.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
 import RecallScreens from '../components/RecallScreens.astro';
-import FeedbackChart from '../components/FeedbackChart.astro';
+import UsageMap from '../components/UsageMap.astro';
 import StartSteps from '../components/StartSteps.astro';
 import Instances from '../components/Instances.astro';
 import References from '../components/References.astro';
@@ -16,7 +16,9 @@ import { citeOrder } from '../lib/rich';
 import { DEMO_HREF, PLAN_STUDY_HREF, VIDEO_HREF } from '../lib/site';
 
 const evidence = (await getCollection('evidence')).filter((e) => e.data.home).sort((a, b) => a.data.order - b.data.order);
-const completionTime = (await getCollection('evidence')).find((e) => e.id === 'completion-time')!;
+const highlights = (await getCollection('studies')).filter((s) => s.data.highlight).sort((a, b) => a.data.order - b.data.order);
+const databases = (await getCollection('databases')).sort((a, b) => a.data.order - b.data.order);
+const dbNames = (status: string) => databases.filter((d) => d.data.status === status).map((d) => d.data.name);
 
 const reasons = [
 	{
@@ -33,46 +35,11 @@ const reasons = [
 	},
 	{
 		label: 'Search and coding',
-		text: 'Search uses synonyms and food metadata to help people find their food. Prompts for foods commonly eaten together come from a recommender system based on pairwise association rules {{cite:osadchiy-2019}}. Submitted records are coded automatically to national food composition databases.',
+		text: 'Search uses synonyms and food metadata. Prompts for foods commonly eaten together come from a recommender system based on pairwise association rules {{cite:osadchiy-2019}}. Records are coded automatically to national food composition databases.',
 	},
 ];
 
 const refs = citeOrder([...evidence.map((e) => e.data.statement), ...reasons.map((r) => r.text)]);
-
-const studies = [
-	{ year: '2023', name: 'National Nutrition and Physical Activity Survey', country: 'Australia', partners: 'ABS, FSANZ, Monash University' },
-	{ year: '2022', name: 'Malay, Mandarin and Tamil versions', country: 'Malaysia', partners: 'Monash Malaysia', tbc: 'validation status' },
-	{ year: '2019', name: 'South Asia Biobank', country: 'Sri Lanka, India, Pakistan, Bangladesh', partners: 'Cambridge University and local country teams' },
-	{ year: '2018 on', name: 'National Diet and Nutrition Survey', country: 'United Kingdom', partners: 'Cambridge, Monash and Newcastle Universities' },
-	{ year: '2018', name: 'Scottish Health Survey pilot', country: 'Scotland', partners: 'Newcastle University' },
-	{ year: '2016', name: 'NoHoW', country: 'Portugal, Denmark', partners: 'Newcastle University, Parker Institute, University of Lisbon' },
-	{ year: '2016', name: 'UAE Healthy Futures (Arabic, right to left)', country: 'United Arab Emirates', partners: 'Newcastle University, NYU Abu Dhabi' },
-	{ year: '2015', name: 'LiLACS, adults aged 80 and over', country: 'New Zealand', partners: 'Newcastle University, University of Auckland' },
-];
-
-const topics = ['Gestational diabetes', 'Food insecurity', 'Sarcopenia', 'Mindful eating', 'Treatment of type 2 diabetes', 'School food standards', 'Weight-loss maintenance'];
-const populations = ['Children', 'Older adults', 'Pregnant and postpartum women', 'Athletes', 'Patient groups', 'General population'];
-const organisations = [
-	'Food Standards Scotland',
-	'Food Standards Agency',
-	'Australian Bureau of Statistics',
-	'Food Standards Australia New Zealand',
-	'Office for Health Improvement and Disparities',
-	'NoHoW',
-	'NYU Abu Dhabi',
-];
-const databases = [
-	['United Kingdom', 'Localised'],
-	['New Zealand', 'Localised'],
-	['Australia', 'Localised'],
-	['Portugal', 'Localised'],
-	['Denmark', 'Localised'],
-	['United Arab Emirates', 'Localised'],
-	['Japan', 'In development'],
-	['Indonesia', 'In development'],
-	['Malaysia', 'In development'],
-	['South Asia', 'In development'],
-];
 ---
 
 <Base description="Open-source, self-completed 24-hour dietary recall selected for the UK National Diet and Nutrition Survey and used for Australia's 2023 National Nutrition and Physical Activity Survey.">
@@ -101,159 +68,106 @@ const databases = [
 					evidence.map(({ data }) => (
 						<li>
 							<span class="k">{data.label}</span>
-							<div>
-								<p>
-									<Rich text={data.statement} refs={refs} />
-								</p>
-								{data.conflicts && <Conflict conflicts={data.conflicts} />}
-							</div>
+							<p>
+								<Rich text={data.statement} refs={refs} />
+							</p>
 						</li>
 					))
 				}
 			</ul>
-			<p class="more"><a href="/science-behind">Read the method and validation summary</a></p>
+			<p class="more">
+				<a href="/science-behind#results">All results, including figures that sources give differently</a>
+			</p>
 		</section>
 		<PortionLadder number={1} />
 	</div>
 
-	<section class="wrap section-pad" aria-labelledby="how-h">
-		<div class="split">
-			<div>
-				<h2 id="how-h">How a recall works</h2>
+	<PhotoStrip />
+
+	<section class="wrap how" aria-labelledby="how-h">
+		<div class="how__head">
+			<h2 id="how-h">How a recall works</h2>
+			<p>
+				Intake24 follows the multiple-pass 24-hour recall: five passes that move from a quick list of the day to the detail of
+				each food. The Australian Bureau of Statistics published a participant tutorial for its deployment:{' '}
+				<a href={VIDEO_HREF}>NPAS Food Diary Tutorial (YouTube)</a>.
+			</p>
+		</div>
+		<RecallScreens number={2} />
+
+		<div class="why">
+			<h3>Why researchers use it</h3>
+			<ul>
+				{
+					reasons.map((r) => (
+						<li>
+							<span class="k">{r.label}</span>
+							<p>
+								<Rich text={r.text} refs={refs} />
+							</p>
+						</li>
+					))
+				}
+			</ul>
+			<p class="note">
+				Provided for the research community free of charge where feasible.
+				<Tbc text="what 'where feasible' means: who pays, and for what" />
+				Time to complete and accessibility are on <a href="/features#intuitive">Features</a>.
+			</p>
+		</div>
+	</section>
+
+	<section class="used-band" id="used" aria-labelledby="used-h">
+		<div class="wrap used">
+			<div class="used__text">
+				<h2 id="used-h">Where Intake24 is used</h2>
 				<p>
-					Intake24 is an online 24-hour dietary recall for collecting nutrient intake data. It is provided for the research
-					community free of charge where feasible. <Tbc text="what 'where feasible' means: who pays, and for what" />
+					National nutrition surveys in the United Kingdom and Australia, and research studies in Europe, the Middle East, South
+					Asia and the Pacific.
 				</p>
-				<p>
-					The Australian Bureau of Statistics published a participant tutorial for its deployment:{' '}
-					<a href={VIDEO_HREF}>NPAS Food Diary Tutorial (YouTube)</a>.
-				</p>
-			</div>
-			<div>
-				<h3 class="h-sm">Why researchers use it</h3>
-				<ul class="ruled">
+				<ul class="used__list">
 					{
-						reasons.map((r) => (
+						highlights.map(({ data }) => (
 							<li>
-								<span class="k">{r.label}</span>
-								<p>
-									<Rich text={r.text} refs={refs} />
-								</p>
+								<span class="yr">{data.year}</span>
+								<span>
+									<b>{data.name}</b> {data.country}
+								</span>
 							</li>
 						))
 					}
-					<li>
-						<span class="k">Time and access</span>
-						<div>
-							<Conflict title="completion time" conflicts={completionTime.data.conflicts!} />
-							<p>
-								<Tbc text="accessibility conformance of the survey app: the live site claims WCAG 2.0 AA with no audit or date" />
-							</p>
-						</div>
-					</li>
 				</ul>
-			</div>
-		</div>
-		<RecallScreens number={2} />
-	</section>
+				<p class="used__more"><a href="/about#used">All surveys and studies, with partners</a></p>
 
-	<section class="second" id="used" aria-labelledby="used-h">
-		<div class="wrap second__grid">
-			<div>
-				<h2 id="used-h" class="visually-hidden">Where Intake24 has been used</h2>
-				<div class="table-scroll" tabindex="0" role="region" aria-labelledby="t1-cap">
-					<table class="wide">
-						<caption id="t1-cap">Table 1. Surveys and studies that have used Intake24</caption>
-						<thead>
-							<tr><th scope="col">Year</th><th scope="col">Survey or study</th><th scope="col">Country</th><th scope="col">Partners</th></tr>
-						</thead>
-						<tbody>
-							{
-								studies.map((s) => (
-									<tr>
-										<td class="yr">{s.year}</td>
-										<th scope="row">{s.name}</th>
-										<td>{s.country}</td>
-										<td>
-											{s.partners}
-											{s.tbc && (
-												<>
-													{' '}
-													<Tbc text={s.tbc} />
-												</>
-											)}
-										</td>
-									</tr>
-								))
-							}
-						</tbody>
-					</table>
-				</div>
-				<p class="src">
-					Source: Intake24 project history on the <a href="/about#chronology">About page</a>.
-					<Tbc text="permission to name ABS, FSANZ, FSA and OHID" />
+				<h3>Food databases</h3>
+				<dl class="used__dbs">
+					<div><dt>Localised</dt><dd>{dbNames('localised').join(', ')}</dd></div>
+					<div><dt>In development</dt><dd>{dbNames('in-development').join(', ')}</dd></div>
+				</dl>
+				<p class="used__more">
+					<Tbc text="current country list and status: sources disagree" /> <a href="/about#databases">Details on About</a>
 				</p>
-
-				<div class="used-lists">
-					<div>
-						<h3>Organisations</h3>
-						<p class="note">Organisations whose studies or national surveys have used Intake24.</p>
-						<ul class="plain">{organisations.map((o) => <li>{o}</li>)}</ul>
-						<Tbc text="permission from each organisation to be named here" />
-					</div>
-					<div>
-						<h3>Topics</h3>
-						<ul class="plain">{topics.map((o) => <li>{o}</li>)}</ul>
-						<Tbc text="one cited study per topic" />
-					</div>
-					<div>
-						<h3>Populations</h3>
-						<ul class="plain">{populations.map((o) => <li>{o}</li>)}</ul>
-					</div>
-				</div>
 			</div>
-
-			<aside class="second__aside" aria-label="How to start and where your data would sit">
-				<StartSteps />
-				<Instances />
-			</aside>
+			<UsageMap number={3} tone="band" />
 		</div>
 	</section>
 
-	<section class="wrap section-pad split" aria-labelledby="db-h">
+	<section class="wrap section-pad split fb" aria-labelledby="fb-h">
+		<h2 id="fb-h">What participants say</h2>
 		<div>
-			<h2 id="db-h">Localised food databases</h2>
-			<p>
-				Each country version adds local foods linked to that country's food composition data, and new portion images where
-				needed.
-			</p>
-			<Conflict
-				title="current list of countries and the status of each"
-				conflicts={[
-					{ value: 'South Asia, Malaysia, Indonesia and Japan “in development”', where: 'Home page' },
-					{ value: 'South Asia adapted in 2019 for the South Asia Biobank; Japan not mentioned', where: 'About page' },
-					{ value: 'France, Germany and the United States', where: 'region banner locale list only' },
-				]}
-			/>
-		</div>
-		<div class="table-scroll" tabindex="0" role="region" aria-labelledby="t2-cap">
-			<table>
-				<caption id="t2-cap">Table 2. Food databases by country</caption>
-				<thead><tr><th scope="col">Country or region</th><th scope="col">Status</th></tr></thead>
-				<tbody>{databases.map(([c, s]) => <tr><th scope="row">{c}</th><td>{s}</td></tr>)}</tbody>
-			</table>
-		</div>
-	</section>
-
-	<section class="wrap section-pad split" aria-labelledby="fb-h">
-		<div>
-			<h2 id="fb-h">What participants say</h2>
-			<p>
+			<p class="lede">
 				In field testing with the Scottish Health Survey population (ages 11 to 89), most participants found the system
 				user-friendly and enjoyable to use, and felt it captured their dietary intake accurately.
 			</p>
+			<p class="more"><a href="/science-behind#field-test">Participant feedback charts, on Science behind</a></p>
 		</div>
-		<FeedbackChart number={3} />
+	</section>
+
+	<section class="panel" aria-label="Starting a study and where your data would sit">
+		<div class="wrap panel__grid">
+			<StartSteps />
+			<Instances />
+		</div>
 	</section>
 
 	<div class="wrap">
@@ -277,26 +191,148 @@ const databases = [
 		display: grid;
 		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 		gap: 56px;
-		padding-top: 40px;
-		padding-bottom: 56px;
+		padding-top: 44px;
+		padding-bottom: 64px;
 	}
 	.release > * {
 		min-width: 0;
-	}
-	/* The figure stays in view while the longer findings column scrolls past it. */
-	.release > :global(figure) {
-		position: sticky;
-		top: 16px;
-		align-self: start;
 	}
 	.more {
 		margin: 18px 0 0;
 		font-weight: 600;
 	}
-	.section-pad {
-		padding-top: 48px;
+
+	.how {
+		padding-top: 72px;
+		padding-bottom: 72px;
+	}
+	.how__head {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 56px;
+		align-items: end;
+		margin-bottom: 36px;
+	}
+	.how__head h2 {
+		font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		margin: 0;
+	}
+	.how__head p {
+		margin: 0;
+		max-width: var(--measure);
+	}
+	.why {
+		margin-top: 64px;
+		border-top: 2px solid var(--ink);
+		padding-top: 16px;
+	}
+	.why h3 {
+		margin: 0 0 18px;
+		font-size: var(--step-2);
+	}
+	.why ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 32px;
+	}
+	.why .k {
+		display: block;
+		font-weight: 800;
+		margin-bottom: 6px;
+	}
+	.why li p {
+		margin: 0;
+		font-size: 0.9375rem;
+		color: var(--ink-2);
+	}
+	.why .note {
+		margin: 28px 0 0;
+		max-width: 80ch;
+	}
+
+	/* Orange band: where Intake24 is used */
+	.used-band {
+		background: var(--orange);
+		color: var(--ink);
+	}
+	.used {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		gap: 56px;
+		align-items: center;
+		padding-top: 64px;
 		padding-bottom: 56px;
-		border-top: 1px solid var(--rule);
+	}
+	.used > * {
+		min-width: 0;
+	}
+	.used h2 {
+		font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+	}
+	.used h3 {
+		font-size: var(--step-1);
+		margin: 32px 0 8px;
+	}
+	.used a {
+		color: var(--ink);
+		font-weight: 700;
+	}
+	.used :global(.tbc) {
+		border-color: var(--ink);
+	}
+	.used__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 2px solid var(--ink);
+	}
+	.used__list li {
+		display: grid;
+		grid-template-columns: 72px minmax(0, 1fr);
+		gap: 12px;
+		padding: 10px 0;
+		border-bottom: 1px solid rgb(26 20 16 / 0.35);
+		font-size: 0.9375rem;
+	}
+	.used__list b {
+		display: block;
+	}
+	.yr {
+		font-weight: 800;
+	}
+	.used__more {
+		margin: 12px 0 0;
+		font-size: 0.9375rem;
+	}
+	.used__dbs {
+		margin: 0;
+		border-top: 2px solid var(--ink);
+		font-size: 0.9375rem;
+	}
+	.used__dbs div {
+		display: grid;
+		grid-template-columns: 118px minmax(0, 1fr);
+		gap: 12px;
+		padding: 9px 0;
+		border-bottom: 1px solid rgb(26 20 16 / 0.35);
+	}
+	.used__dbs dt {
+		font-weight: 700;
+	}
+	.used__dbs dd {
+		margin: 0;
+	}
+
+	.section-pad {
+		padding-top: 64px;
+		padding-bottom: 64px;
 	}
 	.split {
 		display: grid;
@@ -307,59 +343,19 @@ const databases = [
 	.split > * {
 		min-width: 0;
 	}
-	.section-pad > .split + :global(figure) {
-		margin-top: 48px;
-	}
-	.h-sm {
-		font-size: var(--step-2);
-		font-weight: 800;
-		margin: 0 0 12px;
-	}
-	.second {
+	.panel {
 		background: var(--panel);
 		border-top: 1px solid var(--rule);
 	}
-	.second__grid {
+	.panel__grid {
 		display: grid;
-		grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 56px;
 		padding-top: 48px;
-		padding-bottom: 64px;
+		padding-bottom: 56px;
 	}
-	.second__grid > * {
+	.panel__grid > * {
 		min-width: 0;
-	}
-	.second__aside {
-		display: grid;
-		gap: 36px;
-		align-content: start;
-	}
-	td.yr {
-		white-space: nowrap;
-		font-weight: 600;
-	}
-	.used-lists {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 32px;
-		margin-top: 40px;
-		border-top: 2px solid var(--ink);
-	}
-	.used-lists h3 {
-		margin: 14px 0 6px;
-	}
-	.used-lists .note {
-		margin: 0 0 8px;
-	}
-	.plain {
-		list-style: none;
-		margin: 0 0 10px;
-		padding: 0;
-		font-size: 0.9375rem;
-	}
-	.plain li {
-		padding: 6px 0;
-		border-bottom: 1px solid var(--rule);
 	}
 	.end-pad {
 		height: 40px;
@@ -367,18 +363,34 @@ const databases = [
 	@media (max-width: 1100px) {
 		.release,
 		.split,
-		.second__grid {
+		.used,
+		.how__head {
 			grid-template-columns: 1fr;
-			gap: 40px;
+			gap: 32px;
 		}
-		.release > :global(figure) {
-			position: static;
+		.why ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 	@media (max-width: 760px) {
-		.used-lists {
+		.panel__grid {
 			grid-template-columns: 1fr;
-			gap: 8px;
+			gap: 40px;
+		}
+	}
+	@media (max-width: 560px) {
+		.how,
+		.section-pad {
+			padding-top: 48px;
+			padding-bottom: 48px;
+		}
+		.used {
+			padding-top: 44px;
+			padding-bottom: 40px;
+		}
+		.why ul {
+			grid-template-columns: 1fr;
+			gap: 20px;
 		}
 	}
 </style>

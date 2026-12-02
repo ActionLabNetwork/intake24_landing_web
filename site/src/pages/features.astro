@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import Phone from '../components/Phone.astro';
+import PizzaSet from '../components/PizzaSet.astro';
 import Base from '../layouts/Base.astro';
 import PageBand from '../components/PageBand.astro';
 import Conflict from '../components/Conflict.astro';
@@ -8,9 +9,8 @@ import TbcBox from '../components/TbcBox.astro';
 import Tbc from '../components/Tbc.astro';
 import Toc from '../components/Toc.astro';
 import Arrow from '../components/Arrow.astro';
-import mealList from '../assets/steps/step-1.png';
-import portions from '../assets/steps/step-3.png';
-import questions from '../assets/steps/step-4.png';
+import mealEntry from '../assets/screens/meal-entry.png';
+import associatedFoods from '../assets/screens/associated-foods.png';
 import { APACHE_LICENCE_HREF, DEMO_HREF, GITHUB_HREF, OGL_HREF, PLAN_STUDY_HREF } from '../lib/site';
 
 const completionTime = (await getCollection('evidence')).find((e) => e.id === 'completion-time')!;
@@ -75,8 +75,12 @@ const output = [
 					</p>
 				</div>
 				<figure>
-					<Image src={mealList} alt="Meal list screen with a time picker open for breakfast." widths={[240, 480]} sizes="240px" />
-					<figcaption>Meal list with a time picker.</figcaption>
+					<Phone
+						src={mealEntry}
+						alt="Breakfast at 08:00, with Cornflakes entered under Foods and Tea under Drinks, each typed as free text."
+						sizes="220px"
+					/>
+					<figcaption>The quick list: foods and drinks typed in the participant's own words.</figcaption>
 				</figure>
 			</section>
 
@@ -90,10 +94,13 @@ const output = [
 						Scale scores in field testing (see <a href="/science-behind#design">the design process</a>).
 					</p>
 					<Conflict title="time to complete one recall" conflicts={completionTime.data.conflicts!} />
+					<p>
+						<Tbc text="accessibility conformance of the survey app: the live site claims WCAG 2.0 AA with no audit or date" />
+					</p>
 				</div>
 			</section>
 
-			<section class="feat feat--fig" aria-labelledby="portion-size">
+			<section class="feat" aria-labelledby="portion-size">
 				<div class="prose">
 					<h2 id="portion-size">Portion size</h2>
 					<p>
@@ -106,15 +113,7 @@ const output = [
 						one teaspoon), or enter the weight if they know it.
 					</p>
 				</div>
-				<figure>
-					<Image
-						src={portions}
-						alt="Portion screen for bananas offering slices, whole fruit or a standard measure, with a row of five banana photographs."
-						widths={[240, 480]}
-						sizes="240px"
-					/>
-					<figcaption>Portion options for bananas.</figcaption>
-				</figure>
+				<PizzaSet number={1} />
 			</section>
 
 			<section class="feat" aria-labelledby="coded">
@@ -129,7 +128,7 @@ const output = [
 				</div>
 			</section>
 
-			<section class="feat" aria-labelledby="quality">
+			<section class="feat feat--fig" aria-labelledby="quality">
 				<div class="prose">
 					<h2 id="quality">Automated quality control</h2>
 					<p>The system checks a recall as it is entered. It:</p>
@@ -140,6 +139,14 @@ const output = [
 						<li>flags improbable amounts, using a maximum portion size that can be set for each food or drink</li>
 					</ul>
 				</div>
+				<figure>
+					<Phone
+						src={associatedFoods}
+						alt="Follow-up screen for Cornflakes asking: Did you have milk on your cereal? with the answers No, I did not and Yes, I had some, then a question about sugar."
+						sizes="220px"
+					/>
+					<figcaption>A prompt for foods often eaten together.</figcaption>
+				</figure>
 			</section>
 
 			<section class="feat" aria-labelledby="feedback">
@@ -184,7 +191,7 @@ const output = [
 				</TbcBox>
 			</section>
 
-			<section class="feat feat--fig" aria-labelledby="open-source">
+			<section class="feat" aria-labelledby="open-source">
 				<div class="prose">
 					<h2 id="open-source">Open source and customisable</h2>
 					<p>
@@ -199,15 +206,6 @@ const output = [
 						of oil used in cooking) or whether the recall was a usual day.
 					</p>
 				</div>
-				<figure>
-					<Image
-						src={questions}
-						alt="Custom question screen asking who the participant ate with, followed by a question about dietary supplements."
-						widths={[240, 480]}
-						sizes="240px"
-					/>
-					<figcaption>Custom questions added by a study.</figcaption>
-				</figure>
 			</section>
 
 			<section class="feat" aria-labelledby="localisation">
@@ -256,11 +254,12 @@ const output = [
 	}
 	.feat--fig figure {
 		margin-top: 18px;
-		background: var(--panel);
-		padding: 12px;
 	}
 	.feat--fig figcaption {
-		margin-top: 8px;
+		margin-top: 12px;
+	}
+	.feat > :global(.pizza) {
+		margin-top: 28px;
 	}
 	.feat .table-scroll {
 		margin-top: 8px;
@@ -278,7 +277,8 @@ const output = [
 			gap: 0;
 		}
 		.feat--fig figure {
-			max-width: 260px;
+			max-width: 240px;
+			margin-top: 8px;
 		}
 	}
 </style>

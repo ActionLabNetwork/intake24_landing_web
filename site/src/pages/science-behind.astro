@@ -10,6 +10,7 @@ import TbcBox from '../components/TbcBox.astro';
 import References from '../components/References.astro';
 import Toc from '../components/Toc.astro';
 import Arrow from '../components/Arrow.astro';
+import FeedbackChart from '../components/FeedbackChart.astro';
 import beans from '../assets/science/beans-log-scale.png';
 import { citeOrder } from '../lib/rich';
 
@@ -178,6 +179,13 @@ const portion = evidence.find((e) => e.id === 'portion-photos')!;
 						four stages of development, and agreement with the interviewer-led recall improved.<Cite id="simpson-2017" refs={refs} />
 					</p>
 					<p>The final system scored 83 out of 100 on the System Usability Scale, a score rated as excellent.</p>
+
+					<h3 id="field-test">What participants said in field testing</h3>
+					<p>
+						In field testing with the Scottish Health Survey population (ages 11 to 89), most participants found the system
+						user-friendly and enjoyable to use, and felt it captured their dietary intake accurately.
+					</p>
+					<FeedbackChart number={1} />
 				</section>
 
 				<section aria-labelledby="portions">
@@ -223,7 +231,7 @@ const portion = evidence.find((e) => e.id === 'portion-photos')!;
 							sizes="(min-width: 760px) 600px, 100vw"
 						/>
 						<figcaption id="fig-beans-cap">
-							<b>Figure 1. Equal differences in weight are not equally visible.</b> Each pair differs by 25 g. This is why
+							<b>Figure 2. Equal differences in weight are not equally visible.</b> Each pair differs by 25 g. This is why
 							Intake24's portion series step on a log scale.
 						</figcaption>
 					</figure>

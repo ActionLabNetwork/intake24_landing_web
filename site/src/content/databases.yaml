@@ -1,0 +1,54 @@
+# Localised food databases, carried over from Table 2 on the Vue site's Home page.
+# `countries` are ISO 3166-1 numeric codes and drive the usage map.
+# Sources disagree on the list and on each status; see the conflict box on About.
+- id: united-kingdom
+  name: United Kingdom
+  status: localised
+  countries: ['826']
+  order: 1
+- id: new-zealand
+  name: New Zealand
+  status: localised
+  countries: ['554']
+  order: 2
+- id: australia
+  name: Australia
+  status: localised
+  countries: ['036']
+  order: 3
+- id: portugal
+  name: Portugal
+  status: localised
+  countries: ['620']
+  order: 4
+- id: denmark
+  name: Denmark
+  status: localised
+  countries: ['208']
+  order: 5
+- id: united-arab-emirates
+  name: United Arab Emirates
+  status: localised
+  countries: ['784']
+  order: 6
+- id: japan
+  name: Japan
+  status: in-development
+  countries: ['392']
+  order: 7
+- id: indonesia
+  name: Indonesia
+  status: in-development
+  countries: ['360']
+  order: 8
+- id: malaysia
+  name: Malaysia
+  status: in-development
+  countries: ['458']
+  order: 9
+- id: south-asia
+  name: South Asia
+  status: in-development
+  # Sri Lanka, India, Pakistan, Bangladesh: the South Asia Biobank countries
+  countries: ['144', '356', '586', '050']
+  order: 10

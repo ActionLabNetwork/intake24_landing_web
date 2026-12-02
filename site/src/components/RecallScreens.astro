@@ -1,103 +1,154 @@
 ---
-import { Image } from 'astro:assets';
-import s1 from '../assets/steps/step-1.png';
-import s2 from '../assets/steps/step-2.png';
-import s3 from '../assets/steps/step-3.png';
-import s4 from '../assets/steps/step-4.png';
-import s5 from '../assets/steps/step-5.png';
+/**
+ * Figure: the five passes of one recall, with two real screens from the demo survey at a
+ * readable size. The portion screen loops through a portion choice (static under reduced motion).
+ */
+import Phone from './Phone.astro';
+import search from '../assets/screens/search.png';
+import portion from '../assets/screens/portion.png';
 
 interface Props {
 	number: number;
 }
 const { number } = Astro.props;
 
-const steps = [
-	{ img: s1, text: 'Choose the time of the meal.', alt: 'Meal list screen with a time picker open for breakfast.' },
-	{ img: s2, text: 'Add the food and drinks consumed.', alt: 'Food search screen listing matching foods for a typed entry.' },
-	{
-		img: s3,
-		text: 'Select the amount through portion photographs or other portion size options.',
-		alt: 'Portion screen for bananas offering slices, whole fruit or a standard measure, with a row of five banana photographs.',
-	},
-	{
-		img: s4,
-		text: 'Answer custom questions, for example who they ate with or where the food was bought.',
-		alt: 'Custom question screen asking who the participant ate with, followed by a question about dietary supplements.',
-	},
-	{
-		img: s5,
-		text: 'Review the whole day. The study can then offer personalised dietary feedback.',
-		alt: 'Final review screen listing each meal and its foods before submission.',
-	},
+const passes = [
+	{ title: 'Meal times', text: 'Choose the time of each meal, or say you did not have it.' },
+	{ title: 'Foods and drinks', text: 'List what you had in your own words, then match each item to a food in the database.', shown: true },
+	{ title: 'Portions', text: 'Choose the amount from portion photographs, a standard portion or a household measure.', shown: true },
+	{ title: 'Follow-up questions', text: 'Answer prompts for foods often eaten together, such as milk on cereal, and any questions the study adds.' },
+	{ title: 'Review', text: 'Check the whole day before submitting. The study can then show personalised dietary feedback.' },
 ];
 ---
 
-<figure class="fig screens" aria-labelledby="fig-screens-cap">
-	<div class="screens__scroll" tabindex="0" role="region" aria-label={`Figure ${number}, five recall screens`}>
-		<ol>
+<figure class="fig recall" aria-labelledby="fig-screens-cap">
+	<div class="recall__grid">
+		<ol class="passes">
 			{
-				steps.map((s, i) => (
-					<li>
-						<div class="screens__img">
-							<Image src={s.img} alt={s.alt} widths={[240, 480]} sizes="(min-width: 1100px) 230px, 60vw" />
+				passes.map((p, i) => (
+					<li class:list={{ shown: p.shown }}>
+						<span class="n" aria-hidden="true">{i + 1}</span>
+						<div>
+							<h3>{p.title}</h3>
+							<p>{p.text}</p>
 						</div>
-						<p>
-							<span class="n">{i + 1}</span>
-							{s.text}
-						</p>
 					</li>
 				))
 			}
 		</ol>
+		<div class="phones" tabindex="0" role="region" aria-label={`Figure ${number}, two survey screens`}>
+			<div class="phones__item">
+				<Phone
+					src={search}
+					alt="Food search screen for Tea, listing matches such as Tea e.g. English Breakfast, Herbal or fruit tea, Chai tea and Decaf tea."
+				/>
+				<p><b>2</b> Matching “Tea” to the food database</p>
+			</div>
+			<div class="phones__item">
+				<Phone
+					src={portion}
+					clip="/media/recall-portion.webp"
+					alt="Portion screen for Cornflakes: a large photograph of a bowl of cereal above a row of smaller portion photographs to choose from, and an I had that much button."
+				/>
+				<p><b>3</b> Choosing a bowl, then a portion of cereal</p>
+			</div>
+		</div>
 	</div>
 	<figcaption id="fig-screens-cap">
-		<b>Figure {number}. The five passes of one recall.</b> Redrawn survey screens from the participant app.
+		<b>Figure {number}. The five passes of one recall, with passes 2 and 3 on screen.</b> Captured from the Intake24 demo survey
+		on apac.intake24.app on 2 December 2026, at phone size. The portion screen plays the choice on a loop, or shows a still
+		image if your device is set to reduce motion.
 	</figcaption>
 </figure>
 
 <style>
-	.screens__scroll {
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: thin;
+	.recall__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 56px;
+		align-items: center;
 	}
-	ol {
+	.passes {
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+	.passes li {
 		display: grid;
-		grid-template-columns: repeat(5, minmax(200px, 1fr));
-		gap: 20px;
+		grid-template-columns: 40px minmax(0, 1fr);
+		gap: 12px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--rule);
 	}
-	li {
-		scroll-snap-align: start;
-		border-top: 1px solid var(--rule);
-		padding-top: 12px;
-	}
-	.screens__img {
-		background: var(--panel);
-		aspect-ratio: 4 / 5;
-		padding: 10px;
-	}
-	.screens__img img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-	}
-	p {
-		margin: 10px 0 0;
-		font-size: 0.9375rem;
-		line-height: 1.45;
+	.passes li:first-child {
+		padding-top: 0;
 	}
 	.n {
-		display: block;
 		font-weight: 800;
-		color: var(--orange-ink);
-		margin-bottom: 2px;
+		font-size: var(--step-3);
+		line-height: 1;
+		color: var(--ink-2);
 	}
-	@media (max-width: 900px) {
-		ol {
-			grid-template-columns: repeat(5, 64vw);
+	.shown .n {
+		color: var(--orange-ink);
+	}
+	h3 {
+		margin: 0 0 2px;
+		font-size: var(--step-1);
+	}
+	.passes p {
+		margin: 0;
+		font-size: 0.9375rem;
+		color: var(--ink-2);
+		max-width: 46ch;
+	}
+	.phones {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 310px));
+		justify-content: center;
+		gap: 32px;
+		padding: 8px 4px 4px;
+	}
+	.phones__item p {
+		margin: 14px 0 0;
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+	.phones__item b {
+		color: var(--orange-ink);
+		margin-right: 6px;
+	}
+	.phones__item:last-child {
+		margin-top: 48px;
+	}
+	figcaption {
+		margin-top: 28px;
+	}
+	@media (max-width: 1100px) {
+		.recall__grid {
+			grid-template-columns: 1fr;
+			gap: 40px;
+		}
+		.phones {
+			justify-content: start;
+		}
+	}
+	@media (max-width: 700px) {
+		.phones {
+			grid-template-columns: repeat(2, 72vw);
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: thin;
+			gap: 20px;
+			margin: 0 calc(var(--gutter) * -1);
+			padding: 8px var(--gutter) 12px;
+			scroll-padding: 0 var(--gutter);
+		}
+		.phones__item {
+			scroll-snap-align: start;
+		}
+		.phones__item:last-child {
+			margin-top: 0;
 		}
 	}
 </style>

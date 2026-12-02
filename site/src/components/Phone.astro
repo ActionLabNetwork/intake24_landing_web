@@ -1,0 +1,50 @@
+---
+/**
+ * A survey screen in a plain phone frame. With `clip`, an animated WebP plays instead of the
+ * still for visitors who have not asked for reduced motion; no script is involved.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	src: ImageMetadata;
+	alt: string;
+	/** Path under public/ to an animated WebP with the same aspect ratio as `src`. */
+	clip?: string;
+	/** Rendered width of the screen, for the `sizes` attribute. */
+	sizes?: string;
+}
+const { src, alt, clip, sizes = '(min-width: 1100px) 300px, 72vw' } = Astro.props;
+---
+
+<div class="phone">
+	<div class="phone__screen">
+		{
+			clip ? (
+				<picture>
+					<source srcset={clip} type="image/webp" media="(prefers-reduced-motion: no-preference)" />
+					<Image src={src} alt={alt} widths={[300, 600]} sizes={sizes} loading="lazy" />
+				</picture>
+			) : (
+				<Image src={src} alt={alt} widths={[300, 600]} sizes={sizes} loading="lazy" />
+			)
+		}
+	</div>
+</div>
+
+<style>
+	.phone {
+		background: var(--ink);
+		padding: 9px;
+		border-radius: 32px;
+		box-shadow: 0 22px 40px -24px rgb(26 20 16 / 0.55);
+	}
+	.phone__screen {
+		border-radius: 23px;
+		overflow: hidden;
+		background: var(--paper);
+	}
+	img {
+		width: 100%;
+	}
+</style>

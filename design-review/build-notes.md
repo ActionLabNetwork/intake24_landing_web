@@ -6,10 +6,22 @@ The owner chose direction A (statistical release). This build turns it into a fu
 
 - Astro 7, static output, one self-hosted typeface (Public Sans), SVG logo, WebP images with width and height set.
 - All 12 Vue routes at their existing URLs, plus a real 404 page that returns status 404: `/`, `/about`, `/about/behind-intake`, `/science-behind`, `/science-behind/publications`, `/features`, `/resources`, `/contact-us`, `/emailing-research`, `/how-to-guides/downloading-data`, `/how-to-guides/missing-foods`, `/how-to-guides/pivot-table-summaries`.
-- Typed content collections: `evidence` (each claim with its citation and `source_status`), `publications`, `literature`, `timeline`, `team`, `instances`, `guides`.
+- Typed content collections: `evidence` (each claim with its citation and `source_status`), `publications`, `literature`, `timeline`, `team`, `instances`, `databases`, `studies`, `guides`.
 - Per-page title, description, canonical URL and Open Graph tags (`public/og.png`), `sitemap-index.xml`, `robots.txt`.
 - No JavaScript except about 0.5 KB of inline script for the mobile menu. Without JavaScript the menu shows as an open list.
 - Publishing gate: `pnpm build` fails and deletes `dist/` while any TBC placeholder remains. `pnpm build:draft` builds with placeholders, a draft notice and `noindex`. Both write `site/tbc-report.txt`. See `site/README.md`.
+
+## Changes after the owner's review on localhost
+
+The owner asked for more life without cartoon illustrations, keeping direction A. This second pass made these changes.
+
+- Portion photographs: Home has a full-width strip of five real portion photographs (flake cereal, bananas, pizza sizes, pizza slices, milk on cereal) on an ink band, each labelled with its food and portion method. Features has a large figure of one complete photo set, the four-step pizza method (size and shape, four thicknesses, slice size, then a count). All photographs are cropped from the screens in the monorepo's developer documentation (`apps/docs/assets/img/portion-size`).
+- Product screens at a readable size: Figure 2 on Home now shows two survey screens in a plain phone frame at about 300 px wide, next to the five passes as a numbered list. The screens are captures of the live demo survey (apac.intake24.app, demo2) taken on 2026-12-02 at 390 × 844, 2x: food search for "Tea" and the cereal portion screen. The redrawn screens from the Vue site are gone from Home and Features, because they did not match the real interface. Features uses two further captures (the quick list, and the "Did you have milk on your cereal?" prompt) and drops the redrawn custom-question screen, since no real capture of that screen was available.
+- Looping clip: the portion screen plays a 10-frame loop of real captures (choose a bowl, then step through the portion photographs), as a 118 KB animated WebP in `site/public/media/`. It loads through `<picture>` only under `prefers-reduced-motion: no-preference`; with reduced motion the visitor gets the still screen. No script is involved.
+- Usage map: a static SVG of the countries with a localised food database (filled) or one in development (hatched), with labels for the two named instances. It is built from the `databases` and `instances` collections and projected at build time with `d3-geo` from Natural Earth 1:110m data, so the page carries no map library. The instance labels mark the region each instance serves; the caption says they do not show where data are stored, which is still TBC. The map sits on an orange band on Home and next to Table 2 on About.
+- Shorter Home: Table 1 with its organisation, topic and population lists, Table 2 with its country-list conflict, and the participant feedback charts moved to inner pages (About for the tables, Science behind for the charts). Key findings on Home show four claims without their conflict boxes and link to the full list on Science behind, which keeps every conflict. The completion-time conflict and the accessibility TBC now sit on Features. Home is now 5,773 px tall on desktop (was 7,232) and 10,490 px on mobile (was 13,163), with the new strip, screens and map included.
+- Section weight: Home alternates the orange title band, white findings, the ink photo strip, a larger "How a recall works" section, an orange usage band (ink text on `#EE672D`, 5.7:1), a short white section on participant feedback, and the grey panel for starting a study and instances.
+- Every TBC item is still in `tbc-report.txt`; one was added on Home ("current country list and status: sources disagree") to point at the conflict box on About.
 
 ## Critique defects fixed
 
@@ -30,12 +42,12 @@ The owner chose direction A (statistical release). This build turns it into a fu
 | "WCAG 2.0 compliant (AA level)" | Removed as a claim and shown as TBC until the survey app has an audit |
 | ABS video presented as "What is Intake24?" | Linked by its real title, "NPAS Food Diary Tutorial", credited to the ABS. No embed, so no YouTube requests on load |
 
-## Scores from Lighthouse 13.6 (Chrome, local preview of the final draft build)
+## Scores from Lighthouse 13.6 (Chrome, local preview of the draft build after the second pass)
 
 | Page | Mobile perf / a11y / best practice | Desktop perf / a11y / best practice | Mobile LCP |
 |---|---|---|---|
 | Home | 100 / 100 / 100 | 100 / 100 / 100 | 1.1 s |
-| About | 100 / 100 / 100 | 100 / 100 / 100 | 0.8 s |
+| About | 100 / 100 / 100 | 100 / 100 / 100 | 0.9 s |
 | The people behind Intake24 | 100 / 100 / 100 | 100 / 100 / 100 | 0.8 s |
 | Science behind | 100 / 100 / 100 | 100 / 100 / 100 | 0.9 s |
 | Publications | 100 / 100 / 100 | 100 / 100 / 100 | 0.8 s |
@@ -43,9 +55,9 @@ The owner chose direction A (statistical release). This build turns it into a fu
 | Contact | 100 / 100 / 100 | 100 / 100 / 100 | 0.8 s |
 | Pivot table guide (12 screenshots) | 99 / 100 / 100 | 100 / 100 / 100 | 2.2 s |
 
-SEO scores 66 to 69 on the draft build because draft pages carry `noindex` on purpose; that is the only failing SEO audit. With the `noindex` tag stripped, Home, Science behind and Contact score 100 for SEO. Cumulative layout shift is 0.025 or lower on every page tested (highest on mobile Home, from the font swap).
+SEO scores 66 to 69 on the draft build because draft pages carry `noindex` on purpose; `is-crawlable` is the only failing SEO audit, checked again on Home, About and Features. In the first pass, with the `noindex` tag stripped, Home, Science behind and Contact scored 100 for SEO. Cumulative layout shift is 0.025 or lower on every page tested (highest on mobile Home, from the font swap).
 
-Other checks run on the final build: `astro check` (0 errors, 0 warnings), Impeccable's detector on the source (no findings) and on the rendered pages at both widths (no findings at 390 px; at 1365 px the only findings are lines of 85 to 95 characters, mostly in the 13 px reference lists), production build refusal (fails and deletes `dist/`), keyboard and mobile-menu checks in Chrome, and a no-JavaScript check of the menu.
+Checks run after the second pass: `astro check` (0 errors, 0 warnings), a draft build, Impeccable's detector on the changed source files (no findings) and on Home, About, Features and Science behind at 1365 and 390 px (the only findings are lines of 87 to 95 characters in the 13 px reference lists, as in the first pass), a check that the clip is served only without reduced motion and the still image with it, and a check for horizontal overflow on Home, About, Features, Science behind and Contact at 390 px and on Home, About and Features at 1365 px (none). First-pass checks still stand for parts this pass did not touch: production build refusal, keyboard and mobile-menu checks, and the no-JavaScript menu.
 
 ## Screenshots
 

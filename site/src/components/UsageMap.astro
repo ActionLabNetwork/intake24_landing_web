@@ -1,0 +1,271 @@
+---
+/**
+ * Where Intake24 has a localised food database, and which region each instance serves.
+ * Built from the `databases` and `instances` collections and projected at build time:
+ * the browser gets one static SVG and no script.
+ */
+import { getCollection } from 'astro:content';
+import { worldMap } from '../lib/world-map';
+
+interface Props {
+	number: number;
+	/** `band` sits on the orange section band; `page` on white. */
+	tone?: 'band' | 'page';
+}
+const { number, tone = 'page' } = Astro.props;
+
+const databases = (await getCollection('databases')).sort((a, b) => a.data.order - b.data.order);
+const instances = (await getCollection('instances'))
+	.sort((a, b) => a.data.order - b.data.order)
+	.filter((i) => i.data.mapAnchor && i.data.host);
+
+const status = new Map<string, 'localised' | 'in-development'>();
+for (const { data } of databases) for (const c of data.countries) status.set(c, data.status);
+
+const map = worldMap();
+const statusOf = (s: 'localised' | 'in-development') => (id: string) => status.get(id) === s;
+/** Countries too small to see at this scale get a dot on top of their outline. */
+const dots = [...status]
+	.map(([id, s]) => ({ s, ...map.country(id) }))
+	.filter((c) => c.area < 260);
+
+const names = (s: 'localised' | 'in-development') =>
+	databases.filter((d) => d.data.status === s).map((d) => d.data.name);
+const label = `World map. Localised food databases: ${names('localised').join(', ')}. In development: ${names('in-development').join(', ')}.`;
+
+const pct = (n: number, of: number) => `${Math.round((n / of) * 1000) / 10}%`;
+const pins = instances.map(({ data }) => {
+	const [x, y] = map.project(data.mapAnchor!);
+	return { host: data.host!, region: data.region, side: data.mapSide, east: x > map.width / 2, x: pct(x, map.width), y: pct(y, map.height) };
+});
+const hatch = `map-hatch-${tone}`;
+const capId = `fig-map-${number}`;
+---
+
+<figure class:list={['map', `map--${tone}`]} aria-labelledby={capId}>
+	<div class="map__frame">
+		<svg viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={label}>
+			<defs>
+				<pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+					<rect width="6" height="6" class="map__hatch-bg"></rect>
+					<line x1="1.5" y1="0" x2="1.5" y2="6" class="map__hatch-line"></line>
+				</pattern>
+			</defs>
+			<path class="map__land" d={map.shape((id) => !status.has(id))}></path>
+			<path class="map__borders" d={map.borders}></path>
+			<path class="map__dev" d={map.shape(statusOf('in-development'))} fill={`url(#${hatch})`}></path>
+			<path class="map__on" d={map.shape(statusOf('localised'))}></path>
+			{
+				dots.map((c) =>
+					c.s === 'localised' ? (
+						<circle class="map__dot" cx={c.centroid[0]} cy={c.centroid[1]} r="7" />
+					) : (
+						<circle class="map__dot map__dot--dev" cx={c.centroid[0]} cy={c.centroid[1]} r="7" fill={`url(#${hatch})`} />
+					),
+				)
+			}
+		</svg>
+		<ul class="map__pins" aria-label="Instances">
+			{
+				pins.map((p) => (
+					<li class:list={['pin', `pin--${p.side}`, { 'pin--east': p.east }]} style={`--x:${p.x};--y:${p.y}`}>
+						<span class="pin__label">
+							<b>{p.host}</b> {p.region}
+						</span>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+	<ul class="map__legend" aria-label="Key">
+		<li><span class="sw sw--on" aria-hidden="true"></span>Localised food database</li>
+		<li>
+			<svg class="sw" viewBox="0 0 18 14" aria-hidden="true"><rect width="18" height="14" fill={`url(#${hatch})`}></rect></svg>Food
+			database in development
+		</li>
+		<li><span class="sw sw--pin" aria-hidden="true"></span>Instance, placed on the region it serves</li>
+	</ul>
+	<figcaption id={capId}>
+		<b>Figure {number}. Where Intake24 has a food database.</b> Countries are coloured by the status of their localised food
+		database; small countries are shown as dots. The map runs from the Atlantic to New Zealand, which covers every listed
+		database. Labels mark the region each instance serves, not where its data are stored.
+	</figcaption>
+</figure>
+
+<style>
+	.map {
+		--land: #e4dfda;
+		--edge: var(--paper);
+		--on: var(--ink);
+		--dev-bg: var(--paper);
+		--dev-line: var(--ink);
+		--pin-bg: var(--paper);
+		margin: 0;
+	}
+	.map--band {
+		--land: rgb(26 20 16 / 0.16);
+		--edge: var(--orange);
+		--dev-bg: var(--orange);
+	}
+	.map__frame {
+		position: relative;
+	}
+	svg {
+		width: 100%;
+		height: auto;
+		overflow: hidden;
+	}
+	.map__land {
+		fill: var(--land);
+	}
+	.map__borders {
+		fill: none;
+		stroke: var(--edge);
+		stroke-width: 0.8;
+		stroke-linejoin: round;
+	}
+	.map__on {
+		fill: var(--on);
+	}
+	.map__dev {
+		stroke: var(--dev-line);
+		stroke-width: 1;
+	}
+	.map__hatch-bg {
+		fill: var(--dev-bg);
+	}
+	.map__hatch-line {
+		stroke: var(--dev-line);
+		stroke-width: 2;
+	}
+	.map__dot:not(.map__dot--dev) {
+		fill: var(--on);
+		stroke: var(--edge);
+		stroke-width: 2;
+	}
+	.map__dot--dev {
+		stroke: var(--dev-line);
+		stroke-width: 2;
+	}
+	.map__pins {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.pin {
+		position: absolute;
+		left: var(--x);
+		top: var(--y);
+		width: 0;
+		height: 0;
+	}
+	/* The anchor: a ring on the region the instance serves. */
+	.pin::before {
+		content: '';
+		position: absolute;
+		width: 14px;
+		height: 14px;
+		left: -7px;
+		top: -7px;
+		border-radius: 50%;
+		background: var(--pin-bg);
+		border: 3px solid var(--ink);
+	}
+	.pin__label {
+		position: absolute;
+		white-space: nowrap;
+		background: var(--pin-bg);
+		color: var(--ink);
+		border: 1px solid var(--ink);
+		padding: 3px 8px;
+		font-size: 0.8125rem;
+		line-height: 1.35;
+		box-shadow: 0 2px 6px rgb(26 20 16 / 0.18);
+	}
+	.pin__label b {
+		display: block;
+		font-weight: 800;
+	}
+	.pin--left .pin__label {
+		right: 14px;
+		top: 0;
+		transform: translateY(-50%);
+	}
+	.pin--right .pin__label {
+		left: 14px;
+		top: 0;
+		transform: translateY(-50%);
+	}
+	.pin--below .pin__label {
+		top: 14px;
+		left: 0;
+		transform: translateX(-50%);
+	}
+	.pin--above .pin__label {
+		bottom: 14px;
+		left: 0;
+		transform: translateX(-50%);
+	}
+	.map__legend {
+		list-style: none;
+		margin: 18px 0 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 24px;
+		font-size: var(--step--1);
+	}
+	.map__legend li {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.sw {
+		flex: none;
+		width: 18px;
+		height: 14px;
+		border: 1px solid var(--ink);
+	}
+	.sw--on {
+		background: var(--on);
+	}
+	svg.sw {
+		width: 18px;
+		height: 14px;
+	}
+	.sw--pin {
+		width: 14px;
+		border-radius: 50%;
+		border-width: 3px;
+		background: var(--pin-bg);
+	}
+	.map--band figcaption,
+	.map--band figcaption b {
+		color: var(--ink);
+	}
+	@media (max-width: 560px) {
+		.pin__label {
+			font-size: 0.75rem;
+			padding: 3px 8px;
+		}
+		/* No room beside the anchor at this width: every label hangs below it. */
+		.pin .pin__label {
+			top: 10px;
+			bottom: auto;
+			left: -10px;
+			right: auto;
+			transform: none;
+		}
+		.pin--east .pin__label {
+			left: auto;
+			right: -10px;
+		}
+		.pin::before {
+			width: 10px;
+			height: 10px;
+			left: -5px;
+			top: -5px;
+			border-width: 2px;
+		}
+	}
+</style>

@@ -1,0 +1,125 @@
+---
+/**
+ * One complete portion photo set: the pizza method, cropped from the screens in the Intake24
+ * developer documentation (apps/docs/assets/img/portion-size in the monorepo).
+ */
+import { Image } from 'astro:assets';
+import sizes from '../assets/portion/pizza-sizes.jpg';
+import slices from '../assets/portion/pizza-slices.jpg';
+import t1 from '../assets/portion/pizza-thick-1.jpg';
+import t2 from '../assets/portion/pizza-thick-2.jpg';
+import t3 from '../assets/portion/pizza-thick-3.jpg';
+import t4 from '../assets/portion/pizza-thick-4.jpg';
+
+interface Props {
+	number: number;
+}
+const { number } = Astro.props;
+const thickness = [t1, t2, t3, t4];
+---
+
+<figure class="fig pizza" aria-labelledby="fig-pizza-cap">
+	<ol class="pizza__grid">
+		<li>
+			<Image
+				src={sizes}
+				alt="Nine pizzas of different sizes and shapes on plates and a board, each numbered 1 to 9, with a knife and fork for scale."
+				widths={[480, 688]}
+				sizes="(min-width: 1100px) 520px, 100vw"
+			/>
+			<p><b>1</b> Size and shape: pick the pizza closest to yours</p>
+		</li>
+		<li>
+			<ul class="pizza__thick" aria-label="Four pizza thicknesses">
+				{
+					thickness.map((img, i) => (
+						<li>
+							<Image
+								src={img}
+								alt={`Side view of a pizza slice next to a fork and knife, thickness ${i + 1} of 4.`}
+								widths={[200, 330]}
+								sizes="(min-width: 1100px) 170px, 45vw"
+							/>
+						</li>
+					))
+				}
+			</ul>
+			<p><b>2</b> Thickness, seen from the side</p>
+		</li>
+		<li>
+			<Image
+				src={slices}
+				alt="A pizza on a plate cut into slices of three sizes, labelled A, B and C, with a knife and fork."
+				widths={[480, 688]}
+				sizes="(min-width: 1100px) 520px, 100vw"
+			/>
+			<p><b>3</b> Slice size, or the whole pizza</p>
+		</li>
+		<li class="pizza__count">
+			<p><b>4</b> How many slices or pizzas</p>
+			<p class="pizza__note">
+				A counter in whole numbers and quarters, with no photograph. Intake24 then looks up the weight from the four answers.
+			</p>
+		</li>
+	</ol>
+	<figcaption id="fig-pizza-cap">
+		<b>Figure {number}. A complete portion photo set: the pizza method.</b> The participant answers four questions in turn.
+		Photographs from the Intake24 developer documentation.
+	</figcaption>
+</figure>
+
+<style>
+	.pizza__grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		gap: 24px 14px;
+	}
+	img {
+		width: 100%;
+		background: #edeaef;
+	}
+	.pizza__grid > li > :global(img) {
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+	.pizza__thick {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 4px;
+	}
+	.pizza__thick img {
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+	.pizza__grid p {
+		margin: 8px 0 0;
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+	.pizza__grid p b {
+		color: var(--orange-ink);
+		margin-right: 6px;
+		font-weight: 800;
+	}
+	.pizza__count {
+		align-self: start;
+		border-top: 2px solid var(--ink);
+		padding-top: 4px;
+	}
+	.pizza__grid .pizza__note {
+		font-weight: 400;
+		color: var(--ink-2);
+		max-width: 36ch;
+	}
+	@media (max-width: 760px) {
+		.pizza__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

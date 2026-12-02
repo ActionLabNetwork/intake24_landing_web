@@ -76,6 +76,36 @@ const instances = defineCollection({
 		url: z.url().optional(),
 		operator: z.string(), // rich
 		dataLocation: z.string(), // rich
+		/** [longitude, latitude] where the usage map labels this instance: the region it serves, not where its data are stored. */
+		mapAnchor: z.tuple([z.number(), z.number()]).optional(),
+		/** Side of the anchor the label sits on, to keep it off the coloured countries. */
+		mapSide: z.enum(['left', 'right', 'above', 'below']).default('above'),
+		order: z.number(),
+	}),
+});
+
+/** Localised food databases; `countries` (ISO 3166-1 numeric codes) colour the usage map. */
+const databases = defineCollection({
+	loader: file('src/content/databases.yaml'),
+	schema: z.object({
+		name: z.string(),
+		status: z.enum(['localised', 'in-development']),
+		countries: z.array(z.string().regex(/^\d{3}$/)).min(1),
+		order: z.number(),
+	}),
+});
+
+/** Surveys and studies that have used Intake24: Table 1 on About; `highlight` rows also on Home. */
+const studies = defineCollection({
+	loader: file('src/content/studies.yaml'),
+	schema: z.object({
+		year: z.string(),
+		name: z.string(),
+		country: z.string(),
+		partners: z.string(),
+		/** Unconfirmed detail, shown as a TBC placeholder after the partners. */
+		tbc: z.string().optional(),
+		highlight: z.boolean().default(false),
 		order: z.number(),
 	}),
 });
@@ -113,4 +143,4 @@ const guides = defineCollection({
 	}),
 });
 
-export const collections = { publications, literature, timeline, team, instances, evidence, guides };
+export const collections = { publications, literature, timeline, team, instances, databases, studies, evidence, guides };

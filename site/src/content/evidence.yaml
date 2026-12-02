@@ -24,7 +24,7 @@
 - id: doubly-labelled-water
   label: Doubly labelled water
   order: 3
-  home: true
+  home: false
   source_status: tbc
   statement: >-
     Validity and reliability were tested against doubly labelled water and in repeated measures
@@ -70,7 +70,7 @@
 - id: field-test
   label: Field test
   order: 7
-  home: true
+  home: false
   source_status: conflict
   statement: >-
     Field tested with past Scottish Health Survey participants aged 11 and over; 230 people
@@ -83,7 +83,7 @@
 - id: scale
   label: Scale
   order: 8
-  home: true
+  home: false
   source_status: tbc
   statement: >-
     {{tbc:number of studies}} studies in {{tbc:number of countries}} countries;

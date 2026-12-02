@@ -1,0 +1,115 @@
+---
+/**
+ * Full-width strip of portion photographs, cropped from the screens in the Intake24
+ * developer documentation (apps/docs/assets/img/portion-size in the monorepo).
+ */
+import { Image } from 'astro:assets';
+import cereal from '../assets/portion/cereal-flakes.jpg';
+import bananas from '../assets/portion/bananas.jpg';
+import pizzas from '../assets/portion/pizza-sizes.jpg';
+import milk from '../assets/portion/milk-on-cereal.jpg';
+import slices from '../assets/portion/pizza-slices.jpg';
+
+const photos = [
+	{ img: cereal, food: 'Flake cereal', method: 'As served, in the chosen bowl', alt: 'A white bowl of flake cereal with a spoon beside it.' },
+	{ img: bananas, food: 'Bananas', method: 'Guide image: pick the closest size', alt: 'Five bananas of different sizes on a tray, numbered 1 to 5.' },
+	{ img: pizzas, food: 'Pizza', method: 'Guide image: size and shape', alt: 'Nine pizzas of different sizes and shapes, numbered, on plates and a board.' },
+	{ img: slices, food: 'Pizza', method: 'Slice size', alt: 'A pizza on a plate cut into slices of three sizes, labelled A, B and C.' },
+	{ img: milk, food: 'Milk on cereal', method: 'Fill level marked in the bowl', alt: 'An empty white bowl with six numbered fill lines and a spoon.' },
+];
+---
+
+<figure class="strip-photos" aria-labelledby="strip-cap">
+	<ul>
+		{
+			photos.map((p) => (
+				<li>
+					<Image src={p.img} alt={p.alt} widths={[360, 560]} sizes="(min-width: 900px) 20vw, (min-width: 561px) 50vw, 100vw" />
+					<p>
+						<b>{p.food}</b> {p.method}
+					</p>
+				</li>
+			))
+		}
+	</ul>
+	<figcaption id="strip-cap" class="wrap">
+		<span>
+			Portion photographs as participants see them in the recall. Each food has its own method: a series of servings, a guide
+			image of sizes to choose from, or marked levels. From the Intake24 developer documentation.
+		</span>
+	</figcaption>
+</figure>
+
+<style>
+	.strip-photos {
+		background: var(--ink);
+		color: #fff;
+		padding-bottom: 22px;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 2px;
+	}
+	li {
+		position: relative;
+		background: #edeaef;
+	}
+	img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+	li p {
+		position: absolute;
+		left: 12px;
+		bottom: 12px;
+		margin: 0;
+		max-width: calc(100% - 24px);
+		background: var(--paper);
+		color: var(--ink);
+		border: 1px solid var(--ink);
+		padding: 4px 9px;
+		font-size: 0.8125rem;
+		line-height: 1.35;
+	}
+	li b {
+		display: block;
+		font-size: 0.875rem;
+	}
+	figcaption {
+		color: #e9e4df;
+		margin-top: 18px;
+		max-width: var(--wrap);
+	}
+	figcaption span {
+		display: block;
+		max-width: var(--measure);
+	}
+	@media (max-width: 900px) {
+		ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		li:first-child {
+			grid-column: 1 / -1;
+		}
+		li:first-child img {
+			aspect-ratio: 16 / 9;
+		}
+	}
+	@media (max-width: 560px) {
+		li p {
+			left: 8px;
+			bottom: 8px;
+			max-width: calc(100% - 16px);
+			padding: 4px 8px;
+			font-size: 0.75rem;
+		}
+		li b {
+			font-size: 0.8125rem;
+		}
+	}
+</style>

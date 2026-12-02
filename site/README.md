@@ -44,7 +44,9 @@ Typed content collections are defined in `src/content.config.ts`:
 | `literature` | `src/content/literature.yaml` | Other works cited on Science behind |
 | `timeline` | `src/content/timeline.yaml` | Chronology on About |
 | `team` | `src/content/team.yaml` | The people behind Intake24 |
-| `instances` | `src/content/instances.yaml` | Instances list on Home and Contact |
+| `instances` | `src/content/instances.yaml` | Instances list on Home and Contact; `mapAnchor` and `mapSide` place each instance's label on the usage map |
+| `databases` | `src/content/databases.yaml` | Localised food databases: the summary on Home, Table 2 on About, and the colours of the usage map (`countries` are ISO 3166-1 numeric codes) |
+| `studies` | `src/content/studies.yaml` | Table 1 on About; rows with `highlight: true` also appear on Home |
 | `guides` | `src/content/guides/*.md` | The three how-to guides |
 
 Text fields marked "rich" in the schema take two inline tokens: `{{cite:<id>}}` adds a numbered reference that links to the page's reference list, and `{{tbc:<text>}}` adds a TBC placeholder. An unknown citation id fails the build.
@@ -56,7 +58,8 @@ Site-wide links (demo, support email, toolkit pages) are in `src/lib/site.ts`.
 - One typeface, Public Sans (variable, self-hosted through Astro's font API from `@fontsource-variable/public-sans`), with tabular figures.
 - Brand orange `#EE672D` is a fill only, with dark text on it. Orange text and links use `#A93C0C` (6.3:1 on white).
 - Tokens are at the top of `src/styles/global.css`. Shared pieces: `PageBand` (orange title block), `.ruled` lists, numbered figures and tables, `References`.
-- Images go through `astro:assets` and are written as WebP with width and height set.
+- Images go through `astro:assets` and are written as WebP with width and height set. The one exception is the looping recall clip, `public/media/recall-portion.webp` (an animated WebP made from demo-survey screenshots with `img2webp`), which `Phone` serves through `<picture>` only when the visitor has not asked for reduced motion.
+- The usage map (`UsageMap`, `src/lib/world-map.ts`) is projected at build time from Natural Earth 1:110m data (`world-atlas`, public domain) with `d3-geo` and `topojson-client`. These are dev dependencies; the page gets a static SVG and no script.
 
 ## Deploying to intake24.app
 

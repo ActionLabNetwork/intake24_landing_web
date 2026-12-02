@@ -6,6 +6,8 @@
   url: https://apac.intake24.app/
   operator: "{{tbc:operator}}"
   dataLocation: "{{tbc:data location (country or cloud region)}}"
+  mapAnchor: [134, -27]
+  mapSide: below
   order: 1
 - id: united-kingdom
   region: United Kingdom
@@ -13,6 +15,8 @@
   url: https://intake24.org/
   operator: University of Cambridge
   dataLocation: "{{tbc:data location (country or cloud region)}}"
+  mapAnchor: [-3, 53]
+  mapSide: above
   order: 2
 - id: other
   region: Other regions
