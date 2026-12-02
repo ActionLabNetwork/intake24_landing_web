@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intake24: from first email to a coded nutrient dataset (mockup C, study plan)</title>
+<meta name="description" content="How a dietary recall study runs on Intake24, from set-up to fieldwork to coded nutrient data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#EE672D;
+  --orange-ink:#A93C0C;
+  --field:#FDE9DF;        /* fieldwork column tint */
+  --ink:#16120F;
+  --ink-2:#4D4540;
+  --grid:#E3DDD8;
+  --paper:#FFFFFF;
+  --mono:"Fragment Mono",ui-monospace,monospace;
+  --gutter:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--ink-2) var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;caret-color:var(--orange-ink)}
+table,.dur,.n,.phase small{font-variant-numeric:tabular-nums}
+::selection{background:var(--orange);color:var(--ink)}
+a{color:var(--orange-ink);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+img{display:block;max-width:100%}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:10}
+.skip:focus{left:8px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--gutter)}
+
+header{border-bottom:1px solid var(--grid)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:70px}
+header img{width:140px;height:auto}
+header nav{margin-left:auto}
+header ul{display:flex;list-style:none;margin:0;padding:0;gap:2px}
+header nav a{display:block;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+header nav a:hover{text-decoration:underline}
+header nav a[aria-current]{font-weight:800}
+.hbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:2px}
+.menu{display:none}
+
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;padding-top:44px;padding-bottom:28px}
+h1{font-weight:900;font-size:clamp(38px,5vw,74px);line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.deck{font-size:19px;line-height:1.5;margin:0 0 22px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:2px;font-weight:800;font-size:16px;text-decoration:none}
+.btn-main{background:var(--orange);color:var(--ink)}
+.btn-main:hover{background:#F27A45}
+.btn-text{color:var(--ink);font-weight:700;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-color:var(--orange)}
+
+/* the plan */
+.plan{padding-bottom:56px}
+.gantt{position:relative;border-top:2px solid var(--ink);display:grid;grid-template-columns:260px repeat(12,minmax(0,1fr));font-size:15px}
+.phase{grid-row:1;padding:10px 12px 8px;font-weight:800;font-size:14px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.phase small{font:400 12px var(--mono);color:var(--ink-2)}
+.ph-setup{grid-column:2 / span 5}
+.ph-field{grid-column:7 / span 4;background:var(--field)}
+.ph-after{grid-column:11 / span 3}
+.colbg{grid-row:2 / span 8;pointer-events:none}
+.colbg.field{grid-column:7 / span 4;background:var(--field)}
+.colbg.line{grid-column:7 / span 1;border-left:1px dashed var(--ink-2)}
+.colbg.line2{grid-column:11 / span 1;border-left:1px dashed var(--ink-2)}
+.row-label{grid-column:1;padding:11px 16px 11px 0;border-bottom:1px solid var(--grid);display:flex;gap:10px;align-items:baseline}
+.row-label .n{font:400 13px var(--mono);color:var(--ink-2);min-width:18px}
+.row-label b{font-weight:700}
+.cell{border-bottom:1px solid var(--grid);position:relative;display:flex;align-items:center;padding:7px 0}
+.bar{min-height:30px;border-radius:2px;background:var(--orange);color:var(--ink);font-size:13px;line-height:1.25;font-weight:700;display:flex;align-items:center;padding:5px 10px;transform-origin:left center}
+.bar.opt{background:repeating-linear-gradient(135deg,#fff 0 5px,#FBD5C3 5px 7px);box-shadow:inset 0 0 0 2px var(--orange-ink);color:var(--ink)}
+.bar.ink{background:var(--ink);color:#fff}
+.bar.ghost{background:none;box-shadow:inset 0 0 0 1px var(--ink-2);color:var(--ink-2);font-weight:500}
+.ticks{display:flex;gap:6px;width:100%}
+.ticks i{flex:1;height:30px;background:var(--orange);border-radius:2px}
+.dur{font:400 12px var(--mono);color:var(--ink-2);margin-left:8px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:2px;background:var(--orange)}
+.legend i.opt{background:repeating-linear-gradient(135deg,#fff 0 3px,#FBD5C3 3px 5px);box-shadow:inset 0 0 0 1.5px var(--orange-ink)}
+.legend i.ink{background:var(--ink)}
+.legend i.ghost{background:none;box-shadow:inset 0 0 0 1px var(--ink-2)}
+.tbc{padding:1px 6px;border:1px dashed currentColor;border-radius:3px;background:rgba(22,18,15,.08);font-weight:700;font-size:.92em}
+.bar .tbc{font-weight:500}
+
+@media (prefers-reduced-motion:no-preference){
+  .bar,.ticks i{animation:grow .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+  @keyframes grow{from{transform:scaleX(.04);opacity:.2}to{transform:none;opacity:1}}
+}
+
+/* one recall */
+.recall{background:var(--ink);color:#fff}
+.recall .wrap{padding-top:56px;padding-bottom:56px}
+.recall h2,.proof h2{font-weight:900;font-size:clamp(28px,3.2vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0 0 10px;max-width:24ch}
+.recall .lead{color:#D9D1CB;margin:0 0 28px;max-width:62ch}
+.passes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.passes li{display:flex;flex-direction:column;gap:10px}
+.passes .shot{background:#fff;border-radius:3px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.passes .shot img{width:100%;height:100%;object-fit:contain}
+.passes b{font-size:16px}
+.passes p{margin:0;font-size:14px;color:#D9D1CB}
+.passes .n{font:400 13px var(--mono);color:var(--orange)}
+
+.proof .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;padding-top:56px;padding-bottom:72px}
+.proof ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.proof li{padding:13px 0;border-bottom:1px solid var(--grid);max-width:64ch}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+caption{text-align:left;font-weight:800;font-size:20px;padding-bottom:10px}
+th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+thead th{font-size:13px;color:var(--ink-2);font-weight:700;border-bottom:2px solid var(--ink)}
+.note-tbc{margin:0;background:var(--ink);color:#fff;font-size:13px;padding:6px var(--gutter);text-align:center}
+.note-tbc .tbc{color:#fff}
+
+@media (max-width:1100px){
+  header nav,.hbtn{display:none}
+  .menu{display:inline-flex;margin-left:auto;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;font:700 15px "Schibsted Grotesk",sans-serif;border-radius:2px;color:var(--ink)}
+  .intro,.proof .wrap{grid-template-columns:1fr;gap:24px}
+  .passes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* phones: the chart becomes a vertical schedule */
+@media (max-width:760px){
+  .gantt{display:block;border-top:0}
+  .phase,.colbg{display:none}
+  .g-row{display:block;border-top:1px solid var(--grid);padding:12px 0}
+  .row-label{border:0;padding:0 0 8px}
+  .cell{border:0;padding:0}
+  .cell[data-empty]{display:none}
+  .bar{width:100%!important;white-space:normal;height:auto;min-height:30px;padding:6px 10px}
+  .g-row[data-phase]::before{content:attr(data-phase);display:block;font:400 12px var(--mono);color:var(--ink-2);margin-bottom:6px}
+}
+@media (min-width:761px){.g-row{display:contents}}
+@media (max-width:560px){
+  h1{font-size:40px}
+  .deck{font-size:17px}
+  .btn{width:100%;justify-content:center}
+  .passes{grid-template-columns:1fr}
+  .passes .shot{aspect-ratio:16/10}
+}
+</style>
+</head>
+<body>
+<p class="note-tbc" role="note">Design mockup. Items in <span class="tbc">dashed boxes</span> need a source from the team.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a href="#" aria-label="Intake24 home"><img src="assets/logo.svg" alt="Intake24" width="140" height="33"></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#plan" aria-current="page">Run a study</a></li>
+      <li><a href="#recall">Inside a recall</a></li>
+      <li><a href="#proof">Evidence</a></li>
+      <li><a href="#">Publications</a></li>
+      <li><a href="#">Guides</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul></nav>
+    <a class="hbtn" href="mailto:support@intake24.com?subject=Planning%20a%20study%20with%20Intake24">Plan a study</a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap intro">
+    <h1>From first email to a coded nutrient dataset</h1>
+    <div>
+      <p class="deck">Intake24 is the open-source 24-hour dietary recall behind the UK and Australian national nutrition surveys. Participants complete it alone, on their own device, and nutrient data arrive while fieldwork is still running.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="mailto:support@intake24.com?subject=Planning%20a%20study%20with%20Intake24">Plan a study with the team</a>
+        <a class="btn-text" href="https://apac.intake24.app/survey/demo2/generate-user">Try the participant demo</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap plan" id="plan" aria-labelledby="planh">
+    <h2 id="planh" style="position:absolute;left:-9999px">A typical Intake24 study plan</h2>
+    <div class="gantt" role="table" aria-label="A typical Intake24 study plan, set-up to analysis">
+      <div class="phase ph-setup" role="columnheader">Set-up <small><span class="tbc">TBC weeks</span></small></div>
+      <div class="phase ph-field" role="columnheader">Fieldwork <small>your dates</small></div>
+      <div class="phase ph-after" role="columnheader">Analysis</div>
+      <div class="colbg field" aria-hidden="true"></div>
+      <div class="colbg line" aria-hidden="true"></div>
+      <div class="colbg line2" aria-hidden="true"></div>
+
+      <div class="g-row" role="row" data-phase="Set-up" style="grid-row:2">
+        <div class="row-label" role="rowheader" style="grid-row:2"><span class="n">1</span><b>Talk to the team</b></div>
+        <div class="cell" role="cell" style="grid-row:2;grid-column:2 / span 2"><span class="bar ink" style="--i:0;width:100%">Country, ages, sample size, dates</span></div>
+      </div>
+      <div class="g-row" role="row" data-phase="Set-up" style="grid-row:3">
+        <div class="row-label" role="rowheader" style="grid-row:3"><span class="n">2</span><b>Choose instance and food database</b></div>
+        <div class="cell" role="cell" style="grid-row:3;grid-column:3 / span 2"><span class="bar" style="--i:1;width:100%">Asia-Pacific, UK or other</span></div>
+      </div>
+      <div class="g-row" role="row" data-phase="Set-up, only for a new country" style="grid-row:4">
+        <div class="row-label" role="rowheader" style="grid-row:4"><span class="n">3</span><b>Localise foods and language</b></div>
+        <div class="cell" role="cell" style="grid-row:4;grid-column:3 / span 4"><span class="bar opt" style="--i:2;width:100%">Only for a new country: toolkit <span class="tbc">TBC months</span></span></div>
+      </div>
+      <div class="g-row" role="row" data-phase="Set-up" style="grid-row:5">
+        <div class="row-label" role="rowheader" style="grid-row:5"><span class="n">4</span><b>Configure the survey</b></div>
+        <div class="cell" role="cell" style="grid-row:5;grid-column:5 / span 2"><span class="bar" style="--i:3;width:100%">Meals, questions, branding, feedback</span></div>
+      </div>
+      <div class="g-row" role="row" data-phase="Fieldwork" style="grid-row:6">
+        <div class="row-label" role="rowheader" style="grid-row:6"><span class="n">5</span><b>Invite participants</b></div>
+        <div class="cell" role="cell" style="grid-row:6;grid-column:7 / span 1"><span class="bar" style="--i:4;width:100%">Links</span></div>
+      </div>
+      <div class="g-row" role="row" data-phase="Fieldwork" style="grid-row:7">
+        <div class="row-label" role="rowheader" style="grid-row:7"><span class="n">6</span><b>Participants complete recalls</b></div>
+        <div class="cell" role="cell" style="grid-row:7;grid-column:7 / span 4"><span class="ticks" aria-label="Repeat recalls on different days"><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></span></div>
+      </div>
+      <div class="g-row" role="row" data-phase="Fieldwork and after" style="grid-row:8">
+        <div class="row-label" role="rowheader" style="grid-row:8"><span class="n">7</span><b>Download coded nutrient data</b></div>
+        <div class="cell" role="cell" style="grid-row:8;grid-column:7 / span 7"><span class="bar ink" style="--i:9;width:100%">CSV ready as each recall is submitted</span></div>
+      </div>
+      <div class="g-row" role="row" data-phase="Analysis" style="grid-row:9">
+        <div class="row-label" role="rowheader" style="grid-row:9"><span class="n">8</span><b>Manual coding</b></div>
+        <div class="cell" role="cell" style="grid-row:9;grid-column:11 / span 2"><span class="bar ghost" style="--i:10;width:100%">Only foods reported as missing</span></div>
+      </div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="ink"></i>Done with the Intake24 team</span>
+      <span><i></i>Your team, in the Intake24 tools</span>
+      <span><i class="opt"></i>Only when adding a new country</span>
+      <span><i class="ghost"></i>Left over after automatic coding</span>
+    </div>
+  </section>
+
+  <section class="recall" id="recall" aria-labelledby="rh">
+    <div class="wrap">
+      <h2 id="rh">Inside one recall: what your participants do</h2>
+      <p class="lead">A multiple-pass 24-hour recall, self-completed from age 11. Average completion time <span class="tbc">TBC: 13 or 15 to 20 minutes</span>.</p>
+      <ol class="passes">
+        <li><div class="shot"><img src="assets/step-1.png" alt="Meal list with Breakfast selected and a time picker set to 08:00."></div><span class="n">Pass 1</span><b>Meals and times</b><p>Breakfast, lunch, snacks. Participants can fill them in any order.</p></li>
+        <li><div class="shot"><img src="assets/step-2.png" alt="Breakfast entry listing banana and milk, with matching foods from the database."></div><span class="n">Pass 2</span><b>Quick list, then matching</b><p>Free text first, matched to the food database. Drinks are asked for separately.</p></li>
+        <li><div class="shot"><img src="assets/step-3.png" alt="Portion question for bananas with photographs of slices and whole bananas."></div><span class="n">Pass 3</span><b>Portion size</b><p>Photographs, standard units, household measures or a known weight.</p></li>
+        <li><div class="shot"><img src="assets/step-4.png" alt="Custom questions about who the participant ate with and dietary supplements."></div><span class="n">Pass 4</span><b>Your questions</b><p>Where they ate, who with, supplements, anything your study needs.</p></li>
+        <li><div class="shot"><img src="assets/step-5.png" alt="Final review listing each meal with its foods and a Submit button."></div><span class="n">Pass 5</span><b>Review and submit</b><p>Prompts for forgotten foods, then optional dietary feedback.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="proof" id="proof" aria-labelledby="ph">
+    <div class="wrap">
+      <div>
+        <h2 id="ph">Evidence a methods section can cite</h2>
+        <ul>
+          <li>Selected for the UK National Diet and Nutrition Survey in 2018; used by the ABS and FSANZ for Australia's 2023 National Nutrition and Physical Activity Survey.</li>
+          <li>Energy 1% lower than interviewer-led recall, n=180 (Bradley et al., Nutrients 2016).</li>
+          <li>Portion photos within 7% of weighed diaries, n=313 (Foster et al., PLoS One 2017). <span class="tbc">TBC: reconcile with About</span></li>
+          <li>Tested against doubly labelled water (Foster et al., J Nutr Sci 2019). <span class="tbc">TBC: headline result</span></li>
+          <li>System Usability Scale 83/100 (Simpson et al., Nutrients 2017).</li>
+        </ul>
+      </div>
+      <div>
+        <table>
+          <caption>Where your study can run</caption>
+          <thead><tr><th scope="col">Instance</th><th scope="col">Run by</th><th scope="col">Data stored in</th><th scope="col">Food databases</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://apac.intake24.app/">Asia-Pacific</a></th><td><span class="tbc">TBC</span></td><td><span class="tbc">TBC</span></td><td>Australia, New Zealand, <span class="tbc">TBC</span></td></tr>
+            <tr><th scope="row"><a href="https://intake24.org/">United Kingdom</a></th><td>University of Cambridge</td><td><span class="tbc">TBC</span></td><td>UK (2,800+ foods, UK figure)</td></tr>
+            <tr><th scope="row">Self-hosted</th><td>Your organisation</td><td>Your servers</td><td>Any, via the <a href="#">localisation toolkit</a></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:14px;color:var(--ink-2);margin-top:12px">Cost: <span class="tbc">TBC: access model and what support is included</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

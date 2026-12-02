@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intake24: self-completed 24-hour dietary recall (mockup A, release)</title>
+<meta name="description" content="Open-source 24-hour dietary recall used by the UK National Diet and Nutrition Survey and the Australian National Nutrition and Physical Activity Survey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#EE672D;          /* brand fill; dark text only on it */
+  --orange-ink:#A93C0C;      /* text and links on white, 6.3:1 */
+  --ink:#1A1410;
+  --ink-2:#4A423D;           /* secondary text, 9.6:1 on white */
+  --rule:#D9D3CE;
+  --rule-strong:#1A1410;
+  --panel:#F3F3F1;
+  --paper:#FFFFFF;
+  --band-ink:#1A1410;        /* on orange, 5.7:1 */
+  --measure:68ch;
+  --gutter:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--ink-2) var(--panel)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums;caret-color:var(--orange-ink)}
+::selection{background:var(--orange);color:var(--ink)}
+a{color:var(--orange-ink);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+.band :focus-visible{outline-color:var(--paper);box-shadow:0 0 0 6px var(--ink)}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:10}
+.skip:focus{left:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
+
+/* masthead */
+.mast{border-bottom:1px solid var(--rule)}
+.mast .wrap{display:flex;align-items:center;gap:32px;min-height:72px}
+.mast .logo{width:148px;height:auto;flex:none}
+.mast nav{margin-left:auto}
+.mast ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.mast nav a{display:block;padding:12px 11px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.mast nav a:hover{text-decoration:underline}
+.mast nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--orange)}
+.instances{font-size:14px;color:var(--ink-2);border-left:1px solid var(--rule);padding-left:20px;white-space:nowrap}
+.instances a{font-weight:600}
+.menu-btn{display:none}
+
+/* title band */
+.band{background:var(--orange);color:var(--band-ink)}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;padding-top:44px;padding-bottom:40px;align-items:end}
+h1{font-weight:800;font-size:clamp(34px,3.7vw,52px);line-height:1.05;letter-spacing:-.025em;margin:0;max-width:22ch;text-wrap:balance}
+.deck{font-size:19px;line-height:1.5;max-width:56ch;margin:18px 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:3px;font-weight:700;font-size:16px;text-decoration:none;transition:background-color .2s cubic-bezier(.16,1,.3,1),color .2s}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#000;text-decoration:none}
+.btn-line{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+.meta{margin:0;font-size:14px;border-top:2px solid var(--band-ink)}
+.meta div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid rgba(26,20,16,.35)}
+.meta dt{font-weight:700}
+.meta dd{margin:0}
+
+/* placeholders */
+.tbc{display:inline;padding:1px 6px;border:1px dashed currentColor;border-radius:3px;background:rgba(26,20,16,.07);font-weight:600;font-size:.92em;white-space:normal}
+.band .tbc{border-color:var(--band-ink)}
+.note-tbc{margin:0;background:var(--ink);color:#fff;font-size:13px;padding:6px var(--gutter);text-align:center}
+.note-tbc .tbc{color:#fff}
+
+/* findings + figure */
+.release{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;padding-top:40px;padding-bottom:56px}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:0 0 14px;font-weight:800}
+.findings{list-style:none;padding:0;margin:0;border-top:2px solid var(--rule-strong)}
+.findings li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.findings .k{font-weight:800;font-size:15px;line-height:1.35;padding-top:2px}
+.findings p{margin:0;max-width:var(--measure)}
+sup{line-height:0}
+sup a{font-size:12px;font-weight:700;text-decoration:none;padding:0 2px}
+sup a:hover{text-decoration:underline}
+.more{margin:18px 0 0;font-weight:600}
+
+figure{margin:0}
+.fig{border-top:2px solid var(--rule-strong);padding-top:16px}
+.fig .photo{position:relative;background:#EDEAEF;aspect-ratio:688/392;overflow:hidden}
+.fig .photo img{width:100%;height:100%;object-fit:cover}
+.fig .grams{position:absolute;right:12px;bottom:12px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;padding:4px 10px;border:1px solid var(--ink)}
+.ladder{margin-top:14px;position:relative}
+.ladder ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.ladder li{position:relative}
+.ladder li img{width:100%;aspect-ratio:72/52;object-fit:cover;border:1px solid var(--rule)}
+.ladder li[aria-current] img{outline:3px solid var(--orange);outline-offset:1px;border-color:transparent}
+.ladder li span{display:block;text-align:center;font-size:13px;color:var(--ink-2);margin-top:4px}
+.axis{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--ink-2);border-top:1px solid var(--ink-2);padding-top:5px}
+figcaption{font-size:14px;line-height:1.5;color:var(--ink-2);margin-top:14px}
+figcaption b{color:var(--ink)}
+
+/* table section */
+.second{background:var(--panel);border-top:1px solid var(--rule)}
+.second .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:56px;padding-top:48px;padding-bottom:64px}
+.second .wrap>*,.release>*{min-width:0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--paper)}
+caption{text-align:left;caption-side:top;font-weight:800;font-size:22px;letter-spacing:-.01em;padding-bottom:12px}
+thead th{text-align:left;font-weight:700;font-size:13px;color:var(--ink-2);padding:10px 12px;border-bottom:2px solid var(--rule-strong);background:var(--panel)}
+tbody th,tbody td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--rule)}
+tbody th{font-weight:700}
+td.yr{white-space:nowrap;font-weight:600}
+.src{font-size:13px;color:var(--ink-2);margin-top:10px}
+aside h2{font-size:22px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;border-top:2px solid var(--rule-strong)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.steps li::before{content:counter(s);font-weight:800;color:var(--orange-ink)}
+.inst{margin-top:28px}
+.inst dl{margin:0;border-top:2px solid var(--rule-strong)}
+.inst div{padding:11px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.inst dt{font-weight:700}
+.inst dd{margin:2px 0 0;color:var(--ink-2)}
+.refs{font-size:13px;line-height:1.5;color:var(--ink-2);padding-top:28px;padding-bottom:40px;border-top:1px solid var(--rule)}
+.refs ol{padding-left:22px;margin:8px 0 0;columns:2;column-gap:48px}
+.refs li{break-inside:avoid;margin-bottom:6px}
+.refs li:target{background:#FCE3D6;color:var(--ink)}
+.refs h2{font-size:15px;margin:0}
+.cite{font-size:13px;margin-top:6px}
+
+@media (prefers-reduced-motion:no-preference){
+  .ladder li img{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+  .ladder li:nth-child(2) img{animation-delay:.05s}.ladder li:nth-child(3) img{animation-delay:.1s}
+  .ladder li:nth-child(4) img{animation-delay:.15s}.ladder li:nth-child(5) img{animation-delay:.2s}
+  .ladder li:nth-child(6) img{animation-delay:.25s}.ladder li:nth-child(7) img{animation-delay:.3s}
+  @keyframes rise{from{transform:translateY(6px);filter:saturate(.2)}to{transform:none;filter:none}}
+}
+
+@media (max-width:1100px){
+  .mast nav,.instances{display:none}
+  .menu-btn{display:inline-flex;margin-left:auto;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:none;font:600 15px "Public Sans",sans-serif;color:var(--ink);border-radius:3px}
+  .band .wrap{grid-template-columns:1fr;gap:28px}
+  .release,.second .wrap{grid-template-columns:1fr;gap:40px}
+  .refs ol{columns:1}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .mast .logo{width:120px}
+  .band .wrap{padding-top:28px;padding-bottom:28px}
+  .deck{font-size:17px}
+  .findings li{grid-template-columns:1fr;gap:4px}
+  .btn{width:100%;justify-content:center}
+  .table-scroll{overflow-x:auto;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter)}
+  table{min-width:560px}
+  .ladder ol{gap:3px}
+  .ladder li span{font-size:12px}
+}
+</style>
+</head>
+<body>
+<p class="note-tbc" role="note">Design mockup. Items in <span class="tbc">dashed boxes</span> need a source from the team.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a href="#" aria-label="Intake24 home"><img class="logo" src="assets/logo.svg" alt="Intake24" width="148" height="35"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#findings" aria-current="page">Evidence</a></li>
+        <li><a href="#used">Surveys</a></li>
+        <li><a href="#run">Run a study</a></li>
+        <li><a href="#">Publications</a></li>
+        <li><a href="#">Guides</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="instances">Instances: <a href="#instances">Asia-Pacific, UK and others</a></p>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band" aria-labelledby="t">
+    <div class="wrap">
+      <div>
+        <h1 id="t">Self-completed 24&#8209;hour dietary recall, chosen for the UK and Australian national nutrition surveys</h1>
+        <p class="deck">Participants record yesterday's food and drink on a phone or computer and choose portions from validated photographs. Intake24 codes every item to the national food composition table, so nutrient data are ready when the recall is submitted.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="mailto:support@intake24.com?subject=Planning%20a%20study%20with%20Intake24">Plan a study with the team
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line" href="https://apac.intake24.app/survey/demo2/generate-user">Try the participant demo</a>
+        </div>
+      </div>
+      <dl class="meta" aria-label="About this tool">
+        <div><dt>Method</dt><dd>Multiple-pass 24-hour recall, self-completed from age 11</dd></div>
+        <div><dt>Maintained by</dt><dd>Monash, Cambridge and Newcastle Universities</dd></div>
+        <div><dt>Licence</dt><dd>Apache 2.0 (code); food data under open licences</dd></div>
+        <div><dt>Access</dt><dd><span class="tbc">TBC: free, cost-recovery or self-hosted</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap release">
+    <section id="findings" aria-labelledby="kf">
+      <h2 id="kf">Key findings</h2>
+      <ul class="findings">
+        <li><span class="k">National surveys</span>
+          <p>Selected in 2018 as the dietary recall for the UK National Diet and Nutrition Survey<sup><a href="#r1" aria-label="Reference 1">1</a></sup>, and used by the Australian Bureau of Statistics and FSANZ for the 2023 National Nutrition and Physical Activity Survey<sup><a href="#r2" aria-label="Reference 2">2</a></sup>.</p></li>
+        <li><span class="k">Energy intake</span>
+          <p>Compared with interviewer-led recall in 180 people aged 11 to 24, Intake24 under-estimated energy by 1% on average<sup><a href="#r3" aria-label="Reference 3">3</a></sup>. Validity was also tested against doubly labelled water<sup><a href="#r6" aria-label="Reference 6">6</a></sup>: <span class="tbc">TBC: one-line DLW result from the authors</span>.</p></li>
+        <li><span class="k">Portion photos</span>
+          <p>Estimates made with the photographs were within 7% of weighed food diaries in 313 children and parents<sup><a href="#r4" aria-label="Reference 4">4</a></sup>. <span class="tbc">TBC: About page says n=300, within 5%</span></p></li>
+        <li><span class="k">Usability</span>
+          <p>Scored 83 out of 100 on the System Usability Scale after four rounds of testing with think-aloud and eye tracking<sup><a href="#r5" aria-label="Reference 5">5</a></sup>. In the Scottish Health Survey field test (n=230), 88% found it easy and enjoyable to use<sup><a href="#r7" aria-label="Reference 7">7</a></sup>.</p></li>
+        <li><span class="k">Scale</span>
+          <p><span class="tbc">TBC: studies run</span> studies in <span class="tbc">TBC: countries</span> countries; <span class="tbc">TBC: recalls collected</span> recalls collected; 18 listed publications.</p></li>
+      </ul>
+      <p class="more"><a href="#">Read the full method and validation summary</a></p>
+    </section>
+
+    <figure class="fig" aria-labelledby="f1cap">
+      <div class="photo">
+        <img src="assets/chips-153g.jpg" alt="A plate of fried chips photographed from above with a knife and fork, the fourth of seven portion photographs." width="688" height="392">
+        <span class="grams">153 g</span>
+      </div>
+      <div class="ladder">
+        <ol aria-label="Seven portion photographs for fried chips, smallest to largest">
+          <li><img src="assets/chips-1.png" alt="Portion 1"><span>1</span></li>
+          <li><img src="assets/chips-2.png" alt="Portion 2"><span>2</span></li>
+          <li><img src="assets/chips-3.png" alt="Portion 3"><span>3</span></li>
+          <li aria-current="true"><img src="assets/chips-4.png" alt="Portion 4, selected"><span>4</span></li>
+          <li><img src="assets/chips-5.png" alt="Portion 5"><span>5</span></li>
+          <li><img src="assets/chips-6.png" alt="Portion 6"><span>6</span></li>
+          <li><img src="assets/chips-7.png" alt="Portion 7"><span>7</span></li>
+        </ol>
+        <div class="axis" aria-hidden="true"><span>5th centile</span><span>equal steps on a log scale</span><span>95th centile</span></div>
+      </div>
+      <figcaption id="f1cap"><b>Figure 1. One portion series, as a participant sees it.</b> Seven photographs of fried chips at equal steps on a log scale, covering the 5th to 95th centile of portions reported in the UK National Diet and Nutrition Survey. The participant picks the closest match and Intake24 records the weight. Screens from the Intake24 documentation.</figcaption>
+    </figure>
+  </div>
+
+  <section class="second" id="used" aria-label="Where Intake24 is used and how to start">
+    <div class="wrap">
+      <div>
+        <div class="table-scroll">
+        <table>
+          <caption>Table 1. Surveys and studies that have used Intake24</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Survey or study</th><th scope="col">Country</th><th scope="col">Partners</th></tr></thead>
+          <tbody>
+            <tr><td class="yr">2023</td><th scope="row">National Nutrition and Physical Activity Survey</th><td>Australia</td><td>ABS, FSANZ, Monash University</td></tr>
+            <tr><td class="yr">2018 on</td><th scope="row">National Diet and Nutrition Survey</th><td>United Kingdom</td><td>Cambridge, Monash and Newcastle Universities</td></tr>
+            <tr><td class="yr">2018</td><th scope="row">Scottish Health Survey pilot</th><td>Scotland</td><td>Food Standards Scotland, Newcastle University</td></tr>
+            <tr><td class="yr">2019</td><th scope="row">South Asia Biobank</th><td>Sri Lanka, India, Pakistan, Bangladesh</td><td>Cambridge University and local teams</td></tr>
+            <tr><td class="yr">2016</td><th scope="row">NoHoW</th><td>Portugal, Denmark</td><td>Parker Institute, University of Lisbon</td></tr>
+            <tr><td class="yr">2016</td><th scope="row">UAE Healthy Futures (Arabic, right to left)</th><td>United Arab Emirates</td><td>NYU Abu Dhabi</td></tr>
+            <tr><td class="yr">2015</td><th scope="row">LiLACS, adults aged 80 and over</th><td>New Zealand</td><td>University of Auckland</td></tr>
+            <tr><td class="yr">2022</td><th scope="row">Malay, Mandarin and Tamil versions</th><td>Malaysia</td><td>Monash Malaysia. <span class="tbc">TBC: validation status</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="src">Source: Intake24 project history (About page). Partner names as published; <span class="tbc">TBC: permission to list ABS, FSANZ, FSA and OHID</span></p>
+      </div>
+
+      <aside id="run" aria-labelledby="runh">
+        <h2 id="runh">Starting a study</h2>
+        <ol class="steps">
+          <li>Email the team with your country, age range, sample size and fieldwork dates.</li>
+          <li>Pick an instance and food database, or adapt one with the localisation toolkit.</li>
+          <li>Set up meals, extra questions, branding and optional dietary feedback.</li>
+          <li>Send participants their survey links.</li>
+          <li>Download coded nutrient data (CSV) as recalls come in.</li>
+        </ol>
+        <p class="cite">Typical lead time: <span class="tbc">TBC: weeks from first email to first recall</span></p>
+        <div class="inst" id="instances">
+          <h2>Instances</h2>
+          <dl>
+            <div><dt>Asia-Pacific: <a href="https://apac.intake24.app/">apac.intake24.app</a></dt><dd>Operated by <span class="tbc">TBC</span>. Data stored in <span class="tbc">TBC: region</span></dd></div>
+            <div><dt>United Kingdom: <a href="https://intake24.org/">intake24.org</a></dt><dd>Run by the University of Cambridge. Data stored in <span class="tbc">TBC: region</span></dd></div>
+            <div><dt>Other regions</dt><dd><span class="tbc">TBC: list, or self-host from GitHub</span></dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap refs" aria-labelledby="refh">
+    <h2 id="refh">References</h2>
+    <ol>
+      <li id="r1">Amoutzopoulos B, et al. Rationalisation of the UK Nutrient Databank for incorporation in a web-based dietary recall for implementation in the UK National Diet and Nutrition Survey Rolling Programme. Nutrients. 2022;14(21):4551.</li>
+      <li id="r2"><span class="tbc">TBC: ABS or FSANZ citation for the 2023 NNPAS</span></li>
+      <li id="r3">Bradley J, et al. Comparison of INTAKE24 (an online 24-h dietary recall tool) with interviewer-led 24-h recall in 11–24 year-old. Nutrients. 2016;8(6):358.</li>
+      <li id="r4">Foster E, et al. Development of food photographs for use with children aged 18 months to 16 years: comparison against weighed food diaries. PLoS One. 2017;12(2):e0169084.</li>
+      <li id="r5">Simpson E, et al. Iterative development of an online dietary recall tool: INTAKE24. Nutrients. 2017;9(2):118.</li>
+      <li id="r6">Foster E, et al. Validity and reliability of an online self-report 24-h dietary recall method (Intake24): a doubly labelled water study and repeated-measures analysis. J Nutr Sci. 2019;8:e29.</li>
+      <li id="r7">Rowland M, et al. Field testing of the use of INTAKE24 in a sample of young people and adults living in Scotland. Newcastle University; 2016.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

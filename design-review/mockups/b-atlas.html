@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intake24: participants pick the plate, Intake24 codes the nutrients (mockup B, atlas)</title>
+<meta name="description" content="Open-source 24-hour dietary recall with validated portion photographs and automatic nutrient coding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* studio sweep sampled from the portion photographs */
+  --sweep-top:#B9AFBA;
+  --sweep-mid:#DCD6DE;
+  --sweep-low:#F3F0F5;
+  --orange:#EE672D;
+  --orange-ink:#9A3709;     /* 5.8:1 on --sweep-mid */
+  --ink:#1B1619;
+  --ink-2:#4B434A;          /* 7.7:1 on #F3F0F5 */
+  --card:#FFFFFF;
+  --rule:#CFC7D0;
+  --gutter:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--orange) var(--sweep-low)}
+body{margin:0;background:var(--sweep-low);color:var(--ink);font:400 17px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;font-variant-numeric:tabular-nums;caret-color:var(--orange)}
+::selection{background:var(--ink);color:var(--sweep-low)}
+a{color:var(--orange-ink);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:10}
+.skip:focus{left:8px}
+.display{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-optical-sizing:auto}
+
+/* hero carries the photo studio's sweep across the whole viewport */
+body{background:linear-gradient(180deg,var(--sweep-top) 0,var(--sweep-mid) 420px,var(--sweep-low) 860px) no-repeat,var(--sweep-low)}
+.top{display:flex;align-items:center;gap:28px;padding:18px var(--gutter);max-width:1440px;margin:0 auto}
+.top img{width:136px;height:auto}
+.top nav{margin-left:auto}
+.top ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.top nav a{display:block;padding:10px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.top nav a:hover{background:rgba(255,255,255,.55)}
+.region{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.region svg{width:16px;height:16px}
+.menu{display:none}
+
+.stage{max-width:1440px;margin:0 auto;padding:12px var(--gutter) 56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:center}
+h1{font-weight:800;font-size:clamp(38px,4.6vw,70px);line-height:1;letter-spacing:-.03em;margin:0 0 22px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--orange-ink)}
+.deck{font-size:19px;line-height:1.5;max-width:44ch;margin:0 0 28px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.btn-main{background:var(--orange);color:var(--ink);box-shadow:0 6px 16px -6px rgba(154,55,9,.55)}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(154,55,9,.6)}
+.btn-ghost{background:rgba(255,255,255,.7);color:var(--ink)}
+.btn-ghost:hover{background:#fff}
+.small{font-size:14px;color:var(--ink-2);margin:14px 0 0}
+
+/* the atlas plate */
+.plate{position:relative}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.55);margin-bottom:14px}
+.tabs button{font:700 14px "Atkinson Hyperlegible Next",sans-serif;color:var(--ink);background:none;border:0;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.prompt{font-size:18px;margin:0 0 10px;color:var(--ink)}
+.prompt b{font-weight:700}
+.photo{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:688/400;box-shadow:0 30px 60px -30px rgba(60,40,60,.45)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s cubic-bezier(.16,1,.3,1)}
+.photo img[hidden]{display:block;opacity:0}
+.tag{position:absolute;right:14px;bottom:14px;background:#fff;color:var(--ink);font:800 18px "Bricolage Grotesque",sans-serif;padding:6px 12px;border-radius:4px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.series{position:relative;display:grid;gap:6px;margin-top:12px}
+.series img{width:100%;aspect-ratio:72/52;object-fit:cover;border-radius:3px}
+.frame{position:absolute;top:-4px;height:calc(100% + 8px);border:3px solid var(--orange);border-radius:6px;pointer-events:none;transition:left .5s cubic-bezier(.16,1,.3,1),width .5s cubic-bezier(.16,1,.3,1)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-top:8px}
+.credit{font-size:12px;color:var(--ink-2);margin-top:6px}
+
+/* below the fold */
+.flow{max-width:1440px;margin:0 auto;padding:64px var(--gutter) 24px}
+h2{font-weight:800;font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 28px;max-width:22ch}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.6fr);align-items:stretch;gap:16px}
+.link{background:var(--card);border-radius:6px;padding:18px 18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px -18px rgba(60,40,60,.35)}
+.link h3{font:800 18px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.link p{margin:0;font-size:15px;color:var(--ink-2)}
+.arrow{align-self:center;color:var(--orange-ink)}
+.arrow svg{width:28px;height:28px}
+.mini{display:flex;gap:10px;align-items:center;margin-top:12px}
+.mini img{width:72px;border-radius:3px;outline:3px solid var(--orange);outline-offset:1px}
+.code{font-size:15px;margin-top:12px;border-top:1px solid var(--rule)}
+.code div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.code dt{color:var(--ink-2)}
+.code dd{margin:0;font-weight:700}
+.cols{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0;list-style:none}
+.cols li{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--sweep-low);border:1px solid var(--rule)}
+.tbc{padding:1px 6px;border:1px dashed currentColor;border-radius:3px;background:rgba(27,22,25,.08);font-weight:700;font-size:.92em}
+
+.proof{max-width:1440px;margin:0 auto;padding:40px var(--gutter) 72px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px)}
+.proof ul{list-style:none;margin:0;padding:0}
+.proof li{padding:14px 0;border-top:1px solid var(--rule);max-width:62ch}
+.proof li:last-child{border-bottom:1px solid var(--rule)}
+.proof strong{font-weight:700}
+.regions h3{font:800 20px "Bricolage Grotesque",sans-serif;margin:0 0 12px}
+.regions ul li{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.regions .go{font-weight:700;white-space:nowrap}
+.note-tbc{margin:0;background:var(--ink);color:#fff;font-size:13px;padding:6px var(--gutter);text-align:center}
+.note-tbc .tbc{color:#fff}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:1100px){
+  .top nav{display:none}
+  .menu{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 15px "Atkinson Hyperlegible Next",sans-serif}
+  .region{margin-left:auto}
+  .stage,.proof{grid-template-columns:1fr}
+  .chain{grid-template-columns:1fr}
+  .arrow{justify-self:center;transform:rotate(90deg)}
+}
+@media (max-width:560px){
+  .top{gap:10px;padding-top:12px}
+  .top img{width:112px}
+  .region span{display:none}
+  .stage{padding-bottom:40px;gap:22px}
+  /* phones: the plate comes straight after the headline so the mechanism is in the first screen */
+  .stage>div:first-child{display:contents}
+  .stage h1{order:1;margin:0}
+  .plate{order:2}
+  .cta{order:3}
+  .deck{order:4;margin:0}
+  .small{order:5;margin:0}
+  .deck{font-size:17px}
+  .btn{width:100%;justify-content:center}
+  .tabs{display:flex;width:100%}
+  .tabs button{flex:1;padding:0 6px}
+  .prompt{font-size:16px}
+  .series{gap:3px}
+}
+</style>
+</head>
+<body>
+<p class="note-tbc" role="note">Design mockup. Items in <span class="tbc">dashed boxes</span> need a source from the team.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+    <a href="#" aria-label="Intake24 home"><img src="assets/logo.svg" alt="Intake24" width="136" height="32"></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#">How it works</a></li>
+      <li><a href="#proof">Evidence</a></li>
+      <li><a href="#regions">Run a study</a></li>
+      <li><a href="#">Publications</a></li>
+      <li><a href="#">Guides</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul></nav>
+    <a class="region" href="#regions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>Regions</span></a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
+  </header>
+
+<main id="main">
+  <section class="stage" aria-labelledby="h">
+    <div>
+      <h1 id="h" class="display">Participants pick the plate that matches. <em>Intake24 codes the nutrients.</em></h1>
+      <p class="deck">An open-source 24-hour dietary recall that people complete on their own phone or computer. Portion photographs were tested against weighed food diaries, and every food is linked to a national composition table, so the data are ready when the recall is submitted.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="mailto:support@intake24.com?subject=Planning%20a%20study%20with%20Intake24">Plan a study with the team</a>
+        <a class="btn btn-ghost" href="https://apac.intake24.app/survey/demo2/generate-user">Try the participant demo</a>
+      </div>
+      <p class="small">Used by the UK National Diet and Nutrition Survey and the Australian Bureau of Statistics.</p>
+    </div>
+
+    <div class="plate">
+      <div class="tabs" role="tablist" aria-label="Portion examples">
+        <button role="tab" aria-selected="true" aria-controls="plate" data-k="chips">Chips</button>
+        <button role="tab" aria-selected="false" aria-controls="plate" data-k="cereal">Breakfast cereal</button>
+        <button role="tab" aria-selected="false" aria-controls="plate" data-k="banana">Bananas</button>
+      </div>
+      <div id="plate" role="tabpanel" aria-live="polite">
+        <p class="prompt" id="prompt">Using these pictures, choose how much <b>chips, fried</b> you had.</p>
+        <div class="photo">
+          <img data-k="chips" src="assets/chips-153g.jpg" alt="Fourth of seven photographs: a plate of fried chips with a knife and fork." width="688" height="392">
+          <img data-k="cereal" src="assets/cereal-41g.jpg" alt="Third of the series: a bowl of flaked breakfast cereal with a spoon." width="680" height="395" hidden>
+          <img data-k="banana" src="assets/bananas-guide.jpg" alt="Five bananas in a tray, numbered 5 to 1 from largest to smallest." width="700" height="440" hidden>
+          <span class="tag" id="tag">153 g</span>
+        </div>
+        <div class="series" id="series" aria-hidden="true"></div>
+        <div class="scale" id="scale"><span>Smallest photo</span><span>Equal steps on a log scale</span><span>Largest photo</span></div>
+        <p class="credit">Real survey screens from the Intake24 documentation.</p>
+      </div>
+    </div>
+  </section>
+
+<section class="flow" aria-labelledby="f">
+  <h2 id="f" class="display">From that one tap to a row in your dataset</h2>
+  <div class="chain">
+    <div class="link">
+      <h3>The participant chooses</h3>
+      <p>Most foods have seven photographs, from the 5th to the 95th centile of portions in the UK National Diet and Nutrition Survey. Standard units, household measures and known weights are there too.</p>
+      <div class="mini"><img src="assets/chips-4.png" alt="Selected chips photograph"><span>Photo 4 of 7</span></div>
+    </div>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    <div class="link">
+      <h3>Intake24 matches and weighs it</h3>
+      <dl class="code">
+        <div><dt>Food</dt><dd>Chips, fried</dd></div>
+        <div><dt>Portion</dt><dd>153 g</dd></div>
+        <div><dt>Composition table</dt><dd>National, per instance</dd></div>
+      </dl>
+    </div>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    <div class="link">
+      <h3>You download coded data</h3>
+      <p>One CSV row per food or drink, available as soon as the recall is submitted. Columns include:</p>
+      <ul class="cols">
+        <li>Date and time</li><li>Meal name</li><li>Energy (kJ, kcal)</li><li>Protein</li><li>Fat</li><li>Carbohydrate</li><li>Free sugars</li><li>AOAC fibre</li><li>24 micronutrients</li><li>Food groups</li><li>Your own questions</li>
+      </ul>
+      <p style="margin-top:12px"><a href="#"><span class="tbc">TBC: working sample CSV link (current one returns 404)</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof" aria-labelledby="p">
+  <div>
+    <h2 id="p" class="display">Validation and usability results</h2>
+  </div>
+  <div>
+    <ul>
+      <li>Portion estimates <strong>within 7%</strong> of weighed food diaries in 313 children and parents (Foster et al., PLoS One 2017). <span class="tbc">TBC: reconcile with n=300, 5% on About</span></li>
+      <li>Energy intake <strong>1% lower</strong> than interviewer-led recall in 180 people aged 11 to 24 (Bradley et al., Nutrients 2016).</li>
+      <li>Validity against <strong>doubly labelled water</strong> (Foster et al., J Nutr Sci 2019). <span class="tbc">TBC: headline result</span></li>
+      <li><strong>83/100</strong> on the System Usability Scale after four rounds of user testing (Simpson et al., Nutrients 2017).</li>
+    </ul>
+    <div class="regions" id="regions" style="margin-top:36px">
+      <h3>Where your study would run</h3>
+      <ul>
+        <li><span>Asia-Pacific, run by <span class="tbc">TBC</span></span><a class="go" href="https://apac.intake24.app/">apac.intake24.app</a></li>
+        <li><span>United Kingdom, University of Cambridge</span><a class="go" href="https://intake24.org/">intake24.org</a></li>
+        <li><span>Food databases: UK, Australia, New Zealand, Denmark, Portugal, UAE and more</span><span class="tbc">TBC: current list</span></li>
+        <li><span>Cost and support</span><span class="tbc">TBC: access model</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const sets={
+  chips:{prompt:'Using these pictures, choose how much <b>chips, fried</b> you had.',tag:'153 g',thumbs:[1,2,3,4,5,6,7].map(n=>`assets/chips-${n}.png`),sel:3,scale:true},
+  cereal:{prompt:'Using these pictures, choose how much <b>breakfast cereal</b> you had.',tag:'41 g',thumbs:[1,2,3,4,5].map(n=>`assets/cereal-${n}.png`),sel:2,scale:false},
+  banana:{prompt:'Please select the item you had or the closest match.',tag:'',thumbs:[],sel:-1,scale:false}
+};
+const series=document.getElementById('series'),frame=document.createElement('span');frame.className='frame';
+function show(k){
+  const s=sets[k];
+  document.getElementById('prompt').innerHTML=s.prompt;
+  const tg=document.getElementById('tag');tg.textContent=s.tag;tg.hidden=!s.tag;
+  document.querySelectorAll('.photo img').forEach(i=>i.hidden=i.dataset.k!==k);
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  series.innerHTML='';series.style.gridTemplateColumns=`repeat(${s.thumbs.length||1},minmax(0,104px))`;
+  s.thumbs.forEach(src=>{const i=new Image();i.src=src;i.alt='';series.appendChild(i)});
+  document.getElementById('scale').style.visibility=s.scale?'visible':'hidden';
+  if(s.sel>=0){series.appendChild(frame);requestAnimationFrame(()=>{const t=series.children[s.sel];frame.style.left=(t.offsetLeft-4)+'px';frame.style.width=(t.offsetWidth+8)+'px'})}
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+addEventListener('resize',()=>show(document.querySelector('.tabs [aria-selected="true"]').dataset.k));
+show('chips');
+</script>
+</body>
+</html>
