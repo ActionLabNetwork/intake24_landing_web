@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/PageBand.astro';
+
+export async function getStaticPaths() {
+	const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+	return guides.map((guide, i) => ({
+		params: { slug: guide.id },
+		props: { guide, next: guides[i + 1] ?? null },
+	}));
+}
+
+const { guide, next } = Astro.props;
+const { Content } = await render(guide);
+---
+
+<Base title={guide.data.title} description={guide.data.description}>
+	<PageBand title={guide.data.title} crumbs={[{ href: '/resources', label: 'Resources' }]}>
+		<p>{guide.data.description}</p>
+	</PageBand>
+
+	<div class="wrap page">
+		<article class="guide">
+			<Content />
+		</article>
+		<nav class="guide-nav" aria-label="More guides">
+			<a href="/resources#how-to">All how-to guides</a>
+			{next && <a href={`/how-to-guides/${next.id}`}>Next: {next.data.title}</a>}
+		</nav>
+	</div>
+</Base>
+
+<style>
+	.guide {
+		max-width: 820px;
+	}
+	.guide :global(p),
+	.guide :global(li) {
+		max-width: var(--measure);
+	}
+	.guide :global(h2) {
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+		margin-top: 48px;
+	}
+	.guide > :global(ol),
+	.guide > :global(ul) {
+		padding-left: 1.4em;
+	}
+	.guide :global(ol ol) {
+		list-style: lower-alpha;
+		padding-left: 1.4em;
+		margin-top: 8px;
+	}
+	.guide :global(li) {
+		margin-bottom: 14px;
+	}
+	.guide :global(li::marker) {
+		font-weight: 800;
+		color: var(--orange-ink);
+	}
+	.guide :global(img) {
+		margin: 12px 0 4px;
+		border: 1px solid var(--rule);
+		max-width: min(100%, 720px);
+	}
+	.guide-nav {
+		margin-top: 48px;
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 32px;
+		font-weight: 700;
+	}
+	.guide-nav a {
+		display: inline-block;
+		padding: 8px 0;
+	}
+</style>

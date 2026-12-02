@@ -1,0 +1,29 @@
+---
+import { resolveReferences } from '../lib/rich';
+import Tbc from './Tbc.astro';
+
+interface Props {
+	ids: string[];
+	columns?: boolean;
+	heading?: string;
+}
+const { ids, columns = false, heading = 'References' } = Astro.props;
+const refs = await resolveReferences(ids);
+const hid = `refs-${heading.toLowerCase().replace(/\W+/g, '-')}`;
+---
+
+<section class:list={['refs', { 'refs--cols': columns }]} aria-labelledby={hid}>
+	<h2 id={hid}>{heading}</h2>
+	<ol>
+		{
+			refs.map((r) => (
+				<li id={`ref-${r.id}`}>
+					{r.authors}.{' '}
+					{r.url && !r.broken ? <a href={r.url}>{r.title}</a> : r.title}. {r.details}.
+					{r.broken && <Tbc text="the published link to this document returns 404" />}
+					{r.note && <Tbc text={r.note} />}
+				</li>
+			))
+		}
+	</ol>
+</section>

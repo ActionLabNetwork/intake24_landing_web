@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import { NAV } from '../lib/site';
+---
+
+<Base title="Page not found" description="This page does not exist on intake24.app.">
+	<PageBand title="Page not found">
+		<p>There is no page at this address. It may have moved when the site was rebuilt, or the link may have a typo.</p>
+		<Fragment slot="actions">
+			<a class="btn btn-ink" href="/">Go to the home page</a>
+		</Fragment>
+	</PageBand>
+	<div class="wrap page">
+		<h2>Pages on this site</h2>
+		<ul class="ruled-links">
+			{
+				NAV.map((n) => (
+					<li>
+						<a href={n.href}>{n.label}</a>
+					</li>
+				))
+			}
+			<li><a href="/about/behind-intake">The people behind Intake24</a></li>
+			<li><a href="/resources#how-to">How-to guides for researchers</a></li>
+		</ul>
+	</div>
+</Base>
+
+<style>
+	h2 {
+		font-size: var(--step-2);
+	}
+	.ruled-links {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		max-width: 520px;
+		border-top: 2px solid var(--ink);
+	}
+	.ruled-links a {
+		display: block;
+		padding: 12px 0;
+		border-bottom: 1px solid var(--rule);
+		font-weight: 600;
+	}
+</style>

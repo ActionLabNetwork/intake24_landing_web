@@ -1,0 +1,150 @@
+# Intake24 publications, carried over from the Publications page of the Vue site.
+# Links were checked on 2026-12-02. `link: broken` means the published link returned 404.
+- id: bradley-2016
+  category: paper
+  order: 1
+  authors: Bradley J, Simpson E, Poliakov I, Matthews JN, Olivier P, Adamson AJ, Foster E
+  title: "Comparison of INTAKE24 (an online 24-h dietary recall tool) with interviewer-led 24-h recall in 11–24 year-old"
+  details: "Nutrients. 2016 Jun 9;8(6):358"
+  year: 2016
+  url: https://www.mdpi.com/2072-6643/8/6/358
+- id: simpson-2017
+  category: paper
+  order: 2
+  authors: Simpson E, Bradley J, Poliakov I, Jackson D, Olivier P, Adamson AJ, Foster E
+  title: "Iterative development of an online dietary recall tool: INTAKE24"
+  details: "Nutrients. 2017 Feb 9;9(2):118"
+  year: 2017
+  url: https://www.mdpi.com/2072-6643/9/2/118
+- id: rowland-2018
+  category: paper
+  order: 3
+  authors: Rowland MK, Adamson AJ, Poliakov I, Bradley J, Simpson E, Olivier P, Foster E
+  title: "Field testing of the use of intake24—an online 24-hour dietary recall system"
+  details: "Nutrients. 2018 Nov 6;10(11):1690"
+  year: 2018
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6266941/
+- id: osadchiy-2019
+  category: paper
+  order: 4
+  authors: Osadchiy T, Poliakov I, Olivier P, Rowland M, Foster E
+  title: "Recommender system based on pairwise association rules"
+  details: "Expert Systems with Applications. 2019 Jan 1;115:535-42"
+  year: 2019
+  url: https://www.sciencedirect.com/science/article/pii/S095741741830441X
+- id: foster-2019
+  category: paper
+  order: 5
+  authors: Foster E, Lee C, Imamura F, Hollidge SE, Westgate KL, Venables MC, Poliakov I, Rowland MK, Osadchiy T, Bradley JC, Simpson EL, Adamson AJ, Olivier P, Wareham N, Forouhi NG, Brage S
+  title: "Validity and reliability of an online self-report 24-h dietary recall method (Intake24): a doubly labelled water study and repeated-measures analysis"
+  details: "Journal of Nutritional Science. 2019;8:e29"
+  year: 2019
+  url: https://pubmed.ncbi.nlm.nih.gov/31501691/
+- id: osadchiy-2020
+  category: paper
+  order: 6
+  authors: Osadchiy T, Poliakov I, Olivier P, Rowland M, Foster E
+  title: "Progressive 24-hour recall: usability study of short retention intervals in web-based dietary assessment surveys"
+  details: "Journal of Medical Internet Research. 2020 Feb 3;22(2):e13266"
+  year: 2020
+  url: https://www.jmir.org/2020/2/e13266/
+- id: amoutzopoulos-2022
+  category: paper
+  order: 7
+  authors: Amoutzopoulos B, Steer T, Roberts C, Collins D, Trigg K, Barratt R, Abraham S, Cole DJ, Mulligan A, Foreman J, Farooq A
+  title: "Rationalisation of the UK Nutrient Databank for incorporation in a web-based dietary recall for implementation in the UK National Diet and Nutrition Survey Rolling Programme"
+  details: "Nutrients. 2022 Oct 28;14(21):4551"
+  year: 2022
+  link: none
+
+- id: foster-2014-report
+  category: report
+  order: 8
+  authors: Foster E, Delve J, Simpson E, Breininger SP
+  title: "Comparison study: INTAKE24 vs interviewer led recall. Final report"
+  details: "Food Standards Agency. 2014 Oct"
+  year: 2014
+  url: https://www.intake24.com/assets/papers/Intake24-Comparison-report.pdf
+- id: rowland-2016-report
+  category: report
+  order: 9
+  authors: Rowland M, Poliakov I, Christie S, Simpson E, Foster E
+  title: "Field testing of the use of INTAKE24 in a sample of young people and adults living in Scotland"
+  details: "Newcastle University: Newcastle upon Tyne, UK. 2016"
+  year: 2016
+  url: https://intake24.co.uk/assets/papers/INTAKE24_FINAL_REPORT.pdf
+  link: broken
+- id: rowland-2020-report
+  category: report
+  order: 10
+  authors: Rowland M, Rose J, McLean J, Knudsen L, Poliakov I, Foster E, Adamson AJ
+  title: "Pilot of Intake24 in the Scottish Health Survey"
+  details: "2020"
+  year: 2020
+  url: https://www.foodstandards.gov.scot/downloads/Pilot_of_Intake24_in_the_Scottish_Health_Survey_-_Final_Report.pdf
+
+- id: delve-2015
+  category: abstract
+  order: 11
+  authors: Delve J, Simpson E, Adamson AJ, Poliakov I, Olivier P, Foster E
+  title: "Comparison of INTAKE24 (an online 24hr dietary recall tool) with an interviewer-led 24hr recall method in 11–16 year olds"
+  details: "Proceedings of the Nutrition Society. 2015;74(OCE1):E62"
+  year: 2015
+  url: https://www.cambridge.org/core/journals/proceedings-of-the-nutrition-society/article/comparison-of-intake24-an-online-24hr-dietary-recall-tool-with-an-interviewerled-24hr-recall-method-in-1116-year-olds/D90F8DEC84BC6BBBE0DC99BD4CBD7292
+- id: bradley-2016-abstract
+  category: abstract
+  order: 12
+  authors: Bradley J, Simpson E, Adamson AJ, Poliakov I, Olivier P, Foster E
+  title: "Comparison of online 24hr dietary recalls using INTAKE24 with interviewer-led 24hr recalls in 11–24 year olds"
+  details: "Proceedings of the Nutrition Society. 2016;75(OCE3)"
+  year: 2016
+  url: https://www.cambridge.org/core/journals/proceedings-of-the-nutrition-society/article/comparison-of-online-24hr-dietary-recalls-using-intake24-with-interviewerled-24hr-recalls-in-1124-year-olds/E530758D493D75CBDD9523F9347AC56B
+- id: osadchiy-2019-abstract
+  category: abstract
+  order: 13
+  authors: Osadchiy T, Poliakov I, Olivier P, Rowland M, Foster E
+  title: "Validation of a recommender system for prompting omitted foods in online dietary assessment surveys"
+  details: "Proceedings of the 13th EAI International Conference on Pervasive Computing Technologies for Healthcare. 2019 May 20:208-215"
+  year: 2019
+  url: https://arxiv.org/pdf/1903.12264.pdf
+
+- id: foster-2010
+  category: formative
+  order: 14
+  authors: Foster E, Hawkins A, Stamp E, Adamson AJ
+  title: "Development and validation of an interactive portion size assessment system (IPSAS)"
+  details: "Proceedings of the Nutrition Society. 2010;69(OCE6)"
+  year: 2010
+  url: https://www.cambridge.org/core/journals/proceedings-of-the-nutrition-society/article/development-and-validation-of-an-interactive-portion-size-assessment-system-ipsas/BCFBFFB0762B8EE3EF169FD55EBAAD73
+- id: foster-2012
+  category: formative
+  order: 15
+  authors: Foster E, Adamson AJ
+  title: "Development and validation of the Young Person's Food Atlas"
+  details: "Proceedings of the Nutrition Society. 2012;71(OCE2):E195"
+  year: 2012
+  url: https://www.cambridge.org/core/journals/proceedings-of-the-nutrition-society/article/development-and-validation-of-the-young-persons-food-atlas/077673DE78CD4586B0E80AF575DF0A6A
+- id: foster-2014-ipsas
+  category: formative
+  order: 16
+  authors: Foster E, Hawkins A, Simpson E, Adamson AJ
+  title: "Developing an interactive portion size assessment system (IPSAS) for use with children"
+  details: "Journal of Human Nutrition and Dietetics. 2014 Jan;27:18-25"
+  year: 2014
+  url: https://pubmed.ncbi.nlm.nih.gov/23682796/
+- id: foster-2014-scran
+  category: formative
+  order: 17
+  authors: Foster E, Hawkins A, Delve J, Adamson AJ
+  title: "Reducing the cost of dietary assessment: Self-Completed Recall and Analysis of Nutrition for use with children (SCRAN 24)"
+  details: "Journal of Human Nutrition and Dietetics. 2014 Jan;27:26-35"
+  year: 2014
+  url: https://onlinelibrary.wiley.com/doi/abs/10.1111/jhn.12108
+- id: foster-2017
+  category: formative
+  order: 18
+  authors: Foster E, Hawkins A, Barton KL, Stamp E, Matthews JN, Adamson AJ
+  title: "Development of food photographs for use with children aged 18 months to 16 years: comparison against weighed food diaries. The Young Person's Food Atlas (UK)"
+  details: "PLoS One. 2017 Feb 15;12(2):e0169084"
+  year: 2017
+  url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0169084

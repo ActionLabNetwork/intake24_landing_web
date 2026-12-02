@@ -1,0 +1,121 @@
+# Project chronology, carried over from the About page timeline of the Vue site.
+# `conflicts` lists other pages or sources that state a different figure.
+- id: "2022"
+  year: 2022
+  title: Intake24 developed for use in Malaysia and Indonesia
+  body: >-
+    The system is being developed for Malaysia, including translation into Malay, Mandarin and
+    Tamil and the addition of local foods and portion images. Once developed, Intake24 Malaysia
+    will undergo relative validation against interviewer-led recalls.
+    {{tbc:has the Malaysian validation started or finished?}}
+  partners: Monash Malaysia
+- id: "2020"
+  year: 2020
+  title: Selected for the Australian National Nutrition and Physical Activity Survey
+  body: >-
+    The Australian Bureau of Statistics and Food Standards Australia New Zealand developed and
+    deployed the system for the 2023 National Nutrition and Physical Activity Survey, including
+    methods for bulk uploading of food databases.
+  partners: Monash University, ABS, FSANZ
+- id: "2019"
+  year: 2019
+  title: Developed for the South Asia Biobank study
+  body: >-
+    Intake24 was adapted for Sri Lanka, India, Pakistan and Bangladesh by adding local foods and
+    portion size images for use in the South Asia Biobank study.
+  partners: Cambridge University with local country teams
+  conflicts:
+    - value: South Asia adapted in 2019
+      where: About page timeline
+    - value: South Asia food database “in development”
+      where: Home page, localised food databases
+- id: "2018"
+  year: 2018
+  title: Adapted for Australia, piloted in the Scottish Health Survey, selected for the UK National Diet and Nutrition Survey
+  body: >-
+    Intake24 was pilot tested alongside the main data collection for the Scottish Health Survey.
+    Almost 80% of those who agreed to complete Intake24 completed one or more recalls.
+    {{cite:rowland-2020-report}} Following a review of automated dietary assessment tools,
+    Intake24 was selected as the new method for dietary data collection in the UK National Diet
+    and Nutrition Survey (NDNS) and was further developed for NDNS (Cambridge, Monash and
+    Newcastle Universities). Intake24 was also adapted for use in Australia (Monash and Newcastle
+    Universities).
+  partners: Newcastle, Cambridge and Monash Universities
+- id: "2016"
+  year: 2016
+  title: Versions for Denmark, Portugal and the United Arab Emirates
+  body: >-
+    Versions for Portugal and Denmark were developed for the NoHoW study, with translation, local
+    foods and portion images. A version for the UAE Healthy Futures study added right-to-left text
+    for Arabic script.
+  partners: Newcastle University, The Parker Institute Denmark, University of Lisbon, New York University Abu Dhabi
+- id: "2015"
+  year: 2015
+  title: Adapted for New Zealand
+  body: >-
+    Intake24 was adapted for New Zealand with regional foods linked to the local food composition
+    database and new portion size images. It was used as an interviewer-administered tool in the
+    LiLACS study with Māori and non-Māori people aged 80 years and over.
+  partners: Newcastle University, University of Auckland
+- id: "2014"
+  year: 2014
+  title: Field testing in the Scottish Health Survey population
+  body: >-
+    Intake24 was field tested in the Scottish Health Survey population (n=230). Users reported the
+    system to be easy and enjoyable to use (88%), felt it accurately captured their diet (71%) and
+    said it did not take too long to complete (87%).
+  partners: Newcastle University
+  conflicts:
+    - value: Field test dated 2014, n=230; 88% easy and enjoyable, 71% accurate, 87% not too long
+      where: About page timeline
+    - value: Field test report dated 2016
+      where: Publications page (Rowland et al. 2016)
+    - value: 230 completed a recall; over 80% found it easy to follow, 57% enjoyed it, over 75% said it captured their intake accurately
+      where: Rowland et al. 2018, Nutrients 10(11):1690
+- id: "2012"
+  year: 2012
+  title: Development and relative validation of Intake24
+  body: >-
+    Development was a four-stage iterative process of user interaction and evaluation, starting
+    with tests of the SCRAN24 system. Feedback came from think-aloud sessions, eye tracking,
+    semi-structured interviews and the System Usability Scale. Compared with interviewer-led
+    recalls in people aged 11 to 24 years (n=180), mean intakes of energy and macronutrients were
+    very similar. {{cite:bradley-2016}}
+  partners: Newcastle University
+- id: "2010"
+  year: 2010
+  title: SCRAN24, a prototype computer-based 24-hour recall
+  body: >-
+    IPSAS was developed into a prototype self-completed dietary recall for children aged 11 years
+    and over (SCRAN24). Focus groups used paper-based activities to simulate tasks in the
+    software. Small-scale testing found that young people received it well and could complete it
+    in a reasonable time. {{cite:foster-2014-scran}}
+  partners: Newcastle University
+- id: "2007"
+  year: 2007
+  title: Development and validation of IPSAS and the Young Person's Food Atlas
+  body: >-
+    IPSAS and the food photographs were extended to cover the top 100 foods (UK) and tested with
+    parents and their children against weighed food diaries (n=300). Mean estimates were within
+    5% of the weighed diary, and children aged 11 years and over were as good as their parents at
+    estimating portion size.
+  partners: Newcastle University
+  conflicts:
+    - value: n=300, mean estimates within 5% of the weighed diary
+      where: About page timeline
+    - value: n=313 children and parents, mean estimates within 7% of the weighed diary
+      where: Science behind page
+- id: "2004"
+  year: 2004
+  title: Pilot study of portion size tools for children
+  body: >-
+    Three portion size tools were developed and tested with children aged 4 to 16: food models,
+    food photographs and a computer system (IPSAS). Children (n=200) were served 20 foods and
+    estimated the amount eaten with each tool. Food photographs and IPSAS showed good accuracy,
+    with precision increasing with age. {{cite:foster-2008}}
+  partners: Newcastle University
+  conflicts:
+    - value: 20 foods, children aged 4 to 16
+      where: About page timeline
+    - value: 22 foods, children aged 4 to 11
+      where: Science behind page

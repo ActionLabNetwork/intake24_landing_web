@@ -1,0 +1,124 @@
+---
+import Logo from '../assets/logo.svg';
+import Tbc from './Tbc.astro';
+import { APACHE_LICENCE_HREF, GITHUB_HREF, OGL_HREF, SUPPORT_EMAIL, TOOLKIT_HREF } from '../lib/site';
+---
+
+<footer class="foot">
+	<div class="wrap foot__grid">
+		<div class="foot__id">
+			<a href="/" aria-label="Intake24 home"><Logo class="foot__logo" width={128} height={30} aria-hidden="true" /></a>
+			<p>Intake24 is maintained through a collaboration between Monash, Cambridge and Newcastle Universities.</p>
+			<p><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
+		</div>
+		<nav aria-label="Site" class="foot__col">
+			<h2>Site</h2>
+			<ul>
+				<li><a href="/about">About</a></li>
+				<li><a href="/about/behind-intake">Team</a></li>
+				<li><a href="/science-behind">Science behind</a></li>
+				<li><a href="/features">Features</a></li>
+				<li><a href="/contact-us">Contact</a></li>
+			</ul>
+		</nav>
+		<nav aria-label="Research resources" class="foot__col">
+			<h2>For researchers</h2>
+			<ul>
+				<li><a href="/science-behind/publications">Publications</a></li>
+				<li><a href="/resources">Resources and guides</a></li>
+				<li><a href={TOOLKIT_HREF}>Localisation toolkit</a></li>
+				<li><a href={GITHUB_HREF}>Source code on GitHub</a></li>
+				<li><a href="/#instances">Instances</a></li>
+			</ul>
+		</nav>
+		<div class="foot__col">
+			<h2>Policies</h2>
+			<ul>
+				<li><Tbc text="privacy policy" /></li>
+				<li><Tbc text="terms of use" /></li>
+				<li><Tbc text="accessibility statement for the survey app" /></li>
+			</ul>
+		</div>
+	</div>
+	<div class="wrap foot__legal">
+		<p>
+			Intake24 source code is released under the <a href={APACHE_LICENCE_HREF}>Apache License 2.0</a>. The UK food database
+			is available under the <a href={OGL_HREF}>Open Government Licence</a>.
+			<Tbc text="copyright holder and licence for this website's text and images" />
+		</p>
+	</div>
+</footer>
+
+<style>
+	.foot {
+		margin-top: 0;
+		border-top: 2px solid var(--ink);
+		background: var(--panel);
+		font-size: 0.9375rem;
+	}
+	.foot__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+		gap: 40px;
+		padding-top: 40px;
+		padding-bottom: 32px;
+	}
+	.foot__logo {
+		width: 128px;
+		height: auto;
+		margin-bottom: 14px;
+	}
+	.foot__id p {
+		max-width: 36ch;
+		margin: 0 0 10px;
+	}
+	.foot h2 {
+		font-size: 0.875rem;
+		margin: 0 0 6px;
+	}
+	.foot ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.foot li a {
+		display: inline-block;
+		padding: 6px 0;
+		color: var(--ink);
+	}
+	.foot li a:hover {
+		color: var(--orange-ink);
+	}
+	.foot li + li {
+		margin-top: 2px;
+	}
+	.foot__col .tbc {
+		display: inline-block;
+		margin: 5px 0;
+	}
+	.foot__legal {
+		border-top: 1px solid var(--rule);
+		padding-top: 16px;
+		padding-bottom: 28px;
+		font-size: 0.8125rem;
+		color: var(--ink-2);
+	}
+	.foot__legal p {
+		margin: 0;
+		max-width: 90ch;
+	}
+	@media (max-width: 900px) {
+		.foot__grid {
+			grid-template-columns: 1fr 1fr;
+		}
+		.foot__id {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (max-width: 480px) {
+		.foot__grid {
+			grid-template-columns: 1fr;
+			gap: 28px;
+		}
+	}
+</style>

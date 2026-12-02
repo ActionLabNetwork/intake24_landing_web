@@ -1,0 +1,21 @@
+# Intake24 instances. The Vue site showed a banner naming one region and no list.
+# Operator and data location are unconfirmed unless stated.
+- id: asia-pacific
+  region: Asia-Pacific
+  host: apac.intake24.app
+  url: https://apac.intake24.app/
+  operator: "{{tbc:operator}}"
+  dataLocation: "{{tbc:data location (country or cloud region)}}"
+  order: 1
+- id: united-kingdom
+  region: United Kingdom
+  host: intake24.org
+  url: https://intake24.org/
+  operator: University of Cambridge
+  dataLocation: "{{tbc:data location (country or cloud region)}}"
+  order: 2
+- id: other
+  region: Other regions
+  operator: "{{tbc:list of other instances, or self-hosting from the GitHub source}}"
+  dataLocation: "{{tbc:data location per instance}}"
+  order: 3

@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import Tbc from '../components/Tbc.astro';
+---
+
+<Base
+	title="Emailing participants"
+	description="Two email templates for inviting research participants to complete an Intake24 recall: one with a username and password, one with an automatic login link."
+>
+	<PageBand title="Email templates for research participants" crumbs={[{ href: '/resources', label: 'Resources' }]}>
+		<p>
+			Two templates you can adapt to invite participants to complete a recall. Replace the highlighted
+			<span class="ph">&lt;placeholders&gt;</span> with your study's details.
+		</p>
+	</PageBand>
+
+	<div class="wrap page letters">
+		<section aria-labelledby="t-login">
+			<h2 id="t-login">When participants log in with a username and password</h2>
+			<div class="letter">
+				<p>Dear <span class="ph">&lt;participant name&gt;</span>,</p>
+				<p>
+					Thank you for agreeing to take part in <span class="ph">&lt;name of study&gt;</span>. We hope you'll find it interesting
+					and enjoy taking part.
+				</p>
+				<p><strong>We would like you to complete Intake24 today.</strong></p>
+				<p>
+					Please tell us about everything you had to eat and drink yesterday. It should take around 15 to 20 minutes.
+					<Tbc text="completion time: the site gives 15 to 20, 13 and under 20 minutes" />
+				</p>
+				<p>Just follow these steps:</p>
+				<ol>
+					<li>Go to <span class="ph">&lt;survey login address&gt;</span></li>
+					<li>Enter your username <span class="ph">&lt;username&gt;</span> and password <span class="ph">&lt;password&gt;</span></li>
+					<li>Tell us what you had to eat and drink yesterday</li>
+				</ol>
+				<p>
+					We will email you when your next day is due, so please check your email regularly over the next few days.
+				</p>
+				<p>
+					As a thank you, participants who complete Intake24 on <span class="ph">&lt;number of days&gt;</span> days will receive
+					a <span class="ph">&lt;voucher value&gt;</span> voucher.
+				</p>
+				<p>
+					For more about Intake24, visit Intake24.com. For more about this study, contact
+					<span class="ph">&lt;study contact email&gt;</span>.
+				</p>
+			</div>
+		</section>
+
+		<section aria-labelledby="t-auto">
+			<h2 id="t-auto">When the link logs participants in automatically</h2>
+			<div class="letter">
+				<p>Dear <span class="ph">&lt;participant name&gt;</span>,</p>
+				<p>
+					Thank you for agreeing to take part in <span class="ph">&lt;name of study&gt;</span>. We hope you'll find it interesting
+					and enjoy taking part.
+				</p>
+				<p><strong>We would like you to complete Intake24 today.</strong></p>
+				<p>
+					Please tell us about everything you had to eat and drink yesterday. It should take around 15 to 20 minutes.
+					<Tbc text="completion time: the site gives 15 to 20, 13 and under 20 minutes" />
+				</p>
+				<p>Just follow these steps:</p>
+				<ol>
+					<li>Go to <span class="ph">&lt;your personal survey link&gt;</span></li>
+					<li>Tell us what you had to eat and drink yesterday</li>
+				</ol>
+				<p>
+					We will email you when your next day is due, so please check your email regularly over the next few days.
+				</p>
+				<p>
+					As a thank you, participants who complete Intake24 on <span class="ph">&lt;number of days&gt;</span> days will receive
+					a <span class="ph">&lt;voucher value&gt;</span> voucher.
+				</p>
+				<p>
+					For more about Intake24, visit Intake24.com. For more about this study, contact
+					<span class="ph">&lt;study contact email&gt;</span>.
+				</p>
+			</div>
+		</section>
+
+		<aside class="note-box">
+			<p>
+				<Tbc
+					text="survey address format: the live templates show intake24.com/surveys/<studyid>/login and intake24.com/surveys/<studyid>/<token>, which return 404; confirm the format for current instances"
+				/>
+			</p>
+			<p>
+				<Tbc text="which site the templates should send participants to: the live templates name Intake24.com" />
+			</p>
+		</aside>
+	</div>
+</Base>
+
+<style>
+	.letters {
+		display: grid;
+		gap: 56px;
+		max-width: 860px;
+	}
+	.letters h2 {
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+	}
+	.letter {
+		border: 1px solid var(--rule);
+		border-top: 4px solid var(--orange);
+		padding: 24px 28px;
+		max-width: var(--measure);
+		background: var(--paper);
+	}
+	.letter ol {
+		padding-left: 1.3em;
+		margin: 0 0 1em;
+	}
+	.letter > :last-child {
+		margin-bottom: 0;
+	}
+	.ph {
+		background: var(--orange-wash);
+		padding: 0 4px;
+		border-radius: 2px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	.band .ph {
+		background: rgb(255 255 255 / 0.55);
+	}
+	.note-box p {
+		margin: 0 0 8px;
+		max-width: var(--measure);
+	}
+	@media (max-width: 560px) {
+		.letter {
+			padding: 18px 16px;
+		}
+		.ph {
+			white-space: normal;
+		}
+	}
+</style>

@@ -1,0 +1,11 @@
+---
+/** An unconfirmed fact. Visible in draft builds; a production build fails while any remain. */
+interface Props {
+	text: string;
+	/** Fuller text for the TBC report; defaults to the visible text. */
+	detail?: string;
+}
+const { text, detail = text } = Astro.props;
+---
+
+<span class="tbc" data-tbc={detail}>TBC: {text}</span>

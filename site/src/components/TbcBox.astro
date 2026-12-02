@@ -1,0 +1,15 @@
+---
+/** A block-level TBC note, for conflicting figures or missing material. */
+interface Props {
+	title: string;
+	/** Fuller text for the TBC report; defaults to the title. */
+	detail?: string;
+	class?: string;
+}
+const { title, detail = title, class: className } = Astro.props;
+---
+
+<aside class:list={['tbc-box', className]} data-tbc={detail} aria-label={`To be confirmed: ${title}`}>
+	<p class="tbc-box__title">TBC: {title}</p>
+	<slot />
+</aside>

@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Rich from './Rich.astro';
+
+interface Props {
+	headingLevel?: 'h2' | 'h3';
+}
+const { headingLevel: H = 'h2' } = Astro.props;
+const instances = (await getCollection('instances')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<div class="inst" id="instances">
+	<H>Instances</H>
+	<p class="inst__intro">An instance is a separate installation of Intake24 at its own web address. Your study runs on one of them.</p>
+	<dl>
+		{
+			instances.map(({ data }) => (
+				<div>
+					<dt>
+						{data.region}
+						{data.url && (
+							<>
+								: <a href={data.url}>{data.host}</a>
+							</>
+						)}
+					</dt>
+					<dd>
+						Operated by <Rich text={data.operator} />. Data stored in <Rich text={data.dataLocation} />.
+					</dd>
+				</div>
+			))
+		}
+	</dl>
+</div>
+
+<style>
+	.inst {
+		scroll-margin-top: 16px;
+	}
+	.inst > :is(h2, h3) {
+		font-size: var(--step-2);
+		margin: 0 0 6px;
+	}
+	.inst__intro {
+		font-size: 0.9375rem;
+		color: var(--ink-2);
+		margin: 0 0 12px;
+	}
+	dl {
+		margin: 0;
+		border-top: 2px solid var(--ink);
+	}
+	dl div {
+		padding: 11px 0;
+		border-bottom: 1px solid var(--rule);
+		font-size: 0.9375rem;
+	}
+	dt {
+		font-weight: 700;
+	}
+	dd {
+		margin: 2px 0 0;
+		color: var(--ink-2);
+	}
+</style>

@@ -1,0 +1,146 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import Rich from '../components/Rich.astro';
+import Conflict from '../components/Conflict.astro';
+import References from '../components/References.astro';
+import Arrow from '../components/Arrow.astro';
+import Toc from '../components/Toc.astro';
+import { citeOrder } from '../lib/rich';
+import { PLAN_STUDY_HREF } from '../lib/site';
+
+const timeline = (await getCollection('timeline')).sort((a, b) => b.data.year - a.data.year);
+const refs = citeOrder(timeline.map((t) => t.data.body));
+---
+
+<Base
+	title="About"
+	description="Intake24 was developed for Food Standards Scotland at Newcastle University and is now maintained by Monash, Cambridge and Newcastle Universities. Project chronology from 2004 to 2022."
+>
+	<PageBand title="About Intake24">
+		<p>
+			Intake24 was originally developed for Food Standards Scotland by a team of nutritionists and computer scientists at
+			Newcastle University. It is now developed and maintained by Cambridge University, Monash University and Newcastle
+			University (UK).
+		</p>
+		<Fragment slot="actions">
+			<a class="btn btn-ink" href="/about/behind-intake">Meet the team <Arrow /></a>
+			<a class="btn btn-line" href="/science-behind">Science behind Intake24</a>
+		</Fragment>
+	</PageBand>
+
+	<div class="wrap page page--toc">
+		<Toc
+			items={[
+				{ id: 'origins', label: 'Origins of Intake24' },
+				{ id: 'chronology', label: 'Chronology, 2004 to 2022' },
+				{ id: 'science', label: 'Science behind Intake24' },
+			]}
+		/>
+		<div>
+			<section class="prose" aria-labelledby="origins">
+				<h2 id="origins">Origins of Intake24</h2>
+				<p class="lede">
+					Built on validated food portion images, Intake24 was first developed by Newcastle University with funding from Food
+					Standards Scotland, for use with 11 to 24 year olds.
+				</p>
+				<p>
+					It has since been field tested with participants aged 11 and over, including older adults, in research projects
+					around the world. It has been adapted and translated for New Zealand, Portugal, Denmark, the United Arab Emirates and
+					Australia, and adaptation is under way for Malaysian and South Asian populations.
+				</p>
+			</section>
+
+			<section class="chron" aria-labelledby="chronology">
+				<h2 id="chronology">Chronology, 2004 to 2022</h2>
+				<ol class="chron__list">
+					{
+						timeline.map(({ data }) => (
+							<li id={`y${data.year}`}>
+								<p class="chron__year">{data.year}</p>
+								<div>
+									<h3>{data.title}</h3>
+									<p>
+										<Rich text={data.body} refs={refs} />
+									</p>
+									<p class="chron__partners">{data.partners}</p>
+									{data.conflicts && <Conflict conflicts={data.conflicts} />}
+								</div>
+							</li>
+						))
+					}
+				</ol>
+			</section>
+
+			<section class="prose science" aria-labelledby="science">
+				<h2 id="science">Science behind Intake24</h2>
+				<p>
+					Studies have shown that automated recall systems can collect data of comparable accuracy to traditional face-to-face
+					interviews, at much lower cost to support. The <a href="/science-behind">Science behind Intake24</a> page sets out the
+					evidence and the design process, and <a href="/science-behind/publications">Publications</a> lists the papers and
+					reports.
+				</p>
+				<p>
+					To use Intake24 in your research, or to adapt it for your country, <a href={PLAN_STUDY_HREF}>email the team</a>.
+				</p>
+			</section>
+
+			<References ids={refs} />
+		</div>
+	</div>
+</Base>
+
+<style>
+	.chron {
+		margin-top: 56px;
+	}
+	.chron > h2 {
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+	}
+	.chron__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.chron__list > li {
+		display: grid;
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: 24px;
+		padding: 20px 0;
+		border-bottom: 1px solid var(--rule);
+		scroll-margin-top: 16px;
+	}
+	.chron__list > li:first-child {
+		border-top: 1px solid var(--rule);
+	}
+	.chron__year {
+		margin: 0;
+		font-weight: 800;
+		font-size: var(--step-3);
+		line-height: 1.1;
+		color: var(--orange-ink);
+	}
+	.chron h3 {
+		margin: 0 0 8px;
+		max-width: 52ch;
+	}
+	.chron__list p {
+		max-width: var(--measure);
+	}
+	.chron__partners {
+		font-size: var(--step--1);
+		color: var(--ink-2);
+		margin: 0;
+	}
+	.science {
+		margin-top: 56px;
+	}
+	@media (max-width: 560px) {
+		.chron__list > li {
+			grid-template-columns: 1fr;
+			gap: 4px;
+		}
+	}
+</style>

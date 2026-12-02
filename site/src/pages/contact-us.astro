@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import StartSteps from '../components/StartSteps.astro';
+import Instances from '../components/Instances.astro';
+import Tbc from '../components/Tbc.astro';
+import Arrow from '../components/Arrow.astro';
+import { DEMO_HREF, PLAN_STUDY_HREF, SUPPORT_EMAIL } from '../lib/site';
+---
+
+<Base
+	title="Contact"
+	description="Email the Intake24 team to use Intake24 in your research or to adapt it for your country."
+>
+	<PageBand title="Get in touch">
+		<p>
+			If you would like to use Intake24 in your research, or to adapt it for your country, email the team at{' '}
+			<a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+		</p>
+		<Fragment slot="actions">
+			<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+			<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
+		</Fragment>
+		<dl class="meta" slot="meta" aria-label="Contact details">
+			<div><dt>Email</dt><dd><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd></div>
+			<div><dt>Reply time</dt><dd><Tbc text="usual response time" /></dd></div>
+			<div><dt>Named contact</dt><dd><Tbc text="person or role who answers study enquiries" /></dd></div>
+		</dl>
+	</PageBand>
+
+	<div class="wrap page contact">
+		<section aria-labelledby="include">
+			<h2 id="include">What to put in your first email</h2>
+			<ul class="ruled">
+				<li><span class="k">Country</span><p>Where participants live, and the language or languages they will use.</p></li>
+				<li><span class="k">Participants</span><p>Age range and how many people you plan to recruit.</p></li>
+				<li><span class="k">Dates</span><p>When fieldwork starts and ends, and how many recalls each person will complete.</p></li>
+				<li><span class="k">Extras</span><p>Any extra questions, dietary feedback, branding or links to your recruitment system.</p></li>
+			</ul>
+		</section>
+		<aside class="contact__aside" aria-label="How a study starts and where data are stored">
+			<StartSteps />
+			<Instances />
+		</aside>
+	</div>
+</Base>
+
+<style>
+	.contact {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: 56px;
+	}
+	.contact h2 {
+		font-size: var(--step-2);
+	}
+	.contact__aside {
+		display: grid;
+		gap: 36px;
+		align-content: start;
+	}
+	@media (max-width: 1100px) {
+		.contact {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

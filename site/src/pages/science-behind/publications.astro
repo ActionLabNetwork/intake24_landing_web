@@ -1,0 +1,121 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/PageBand.astro';
+import Tbc from '../../components/Tbc.astro';
+import Toc from '../../components/Toc.astro';
+
+const pubs = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const sections = [
+	{ id: 'paper', heading: 'Scientific papers' },
+	{ id: 'report', heading: 'Project reports' },
+	{ id: 'abstract', heading: 'Conference abstracts' },
+	{ id: 'formative', heading: 'Formative research' },
+] as const;
+const total = pubs.length;
+const latest = Math.max(...pubs.map((p) => p.data.year));
+---
+
+<Base
+	title="Publications"
+	description={`${total} papers, reports and abstracts on the development and validation of Intake24, from 2010 to ${latest}.`}
+>
+	<PageBand title="Publications" crumbs={[{ href: '/science-behind', label: 'Science behind' }]}>
+		<p>
+			{total} papers, reports and conference abstracts on how Intake24 and its portion photographs were developed and validated.
+			<Tbc text={`is this list complete? The newest entry is from ${latest}`} />
+		</p>
+	</PageBand>
+
+	<div class="wrap page page--toc">
+		<Toc items={sections.map((s) => ({ id: s.id, label: s.heading }))} />
+		<div>
+			{
+				sections.map((s) => {
+					const list = pubs.filter((p) => p.data.category === s.id);
+					return (
+						<section class="pubs" aria-labelledby={s.id}>
+							<h2 id={s.id}>
+								{s.heading} <span class="count">{list.length}</span>
+							</h2>
+							<ol>
+								{list.map(({ id, data }) => (
+									<li id={id}>
+										<p class="year">{data.year}</p>
+										<div>
+											<p class="title">{data.url && data.link === 'ok' ? <a href={data.url}>{data.title}</a> : data.title}</p>
+											<p class="by">{data.authors}</p>
+											<p class="venue">{data.details}</p>
+											{data.link === 'broken' && <Tbc text="the published link to this document returns 404" detail={`${data.title}: link returns 404 (${data.url})`} />}
+										</div>
+									</li>
+								))}
+							</ol>
+						</section>
+					);
+				})
+			}
+		</div>
+	</div>
+</Base>
+
+<style>
+	.pubs + .pubs {
+		margin-top: 48px;
+	}
+	h2 {
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+	}
+	.count {
+		font-size: var(--step--1);
+		font-weight: 600;
+		color: var(--ink-2);
+	}
+	ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		display: grid;
+		grid-template-columns: 64px minmax(0, 1fr);
+		gap: 20px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--rule);
+		scroll-margin-top: 16px;
+	}
+	li:target {
+		background: var(--orange-wash);
+	}
+	li p {
+		margin: 0;
+		max-width: var(--measure);
+	}
+	.year {
+		font-weight: 800;
+	}
+	.title {
+		font-weight: 600;
+	}
+	.by,
+	.venue {
+		font-size: 0.875rem;
+		color: var(--ink-2);
+		margin-top: 2px;
+	}
+	li .tbc {
+		display: inline-block;
+		margin-top: 6px;
+		font-size: 0.8125rem;
+	}
+	@media (max-width: 560px) {
+		li {
+			grid-template-columns: 1fr;
+			gap: 2px;
+		}
+	}
+</style>

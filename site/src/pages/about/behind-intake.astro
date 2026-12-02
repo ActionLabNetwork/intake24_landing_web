@@ -1,0 +1,144 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/PageBand.astro';
+import Tbc from '../../components/Tbc.astro';
+import Toc from '../../components/Toc.astro';
+import { PLAN_STUDY_HREF } from '../../lib/site';
+
+const people = (await getCollection('team')).map((p) => p.data);
+
+const groups = [
+	{ id: 'newcastle', name: 'Newcastle University' },
+	{ id: 'monash', name: 'Monash University' },
+	{ id: 'cambridge', name: 'Cambridge University' },
+	{ id: 'original', name: 'Original team, Newcastle University, 2012 to 2018' },
+] as const;
+const teams = [
+	{ id: 'technical', name: 'Technical team' },
+	{ id: 'nutrition', name: 'Nutrition team' },
+] as const;
+
+const members = (group: string, team: string) =>
+	people.filter((p) => p.group === group && p.team === team).sort((a, b) => a.order - b.order);
+---
+
+<Base
+	title="The people behind Intake24"
+	description="The technical and nutrition teams at Newcastle, Monash and Cambridge Universities who develop and maintain Intake24, and the original Newcastle team."
+>
+	<PageBand
+		title="The people behind Intake24"
+		crumbs={[{ href: '/about', label: 'About' }]}
+	>
+		<p>
+			Intake24 was originally developed for Food Standards Scotland by a team of nutritionists and computer scientists at
+			Newcastle University. It is now maintained and developed by Cambridge University, Monash University and Newcastle
+			University (UK).
+		</p>
+	</PageBand>
+
+	<div class="wrap page page--toc">
+		<Toc items={groups.map((g) => ({ id: g.id, label: g.name }))} />
+		<div>
+			{
+				groups.map((g) => (
+					<section class="org" aria-labelledby={g.id}>
+						<h2 id={g.id}>{g.name}</h2>
+						{teams.map((t) => {
+							const list = members(g.id, t.id);
+							return (
+								list.length > 0 && (
+									<>
+										<h3>{t.name}</h3>
+										<ul class="people">
+											{list.map((p) => (
+												<li>
+													<div class="portrait">
+														{p.portrait && <Image src={p.portrait} alt="" width={160} height={192} fit="cover" position="top" />}
+													</div>
+													<div>
+														<p class="name">
+															{p.url && p.link === 'ok' ? <a href={p.url}>{p.name}</a> : p.name}
+														</p>
+														<p class="role">{p.role}</p>
+														{p.link === 'broken' && <Tbc text="profile link returns 404" detail={`${p.name}: profile link returns 404`} />}
+														{p.link === 'wrong' && <Tbc text="profile link points at another person's page" detail={`${p.name} (${p.role}): profile link points at another person's page`} />}
+														{!p.portrait && <Tbc text="portrait" detail={`${p.name}: portrait`} />}
+													</div>
+												</li>
+											))}
+										</ul>
+									</>
+								)
+							);
+						})}
+					</section>
+				))
+			}
+			<p class="contact">To work with the team on a study, <a href={PLAN_STUDY_HREF}>email support@intake24.com</a>.</p>
+		</div>
+	</div>
+</Base>
+
+<style>
+	.org + .org {
+		margin-top: 56px;
+	}
+	.org h2 {
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+	}
+	.org h3 {
+		margin: 20px 0 10px;
+		font-size: 1rem;
+		color: var(--ink-2);
+	}
+	.people {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 0 32px;
+	}
+	.people li {
+		display: grid;
+		grid-template-columns: 80px minmax(0, 1fr);
+		gap: 14px;
+		padding: 12px 0;
+		border-top: 1px solid var(--rule);
+		align-items: start;
+	}
+	.portrait {
+		width: 80px;
+		aspect-ratio: 5 / 6;
+		background: var(--panel);
+		overflow: hidden;
+	}
+	.portrait img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+	.name {
+		font-weight: 700;
+		margin: 0 0 2px;
+	}
+	.role {
+		font-size: 0.875rem;
+		color: var(--ink-2);
+		margin: 0 0 6px;
+		line-height: 1.45;
+	}
+	.people .tbc {
+		font-size: 0.8125rem;
+	}
+	.contact {
+		margin-top: 48px;
+		border-top: 2px solid var(--ink);
+		padding-top: 16px;
+	}
+</style>

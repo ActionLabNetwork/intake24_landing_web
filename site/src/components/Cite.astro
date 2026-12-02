@@ -1,0 +1,12 @@
+---
+/** A numbered superscript link to an entry in the page's reference list. */
+interface Props {
+	id: string;
+	refs: string[];
+}
+const { id, refs } = Astro.props;
+const n = refs.indexOf(id) + 1;
+if (n === 0) throw new Error(`Citation ${id} is not in this page's reference list`);
+---
+
+<sup><a href={`#ref-${id}`} aria-label={`Reference ${n}`}>{n}</a></sup>

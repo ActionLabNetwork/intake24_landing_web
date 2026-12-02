@@ -1,0 +1,279 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import Rich from '../components/Rich.astro';
+import Cite from '../components/Cite.astro';
+import Conflict from '../components/Conflict.astro';
+import TbcBox from '../components/TbcBox.astro';
+import References from '../components/References.astro';
+import Toc from '../components/Toc.astro';
+import Arrow from '../components/Arrow.astro';
+import beans from '../assets/science/beans-log-scale.png';
+import { citeOrder } from '../lib/rich';
+
+const evidence = (await getCollection('evidence')).sort((a, b) => a.data.order - b.data.order);
+
+// Order of first citation in the body text below the summary.
+const bodyCites = [
+	'jackson-2008', 'holmes-2008', 'raper-2004',
+	'baranowski-2012', 'wark-2018', 'lafreniere-2018', 'timon-2017', 'foster-2019',
+	'preece-2015', 'brooke-1996', 'jaaskelainen-2010', 'simpson-2017',
+	'nelson-1998', 'gregory-1995', 'gregory-2000', 'henderson-2002', 'nelson-1994', 'foster-2008', 'foster-2017',
+];
+const refs = [...new Set([...citeOrder(evidence.map((e) => e.data.statement)), ...bodyCites])];
+const portion = evidence.find((e) => e.id === 'portion-photos')!;
+---
+
+<Base
+	title="Science behind Intake24"
+	description="How Intake24 was validated and designed: results against interviewer-led recall and doubly labelled water, four rounds of usability testing, and portion photographs on a log scale."
+>
+	<PageBand title="Science behind Intake24">
+		<p>
+			Studies have shown that automated recall systems can collect data of comparable accuracy to traditional face-to-face
+			interviews, at much lower cost to support. Below are Intake24's own results, then how the recall and its portion photographs
+			were designed and tested.
+		</p>
+		<Fragment slot="actions">
+			<a class="btn btn-ink" href="/science-behind/publications">See publications about Intake24 <Arrow /></a>
+		</Fragment>
+	</PageBand>
+
+	<div class="wrap page page--toc">
+		<Toc
+			items={[
+				{ id: 'results', label: 'Summary of results' },
+				{ id: 'recall', label: 'What is dietary recall?' },
+				{ id: 'design', label: 'An evidence-based design process' },
+				{ id: 'portions', label: 'Portion size images' },
+				{ id: 'refs-references', label: 'References' },
+			]}
+		/>
+		<div>
+			<section aria-labelledby="results">
+				<h2 id="results" class="rule-top">Summary of results</h2>
+				<ul class="ruled">
+					{
+						evidence.map(({ data }) => (
+							<li>
+								<span class="k">{data.label}</span>
+								<div>
+									<p>
+										<Rich text={data.statement} refs={refs} />
+									</p>
+									{data.conflicts && <Conflict conflicts={data.conflicts} />}
+								</div>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<div class="prose">
+				<section aria-labelledby="recall">
+					<h2 id="recall">What is dietary recall?</h2>
+					<p>
+						A traditional dietary recall is a face-to-face interview with specially trained staff, in which a person is asked to
+						recall all the food and drink they had the previous day. The interviewer often follows the multiple-pass recall
+						method: a free, uninterrupted recall of yesterday's intake, then probes for commonly forgotten foods, detailed
+						questions about the type and amount of each food, and a final review for anything missed. This method is considered a
+						gold standard and has been used in the US Department of Agriculture's national nutrition surveys since 2011.
+					</p>
+					<p>
+						A single 24-hour recall does not represent a person's usual diet, because intake varies from day to day.<Cite
+							id="jackson-2008"
+							refs={refs}
+						/> Repeated recalls can be used to assess habitual intake. Holmes et al. recommend four 24-hour recalls<Cite
+							id="holmes-2008"
+							refs={refs}
+						/>; an Australian study recommended eight to capture the variation in macronutrient intake.<Cite id="raper-2004" refs={refs} />
+					</p>
+					<TbcBox title="which reference supports which sentence">
+						<p>
+							On the live site, note 2 (Jackson et al., an Australian study) supports the sentence on day-to-day variation, and
+							note 3 (Raper et al., an overview of the USDA intake data system) supports the Australian eight-recall sentence.
+							They look swapped, and the USDA sentence has no reference. They are carried over unchanged here.
+						</p>
+					</TbcBox>
+					<p>
+						Because several recalls are needed, face-to-face recall is expensive: travel and researcher time for the interviews,
+						then coding, data entry and analysis.
+					</p>
+					<p>
+						Several studies have shown that online recall systems can produce accuracy comparable to the face-to-face interview,
+						at much lower cost.<Cite id="baranowski-2012" refs={refs} /><Cite id="wark-2018" refs={refs} /><Cite
+							id="lafreniere-2018"
+							refs={refs}
+						/><Cite id="timon-2017" refs={refs} /><Cite id="foster-2019" refs={refs} /> Some participants find a face-to-face interview
+						a barrier, so online collection may also help reach a more representative sample.
+					</p>
+					<p>An automated system:</p>
+					<ul>
+						<li>greatly reduces the cost of data collection</li>
+						<li>reduces the burden on participants, who do not need to attend several interviews and can complete the recall when it suits them</li>
+						<li>collects large numbers of recalls at the same time</li>
+						<li>codes data automatically, which saves researcher time and keeps coding consistent</li>
+					</ul>
+				</section>
+
+				<section aria-labelledby="design">
+					<h2 id="design">Designed using an evidence-based iterative process</h2>
+					<p>
+						Intake24 was developed by computer scientists who specialise in human-computer interaction. How online dietary
+						recall systems are developed, and especially how their user experience is evaluated, is rarely reported. User
+						evaluation is a fundamental part of design and development<Cite id="preece-2015" refs={refs} />, and feedback from the
+						intended users matters most.
+					</p>
+					<p>
+						Development went through four cycles of user testing, using techniques well established in technology development:
+						think aloud, eye tracking and the industry-standard System Usability Scale.<Cite id="brooke-1996" refs={refs} /> At
+						each round, researchers also ran an interviewer-led 24-hour recall after the online one. This showed which foods and
+						drinks people forgot online but recalled in the interview, and shaped the targeted prompts.
+					</p>
+
+					<h3>Think aloud</h3>
+					<p>
+						While completing the online recall, participants were asked to think aloud<Cite id="jaaskelainen-2010" refs={refs} />,
+						giving a running commentary as they used the program. They said what they thought the system wanted them to do at
+						each stage and commented on what worked and what did not. Two researchers were present throughout to observe, take
+						notes, and restart the conversation when a participant fell silent.
+					</p>
+
+					<h3>Eye tracking</h3>
+					<p>
+						Eye tracking measures where someone is looking. It shows which parts of the screen attract the eye and the order in
+						which the user looks for the controls they need.
+					</p>
+					<p>
+						Eye movements reveal confusing parts of the interface. Repeated movements between two elements, such as re-reading a
+						label or an instruction, suggest the user is unsure what to do next. Rapid movements all over the screen suggest the
+						user is lost and cannot find the controls at all.
+					</p>
+
+					<h3>Interview and System Usability Scale</h3>
+					<p>
+						After each round, users answered a series of questions. Everyone was asked “How did you find the system overall?”
+						and “Are there parts you liked or disliked in particular?” The other questions were written by the researchers from
+						what they had observed and heard during think aloud. Users described the tasks they found burdensome, suggested
+						improvements, and commented on what they liked and disliked. The interviews included the System Usability
+						Scale<Cite id="brooke-1996" refs={refs} />: ten statements about the system, each rated from 1 (strongly disagree) to 5
+						(strongly agree), for example “I think I would need help using this system”, with space for further comments.
+					</p>
+					<p>
+						Testing led to several important changes. Users were confused when each part of the recall moved to a new page, so a
+						flat interface was introduced: one screen shared by every stage of the recall, such as the quick list, matching foods
+						to the database, and portion size estimation. The left-hand navigation panel always shows the current state of the
+						survey: the meals and foods entered so far, and whether each has been matched to food composition and portion size
+						data. Users can see their progress at a glance and go straight to any item.
+					</p>
+					<p>
+						A predefined meal list gives the recall structure and helps people remember what they ate and drank through the day.
+						In the usability studies, people preferred it to an unstructured list or a simple time-of-day structure, and
+						remembered more of what they had consumed.
+					</p>
+					<p>
+						With the flat interface, the average time to complete the online recall fell from 22 minutes to 13 minutes across the
+						four stages of development, and agreement with the interviewer-led recall improved.<Cite id="simpson-2017" refs={refs} />
+					</p>
+					<p>The final system scored 83 out of 100 on the System Usability Scale, a score rated as excellent.</p>
+				</section>
+
+				<section aria-labelledby="portions">
+					<h2 id="portions">Portion size images</h2>
+					<p>
+						The food portion images follow the recommendations of Nelson and Haraldsdóttir<Cite id="nelson-1998" refs={refs} />,
+						with input from Michael Nelson and experts in perception psychology. Foods were chosen from the top 100 by weight
+						consumed, frequency and contribution to energy intake in the National Diet and Nutrition Survey (NDNS) of children and
+						young people, which used 4-day weighed food diaries.<Cite id="gregory-1995" refs={refs} /><Cite id="gregory-2000" refs={refs} />
+						The range of weights shown covers the 5th to the 95th centile of weights reported in the NDNS.
+					</p>
+					<p>
+						The portion ranges were checked against the most recent NDNS of adults<Cite id="henderson-2002" refs={refs} />, which
+						also used weighed food diaries. They cover the range adults eat in all but a few cases.
+					</p>
+
+					<h3>Number of images</h3>
+					<p>
+						Most “as served” portion series in Intake24 show seven portion sizes. The guidance on food photographs by Nelson and
+						Haraldsdóttir recommends an equal number of images per series in a food atlas, to avoid the tendency to pick the
+						central image. That advice came from the perception psychologist on the steering group for the adult food atlas
+						(personal communication with Michael Nelson, who sat on the Intake24 project steering group). The two perception
+						psychologists on the Intake24 steering group both felt strongly that each series should have an odd number of images
+						and should show the mean portion (50th centile). Seven images on one A4 page are large enough for portion size to be
+						estimated with reasonable precision.<Cite id="henderson-2002" refs={refs} />
+					</p>
+
+					<h3>Increments</h3>
+					<p>
+						The seven portions in each series are equal steps on a log scale. Visual perception research shows that the senses,
+						vision included, respond to the outside world logarithmically, a pattern known as Weber's law.<Cite
+							id="nelson-1994"
+							refs={refs}
+						/> The just noticeable difference is the smallest difference between two stimuli that a person can detect, and it grows
+						as the stimulus grows. So the difference between 5 g and 30 g of baked beans is far easier to see than the difference
+						between 211 g and 236 g, although both differ by 25 g.
+					</p>
+					<figure class="fig beans" aria-labelledby="fig-beans-cap">
+						<Image
+							src={beans}
+							alt="Four plates of baked beans labelled 5 g, 30 g, 211 g and 236 g. The jump from 5 g to 30 g is obvious; 211 g and 236 g look almost the same."
+							widths={[480, 649]}
+							sizes="(min-width: 760px) 600px, 100vw"
+						/>
+						<figcaption id="fig-beans-cap">
+							<b>Figure 1. Equal differences in weight are not equally visible.</b> Each pair differs by 25 g. This is why
+							Intake24's portion series step on a log scale.
+						</figcaption>
+					</figure>
+
+					<h3>Validation of the food photographs</h3>
+					<p>
+						The food photographs were first tested in a feeding study. Children aged 4 to 11 (n=200) estimated portion sizes of
+						22 commonly eaten foods, which were served in school at set weights; any leftovers were weighed. The children could
+						estimate portion size with reasonable accuracy from the photographs, and accuracy and precision increased with
+						age.<Cite id="foster-2008" refs={refs} />
+					</p>
+					<Conflict
+						title="size and age range of the feeding study"
+						conflicts={[
+							{ value: '22 foods, children aged 4 to 11', where: 'Science behind page' },
+							{ value: '20 foods, children aged 4 to 16', where: 'About page timeline, 2004' },
+						]}
+					/>
+					<p>
+						Photographs for the top 100 foods were then tested against 4-day weighed food diaries recorded by parents or
+						researchers, with 313 children and their parents. For children aged 4 and over, the parent and the child were
+						interviewed separately; children aged 11 and over were at least as accurate and precise as their parents.<Cite
+							id="foster-2017"
+							refs={refs}
+						/> Mean estimates of portion size were within 7% of the weight recorded in the weighed diary. Using the photographs,
+						energy intake was under-estimated by 3% on average, protein and fat by 5%, and carbohydrate by 2%. Wide limits of
+						agreement for all nutrients show low precision at the individual level.
+					</p>
+					<Conflict title="sample size and agreement in the weighed-diary study" conflicts={portion.data.conflicts!} />
+				</section>
+			</div>
+
+			<References ids={refs} />
+		</div>
+	</div>
+</Base>
+
+<style>
+	.rule-top {
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+	}
+	.prose {
+		margin-top: 56px;
+	}
+	.beans {
+		margin: 24px 0;
+	}
+	.beans img {
+		width: 100%;
+		max-width: 600px;
+	}
+</style>

@@ -1,0 +1,55 @@
+---
+import Tbc from './Tbc.astro';
+
+interface Props {
+	headingLevel?: 'h2' | 'h3';
+	id?: string;
+}
+const { headingLevel: H = 'h2', id = 'run' } = Astro.props;
+---
+
+<div class="start">
+	<H id={id}>Starting a study</H>
+	<ol class="steps">
+		<li>Email the team with your country, age range, sample size and fieldwork dates.</li>
+		<li>Pick an instance and food database, or adapt one with the localisation toolkit.</li>
+		<li>Set up meals, extra questions, branding and optional dietary feedback.</li>
+		<li>Send participants their survey links.</li>
+		<li>Download coded nutrient data (CSV) as recalls come in.</li>
+	</ol>
+	<p class="start__meta">Typical lead time: <Tbc text="weeks from first email to first recall" /></p>
+	<p class="start__meta">Access and cost: <Tbc text="free hosted, cost-recovery or self-hosted, and what support is included" /></p>
+</div>
+
+<style>
+	.start > :is(h2, h3) {
+		font-size: var(--step-2);
+		margin: 0 0 12px;
+		scroll-margin-top: 16px;
+	}
+	.steps {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: s;
+		border-top: 2px solid var(--ink);
+	}
+	.steps li {
+		counter-increment: s;
+		display: grid;
+		grid-template-columns: 28px 1fr;
+		gap: 10px;
+		padding: 12px 0;
+		border-bottom: 1px solid var(--rule);
+		font-size: 0.9375rem;
+	}
+	.steps li::before {
+		content: counter(s);
+		font-weight: 800;
+		color: var(--orange-ink);
+	}
+	.start__meta {
+		font-size: 0.875rem;
+		margin: 10px 0 0;
+	}
+</style>

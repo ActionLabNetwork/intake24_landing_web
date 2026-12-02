@@ -1,0 +1,150 @@
+---
+import TbcBox from './TbcBox.astro';
+import Tbc from './Tbc.astro';
+
+interface Props {
+	number: number;
+}
+const { number } = Astro.props;
+
+type Row = {
+	statement: string;
+	n?: number;
+	/** strongly agree, agree, neither, disagree, strongly disagree (%) */
+	parts: [number, number, number, number, number];
+	/** The two agree segments are known only as a total. */
+	agreeSplitUnknown?: boolean;
+};
+
+// Carried over from the three chart images in the Vue site's participant feedback carousel.
+const rows: Row[] = [
+	{ statement: 'Intake24 was easy to follow and understand.', n: 812, parts: [20, 60, 7, 10, 3] },
+	{ statement: 'I enjoyed using Intake24.', parts: [5, 50, 40, 3, 2], agreeSplitUnknown: true },
+	{ statement: 'Intake24 accurately captured my dietary information.', n: 179, parts: [5, 80, 10, 3, 2] },
+];
+const labels = ['Strongly agree', 'Agree', 'Neither agree nor disagree', 'Disagree', 'Strongly disagree'];
+---
+
+<figure class="fig feedback" aria-labelledby="fig-feedback-cap">
+	<ul class="key" aria-hidden="true">
+		{labels.map((l, i) => <li><span class={`sw s${i}`}></span>{l}</li>)}
+	</ul>
+	<ol class="rows">
+		{
+			rows.map((r) => {
+				const agree = r.parts[0] + r.parts[1];
+				return (
+					<li>
+						<p class="stmt">“{r.statement}”</p>
+						<div class="bar" aria-hidden="true">
+							{r.parts.map((p, i) => (
+								<span class={`seg s${i}`} style={`flex-basis:${p}%`}>
+									{p >= 6 ? `${p}%` : ''}
+								</span>
+							))}
+						</div>
+						<p class="read">
+							<b>{agree}% agree or strongly agree</b>
+							{r.agreeSplitUnknown ? (
+								<>
+									{' '}
+									(<Tbc text="split between agree and strongly agree: the chart's colours contradict its legend" />), {r.parts[2]}%
+									neither, {r.parts[3]}% disagree, {r.parts[4]}% strongly disagree.
+								</>
+							) : (
+								<>
+									{' '}
+									({r.parts[0]}% strongly agree, {r.parts[1]}% agree), {r.parts[2]}% neither, {r.parts[3]}% disagree,{' '}
+									{r.parts[4]}% strongly disagree.
+								</>
+							)}{' '}
+							{r.n ? <span class="n">N={r.n}</span> : <Tbc text="number of respondents" />}
+						</p>
+					</li>
+				);
+			})
+		}
+	</ol>
+	<figcaption id="fig-feedback-cap">
+		<b>Figure {number}. What participants said about Intake24.</b> Answers to three statements in a participant feedback questionnaire.
+	</figcaption>
+	<TbcBox title="which study and year these charts come from">
+		<p>
+			The live site shows these charts as images with no study named. Rowland et al. 2018 reports similar but different figures
+			for the Scottish Health Survey field test: over 80% found Intake24 easy to follow and understand, 57% enjoyed using it,
+			and over 75% said it captured their intake accurately.
+		</p>
+	</TbcBox>
+</figure>
+
+<style>
+	.key {
+		list-style: none;
+		margin: 0 0 14px;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 18px;
+		font-size: 0.8125rem;
+		color: var(--ink-2);
+	}
+	.key li {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+	.sw {
+		width: 12px;
+		height: 12px;
+		display: inline-block;
+	}
+	.s0 { background: var(--ink); color: #fff; }
+	.s1 { background: #6b625c; color: #fff; }
+	.s2 { background: var(--rule); color: var(--ink); }
+	.s3 { background: #f4a07a; color: var(--ink); }
+	.s4 { background: var(--orange-ink); color: #fff; }
+	.rows {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.rows li {
+		padding: 14px 0;
+		border-bottom: 1px solid var(--rule);
+	}
+	.rows li:first-child {
+		border-top: 1px solid var(--rule);
+	}
+	.stmt {
+		font-weight: 700;
+		margin: 0 0 8px;
+	}
+	.bar {
+		display: flex;
+		height: 26px;
+		gap: 2px;
+	}
+	.seg {
+		flex-grow: 0;
+		flex-shrink: 1;
+		font-size: 0.8125rem;
+		font-weight: 700;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	.read {
+		margin: 8px 0 0;
+		font-size: 0.875rem;
+		color: var(--ink-2);
+	}
+	.read b,
+	.read .n {
+		color: var(--ink);
+	}
+	.n {
+		font-weight: 700;
+	}
+</style>

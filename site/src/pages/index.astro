@@ -1,0 +1,384 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import Rich from '../components/Rich.astro';
+import Tbc from '../components/Tbc.astro';
+import Conflict from '../components/Conflict.astro';
+import Arrow from '../components/Arrow.astro';
+import PortionLadder from '../components/PortionLadder.astro';
+import RecallScreens from '../components/RecallScreens.astro';
+import FeedbackChart from '../components/FeedbackChart.astro';
+import StartSteps from '../components/StartSteps.astro';
+import Instances from '../components/Instances.astro';
+import References from '../components/References.astro';
+import { citeOrder } from '../lib/rich';
+import { DEMO_HREF, PLAN_STUDY_HREF, VIDEO_HREF } from '../lib/site';
+
+const evidence = (await getCollection('evidence')).filter((e) => e.data.home).sort((a, b) => a.data.order - b.data.order);
+const completionTime = (await getCollection('evidence')).find((e) => e.id === 'completion-time')!;
+
+const reasons = [
+	{
+		label: 'Accuracy',
+		text: 'Comparable accuracy to a traditional face-to-face recall interview {{cite:bradley-2016}}, and a convenient way to collect dietary data at scale. {{tbc:cost compared with interviewer-led recall, to support the live site\'s "low-cost" claim}}',
+	},
+	{
+		label: 'Online',
+		text: 'Participants complete it on a phone, tablet or computer, with no travel for a face-to-face visit. Nutrient data are available as soon as a recall is submitted.',
+	},
+	{
+		label: 'Portions',
+		text: 'Validated food and drink photographs help participants estimate how much they ate or drank {{cite:foster-2017}}.',
+	},
+	{
+		label: 'Search and coding',
+		text: 'Search uses synonyms and food metadata to help people find their food. Prompts for foods commonly eaten together come from a recommender system based on pairwise association rules {{cite:osadchiy-2019}}. Submitted records are coded automatically to national food composition databases.',
+	},
+];
+
+const refs = citeOrder([...evidence.map((e) => e.data.statement), ...reasons.map((r) => r.text)]);
+
+const studies = [
+	{ year: '2023', name: 'National Nutrition and Physical Activity Survey', country: 'Australia', partners: 'ABS, FSANZ, Monash University' },
+	{ year: '2022', name: 'Malay, Mandarin and Tamil versions', country: 'Malaysia', partners: 'Monash Malaysia', tbc: 'validation status' },
+	{ year: '2019', name: 'South Asia Biobank', country: 'Sri Lanka, India, Pakistan, Bangladesh', partners: 'Cambridge University and local country teams' },
+	{ year: '2018 on', name: 'National Diet and Nutrition Survey', country: 'United Kingdom', partners: 'Cambridge, Monash and Newcastle Universities' },
+	{ year: '2018', name: 'Scottish Health Survey pilot', country: 'Scotland', partners: 'Newcastle University' },
+	{ year: '2016', name: 'NoHoW', country: 'Portugal, Denmark', partners: 'Newcastle University, Parker Institute, University of Lisbon' },
+	{ year: '2016', name: 'UAE Healthy Futures (Arabic, right to left)', country: 'United Arab Emirates', partners: 'Newcastle University, NYU Abu Dhabi' },
+	{ year: '2015', name: 'LiLACS, adults aged 80 and over', country: 'New Zealand', partners: 'Newcastle University, University of Auckland' },
+];
+
+const topics = ['Gestational diabetes', 'Food insecurity', 'Sarcopenia', 'Mindful eating', 'Treatment of type 2 diabetes', 'School food standards', 'Weight-loss maintenance'];
+const populations = ['Children', 'Older adults', 'Pregnant and postpartum women', 'Athletes', 'Patient groups', 'General population'];
+const organisations = [
+	'Food Standards Scotland',
+	'Food Standards Agency',
+	'Australian Bureau of Statistics',
+	'Food Standards Australia New Zealand',
+	'Office for Health Improvement and Disparities',
+	'NoHoW',
+	'NYU Abu Dhabi',
+];
+const databases = [
+	['United Kingdom', 'Localised'],
+	['New Zealand', 'Localised'],
+	['Australia', 'Localised'],
+	['Portugal', 'Localised'],
+	['Denmark', 'Localised'],
+	['United Arab Emirates', 'Localised'],
+	['Japan', 'In development'],
+	['Indonesia', 'In development'],
+	['Malaysia', 'In development'],
+	['South Asia', 'In development'],
+];
+---
+
+<Base description="Open-source, self-completed 24-hour dietary recall selected for the UK National Diet and Nutrition Survey and used for Australia's 2023 National Nutrition and Physical Activity Survey.">
+	<PageBand title="Self-completed 24‑hour dietary recall, chosen for the UK and Australian national nutrition surveys">
+		<p>
+			Participants record yesterday's food and drink on a phone, tablet or computer and choose portions from validated photographs.
+			Intake24 codes every item to a national food composition table, so nutrient data are ready when the recall is submitted.
+		</p>
+		<Fragment slot="actions">
+			<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+			<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
+		</Fragment>
+		<dl class="meta" slot="meta" aria-label="About this tool">
+			<div><dt>Method</dt><dd>Multiple-pass 24-hour recall, self-completed from age 11</dd></div>
+			<div><dt>Maintained by</dt><dd>Monash, Cambridge and Newcastle Universities</dd></div>
+			<div><dt>Licence</dt><dd>Apache 2.0 for the code; UK food data under the Open Government Licence</dd></div>
+			<div><dt>Access</dt><dd><Tbc text="free, cost-recovery or self-hosted" /></dd></div>
+		</dl>
+	</PageBand>
+
+	<div class="wrap release">
+		<section id="findings" aria-labelledby="findings-h">
+			<h2 id="findings-h">Key findings</h2>
+			<ul class="ruled">
+				{
+					evidence.map(({ data }) => (
+						<li>
+							<span class="k">{data.label}</span>
+							<div>
+								<p>
+									<Rich text={data.statement} refs={refs} />
+								</p>
+								{data.conflicts && <Conflict conflicts={data.conflicts} />}
+							</div>
+						</li>
+					))
+				}
+			</ul>
+			<p class="more"><a href="/science-behind">Read the method and validation summary</a></p>
+		</section>
+		<PortionLadder number={1} />
+	</div>
+
+	<section class="wrap section-pad" aria-labelledby="how-h">
+		<div class="split">
+			<div>
+				<h2 id="how-h">How a recall works</h2>
+				<p>
+					Intake24 is an online 24-hour dietary recall for collecting nutrient intake data. It is provided for the research
+					community free of charge where feasible. <Tbc text="what 'where feasible' means: who pays, and for what" />
+				</p>
+				<p>
+					The Australian Bureau of Statistics published a participant tutorial for its deployment:{' '}
+					<a href={VIDEO_HREF}>NPAS Food Diary Tutorial (YouTube)</a>.
+				</p>
+			</div>
+			<div>
+				<h3 class="h-sm">Why researchers use it</h3>
+				<ul class="ruled">
+					{
+						reasons.map((r) => (
+							<li>
+								<span class="k">{r.label}</span>
+								<p>
+									<Rich text={r.text} refs={refs} />
+								</p>
+							</li>
+						))
+					}
+					<li>
+						<span class="k">Time and access</span>
+						<div>
+							<Conflict title="completion time" conflicts={completionTime.data.conflicts!} />
+							<p>
+								<Tbc text="accessibility conformance of the survey app: the live site claims WCAG 2.0 AA with no audit or date" />
+							</p>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<RecallScreens number={2} />
+	</section>
+
+	<section class="second" id="used" aria-labelledby="used-h">
+		<div class="wrap second__grid">
+			<div>
+				<h2 id="used-h" class="visually-hidden">Where Intake24 has been used</h2>
+				<div class="table-scroll" tabindex="0" role="region" aria-labelledby="t1-cap">
+					<table class="wide">
+						<caption id="t1-cap">Table 1. Surveys and studies that have used Intake24</caption>
+						<thead>
+							<tr><th scope="col">Year</th><th scope="col">Survey or study</th><th scope="col">Country</th><th scope="col">Partners</th></tr>
+						</thead>
+						<tbody>
+							{
+								studies.map((s) => (
+									<tr>
+										<td class="yr">{s.year}</td>
+										<th scope="row">{s.name}</th>
+										<td>{s.country}</td>
+										<td>
+											{s.partners}
+											{s.tbc && (
+												<>
+													{' '}
+													<Tbc text={s.tbc} />
+												</>
+											)}
+										</td>
+									</tr>
+								))
+							}
+						</tbody>
+					</table>
+				</div>
+				<p class="src">
+					Source: Intake24 project history on the <a href="/about#chronology">About page</a>.
+					<Tbc text="permission to name ABS, FSANZ, FSA and OHID" />
+				</p>
+
+				<div class="used-lists">
+					<div>
+						<h3>Organisations</h3>
+						<p class="note">Organisations whose studies or national surveys have used Intake24.</p>
+						<ul class="plain">{organisations.map((o) => <li>{o}</li>)}</ul>
+						<Tbc text="permission from each organisation to be named here" />
+					</div>
+					<div>
+						<h3>Topics</h3>
+						<ul class="plain">{topics.map((o) => <li>{o}</li>)}</ul>
+						<Tbc text="one cited study per topic" />
+					</div>
+					<div>
+						<h3>Populations</h3>
+						<ul class="plain">{populations.map((o) => <li>{o}</li>)}</ul>
+					</div>
+				</div>
+			</div>
+
+			<aside class="second__aside" aria-label="How to start and where your data would sit">
+				<StartSteps />
+				<Instances />
+			</aside>
+		</div>
+	</section>
+
+	<section class="wrap section-pad split" aria-labelledby="db-h">
+		<div>
+			<h2 id="db-h">Localised food databases</h2>
+			<p>
+				Each country version adds local foods linked to that country's food composition data, and new portion images where
+				needed.
+			</p>
+			<Conflict
+				title="current list of countries and the status of each"
+				conflicts={[
+					{ value: 'South Asia, Malaysia, Indonesia and Japan “in development”', where: 'Home page' },
+					{ value: 'South Asia adapted in 2019 for the South Asia Biobank; Japan not mentioned', where: 'About page' },
+					{ value: 'France, Germany and the United States', where: 'region banner locale list only' },
+				]}
+			/>
+		</div>
+		<div class="table-scroll" tabindex="0" role="region" aria-labelledby="t2-cap">
+			<table>
+				<caption id="t2-cap">Table 2. Food databases by country</caption>
+				<thead><tr><th scope="col">Country or region</th><th scope="col">Status</th></tr></thead>
+				<tbody>{databases.map(([c, s]) => <tr><th scope="row">{c}</th><td>{s}</td></tr>)}</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="wrap section-pad split" aria-labelledby="fb-h">
+		<div>
+			<h2 id="fb-h">What participants say</h2>
+			<p>
+				In field testing with the Scottish Health Survey population (ages 11 to 89), most participants found the system
+				user-friendly and enjoyable to use, and felt it captured their dietary intake accurately.
+			</p>
+		</div>
+		<FeedbackChart number={3} />
+	</section>
+
+	<div class="wrap">
+		<div class="strip">
+			<div>
+				<h2>Interested in using Intake24?</h2>
+				<p>Tell the team about your study, or try the participant demo to see whether it fits your needs.</p>
+			</div>
+			<div class="actions">
+				<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+				<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
+			</div>
+		</div>
+		<References ids={refs} columns />
+		<div class="end-pad"></div>
+	</div>
+</Base>
+
+<style>
+	.release {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: 56px;
+		padding-top: 40px;
+		padding-bottom: 56px;
+	}
+	.release > * {
+		min-width: 0;
+	}
+	/* The figure stays in view while the longer findings column scrolls past it. */
+	.release > :global(figure) {
+		position: sticky;
+		top: 16px;
+		align-self: start;
+	}
+	.more {
+		margin: 18px 0 0;
+		font-weight: 600;
+	}
+	.section-pad {
+		padding-top: 48px;
+		padding-bottom: 56px;
+		border-top: 1px solid var(--rule);
+	}
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 56px;
+		align-items: start;
+	}
+	.split > * {
+		min-width: 0;
+	}
+	.section-pad > .split + :global(figure) {
+		margin-top: 48px;
+	}
+	.h-sm {
+		font-size: var(--step-2);
+		font-weight: 800;
+		margin: 0 0 12px;
+	}
+	.second {
+		background: var(--panel);
+		border-top: 1px solid var(--rule);
+	}
+	.second__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+		gap: 56px;
+		padding-top: 48px;
+		padding-bottom: 64px;
+	}
+	.second__grid > * {
+		min-width: 0;
+	}
+	.second__aside {
+		display: grid;
+		gap: 36px;
+		align-content: start;
+	}
+	td.yr {
+		white-space: nowrap;
+		font-weight: 600;
+	}
+	.used-lists {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 32px;
+		margin-top: 40px;
+		border-top: 2px solid var(--ink);
+	}
+	.used-lists h3 {
+		margin: 14px 0 6px;
+	}
+	.used-lists .note {
+		margin: 0 0 8px;
+	}
+	.plain {
+		list-style: none;
+		margin: 0 0 10px;
+		padding: 0;
+		font-size: 0.9375rem;
+	}
+	.plain li {
+		padding: 6px 0;
+		border-bottom: 1px solid var(--rule);
+	}
+	.end-pad {
+		height: 40px;
+	}
+	@media (max-width: 1100px) {
+		.release,
+		.split,
+		.second__grid {
+			grid-template-columns: 1fr;
+			gap: 40px;
+		}
+		.release > :global(figure) {
+			position: static;
+		}
+	}
+	@media (max-width: 760px) {
+		.used-lists {
+			grid-template-columns: 1fr;
+			gap: 8px;
+		}
+	}
+</style>

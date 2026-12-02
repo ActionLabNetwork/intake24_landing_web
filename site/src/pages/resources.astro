@@ -1,0 +1,169 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import Toc from '../components/Toc.astro';
+import Arrow from '../components/Arrow.astro';
+import { APACHE_LICENCE_HREF, GITHUB_HREF, OGL_HREF, SUPPORT_EMAIL, TOOLKIT_HREF, TOOLKIT_SECTIONS } from '../lib/site';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const howTos = [
+	{ href: '/emailing-research', title: 'Emailing participants', text: 'Templates for emailing research participants.' },
+	...guides.map((g) => ({ href: `/how-to-guides/${g.id}`, title: g.data.title, text: g.data.description })),
+	{
+		href: 'https://docs.google.com/spreadsheets/d/1gTtwXI2GQjc_SdEfIOTwBODnJZF5w8_i/edit#gid=1943954977',
+		title: 'VLookup template',
+		text: 'Example VLookup table for adding nutrient data to missing foods (Google Sheets).',
+	},
+];
+---
+
+<Base
+	title="Resources"
+	description="Intake24 source code, the portion size image collection, how-to guides for researchers, and the localisation toolkit for adapting Intake24 to a new country."
+>
+	<PageBand title="Resources">
+		<p>Source code, portion images, step-by-step guides for running a study, and the toolkit for adapting Intake24 to your country.</p>
+	</PageBand>
+
+	<div class="wrap page page--toc">
+		<Toc
+			items={[
+				{ id: 'open-source', label: 'Open source resources' },
+				{ id: 'how-to', label: 'How-to guides for researchers' },
+				{ id: 'toolkit', label: 'Localisation toolkit' },
+			]}
+		/>
+		<div>
+			<section class="res" aria-labelledby="open-source">
+				<h2 id="open-source">Open source resources</h2>
+				<p class="prose">
+					The Intake24 web application and API server code are open source under the <a href={APACHE_LICENCE_HREF}
+						>Apache License 2.0</a
+					>. The UK food database is available under the <a href={OGL_HREF}>Open Government Licence</a>. For more information,
+					email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+				</p>
+				<ul class="links">
+					<li>
+						<a href={GITHUB_HREF}>GitHub repository</a>
+						<p>Intake24's open source code: API server, deployment, feedback and more.</p>
+					</li>
+					<li>
+						<a href="https://drive.google.com/drive/folders/1LHVp4YnwCl0HKJyI5rikEztN2V4BnQCT">Portion size image collection</a>
+						<p>The library of portion size images used in Intake24, free to download and use (Google Drive).</p>
+					</li>
+				</ul>
+			</section>
+
+			<section class="res" aria-labelledby="how-to">
+				<h2 id="how-to">How-to guides for researchers</h2>
+				<ul class="links">
+					{
+						howTos.map((h) => (
+							<li>
+								<a href={h.href}>{h.title}</a>
+								<p>{h.text}</p>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section class="res" aria-labelledby="toolkit">
+				<h2 id="toolkit">Localisation toolkit</h2>
+				<p class="prose">
+					From adapting Intake24 for different countries and populations, the team built a set of protocols, templates and
+					resources to guide your own localisation. They are in the Intake24 online toolkit.
+				</p>
+				<p><a class="btn btn-line" href={TOOLKIT_HREF}>Open the Intake24 toolkit <Arrow /></a></p>
+				<h3>Toolkit sections</h3>
+				<ul class="toolkit">
+					{
+						TOOLKIT_SECTIONS.map((s) => (
+							<li>
+								<a href={s.href}>{s.title}</a>
+								{s.pages.length > 0 && (
+									<ul>
+										{s.pages.map((p) => (
+											<li>
+												<a href={p.href}>{p.title}</a>
+											</li>
+										))}
+									</ul>
+								)}
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</div>
+	</div>
+</Base>
+
+<style>
+	.res + .res {
+		margin-top: 56px;
+	}
+	.res h2 {
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+	}
+	.links {
+		list-style: none;
+		margin: 16px 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 0 32px;
+	}
+	.links li {
+		border-top: 1px solid var(--rule);
+		padding: 12px 0 14px;
+	}
+	.links a {
+		font-weight: 700;
+		font-size: 1.0625rem;
+		display: inline-block;
+		padding: 4px 0;
+	}
+	.links p {
+		margin: 2px 0 0;
+		font-size: 0.9375rem;
+		color: var(--ink-2);
+	}
+	h3 {
+		font-size: 1rem;
+		margin-top: 28px;
+	}
+	.toolkit {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		columns: 2;
+		column-gap: 32px;
+		border-top: 1px solid var(--rule);
+	}
+	.toolkit > li {
+		break-inside: avoid;
+		padding: 8px 0;
+		border-bottom: 1px solid var(--rule);
+	}
+	.toolkit > li > a {
+		font-weight: 700;
+	}
+	.toolkit a {
+		display: inline-block;
+		padding: 4px 0;
+	}
+	.toolkit ul {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0 16px;
+		font-size: 0.9375rem;
+	}
+	@media (max-width: 760px) {
+		.toolkit {
+			columns: 1;
+		}
+	}
+</style>

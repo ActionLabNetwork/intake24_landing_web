@@ -1,0 +1,22 @@
+---
+import TbcBox from './TbcBox.astro';
+
+/** Sources that give different figures for one fact. */
+interface Props {
+	title?: string;
+	conflicts: { value: string; where: string }[];
+}
+const { title = 'sources disagree; confirm one figure', conflicts } = Astro.props;
+---
+
+<TbcBox title={title} detail={`${title}: ${conflicts.map((c) => `${c.value} (${c.where})`).join(' / ')}`}>
+	<ul>
+		{
+			conflicts.map((c) => (
+				<li>
+					{c.value} <span class="where">({c.where})</span>
+				</li>
+			))
+		}
+	</ul>
+</TbcBox>

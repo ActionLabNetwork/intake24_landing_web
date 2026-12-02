@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import s1 from '../assets/steps/step-1.png';
+import s2 from '../assets/steps/step-2.png';
+import s3 from '../assets/steps/step-3.png';
+import s4 from '../assets/steps/step-4.png';
+import s5 from '../assets/steps/step-5.png';
+
+interface Props {
+	number: number;
+}
+const { number } = Astro.props;
+
+const steps = [
+	{ img: s1, text: 'Choose the time of the meal.', alt: 'Meal list screen with a time picker open for breakfast.' },
+	{ img: s2, text: 'Add the food and drinks consumed.', alt: 'Food search screen listing matching foods for a typed entry.' },
+	{
+		img: s3,
+		text: 'Select the amount through portion photographs or other portion size options.',
+		alt: 'Portion screen for bananas offering slices, whole fruit or a standard measure, with a row of five banana photographs.',
+	},
+	{
+		img: s4,
+		text: 'Answer custom questions, for example who they ate with or where the food was bought.',
+		alt: 'Custom question screen asking who the participant ate with, followed by a question about dietary supplements.',
+	},
+	{
+		img: s5,
+		text: 'Review the whole day. The study can then offer personalised dietary feedback.',
+		alt: 'Final review screen listing each meal and its foods before submission.',
+	},
+];
+---
+
+<figure class="fig screens" aria-labelledby="fig-screens-cap">
+	<div class="screens__scroll" tabindex="0" role="region" aria-label={`Figure ${number}, five recall screens`}>
+		<ol>
+			{
+				steps.map((s, i) => (
+					<li>
+						<div class="screens__img">
+							<Image src={s.img} alt={s.alt} widths={[240, 480]} sizes="(min-width: 1100px) 230px, 60vw" />
+						</div>
+						<p>
+							<span class="n">{i + 1}</span>
+							{s.text}
+						</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+	<figcaption id="fig-screens-cap">
+		<b>Figure {number}. The five passes of one recall.</b> Redrawn survey screens from the participant app.
+	</figcaption>
+</figure>
+
+<style>
+	.screens__scroll {
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: thin;
+	}
+	ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(5, minmax(200px, 1fr));
+		gap: 20px;
+	}
+	li {
+		scroll-snap-align: start;
+		border-top: 1px solid var(--rule);
+		padding-top: 12px;
+	}
+	.screens__img {
+		background: var(--panel);
+		aspect-ratio: 4 / 5;
+		padding: 10px;
+	}
+	.screens__img img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+	p {
+		margin: 10px 0 0;
+		font-size: 0.9375rem;
+		line-height: 1.45;
+	}
+	.n {
+		display: block;
+		font-weight: 800;
+		color: var(--orange-ink);
+		margin-bottom: 2px;
+	}
+	@media (max-width: 900px) {
+		ol {
+			grid-template-columns: repeat(5, 64vw);
+		}
+	}
+</style>

@@ -1,0 +1,36 @@
+---
+/**
+ * The orange release title block: breadcrumb, H1, deck, actions, and an optional
+ * metadata list on the right (slot "meta").
+ */
+interface Props {
+	title: string;
+	crumbs?: { href: string; label: string }[];
+}
+const { title, crumbs } = Astro.props;
+const hasMeta = Astro.slots.has('meta');
+---
+
+<section class:list={['band', { 'band--plain': !hasMeta }]} aria-labelledby="page-title">
+	<div class="wrap">
+		<div>
+			{
+				crumbs && (
+					<nav class="crumbs" aria-label="Breadcrumb">
+						<ol>
+							{crumbs.map((c) => (
+								<li>
+									<a href={c.href}>{c.label}</a>
+								</li>
+							))}
+						</ol>
+					</nav>
+				)
+			}
+			<h1 id="page-title">{title}</h1>
+			{Astro.slots.has('default') && <div class="deck"><slot /></div>}
+			{Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+		</div>
+		{hasMeta && <slot name="meta" />}
+	</div>
+</section>

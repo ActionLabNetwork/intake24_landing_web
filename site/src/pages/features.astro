@@ -1,0 +1,284 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import Conflict from '../components/Conflict.astro';
+import TbcBox from '../components/TbcBox.astro';
+import Tbc from '../components/Tbc.astro';
+import Toc from '../components/Toc.astro';
+import Arrow from '../components/Arrow.astro';
+import mealList from '../assets/steps/step-1.png';
+import portions from '../assets/steps/step-3.png';
+import questions from '../assets/steps/step-4.png';
+import { APACHE_LICENCE_HREF, DEMO_HREF, GITHUB_HREF, OGL_HREF, PLAN_STUDY_HREF } from '../lib/site';
+
+const completionTime = (await getCollection('evidence')).find((e) => e.id === 'completion-time')!;
+
+const output = [
+	['Date and time', 'Date and time of consumption'],
+	['Meal', 'Meal name'],
+	['Energy', 'kJ and kcal for each item consumed'],
+	[
+		'Macronutrients',
+		'Fat, carbohydrate, protein and alcohol; total sugars, free sugars, non-milk extrinsic sugars (NMES); saturated fat; cholesterol; AOAC fibre; glucose, fructose, maltose, lactose, sucrose and other sugars',
+	],
+	[
+		'Micronutrients',
+		'Vitamins A, D, C and E, folate, thiamin, riboflavin, niacin, vitamin B6, vitamin B12, pantothenic acid, biotin, sodium, potassium, calcium, magnesium, phosphorus, iron, copper, zinc, selenium, chloride, iodine and manganese',
+	],
+	['Food groups', 'Food group for each item'],
+	['Disaggregation', 'Disaggregation variables, for example vegetable intake'],
+	['Study questions', 'Any extra data collected, such as price or location'],
+];
+---
+
+<Base
+	title="Features"
+	description="What Intake24 does: multiple-pass recall, portion photographs, automatic coding to food composition tables, quality checks, dietary feedback, CSV nutrient output, open source code and full localisation."
+>
+	<PageBand title="Features">
+		<p>
+			Participants complete a multiple-pass recall on their own and choose portions from photographs designed with perception
+			psychologists. Intake24 codes each food to a food composition table, and every part can be translated and adapted to
+			local foods.
+		</p>
+		<Fragment slot="actions">
+			<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+			<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
+		</Fragment>
+	</PageBand>
+
+	<div class="wrap page page--toc">
+		<Toc
+			items={[
+				{ id: 'multiple-pass', label: 'Multiple-pass 24-hour recall' },
+				{ id: 'intuitive', label: 'Engaging and intuitive' },
+				{ id: 'portion-size', label: 'Portion size' },
+				{ id: 'coded', label: 'Automatically coded' },
+				{ id: 'quality', label: 'Automated quality control' },
+				{ id: 'feedback', label: 'Dietary feedback' },
+				{ id: 'output', label: 'Nutrient output' },
+				{ id: 'open-source', label: 'Open source and customisable' },
+				{ id: 'localisation', label: 'Localisation' },
+			]}
+		/>
+		<div class="feats">
+			<section class="feat feat--fig" aria-labelledby="multiple-pass">
+				<div class="prose">
+					<h2 id="multiple-pass">Multiple-pass 24-hour recall</h2>
+					<p>
+						The system follows the multiple-pass 24-hour recall and has placeholders for meals and snacks. They are shown in
+						time order, but participants can complete them in any order. Each meal has a separate placeholder for drinks, to
+						prompt people to remember this commonly forgotten part of intake. In the quick list phase, foods are entered as free
+						text; the participant then matches each one to a food in the database.
+					</p>
+				</div>
+				<figure>
+					<Image src={mealList} alt="Meal list screen with a time picker open for breakfast." widths={[240, 480]} sizes="240px" />
+					<figcaption>Meal list with a time picker.</figcaption>
+				</figure>
+			</section>
+
+			<section class="feat" aria-labelledby="intuitive">
+				<div class="prose">
+					<h2 id="intuitive">Engaging and intuitive</h2>
+					<p>
+						Experts in human-computer interaction designed the system through four rounds of user testing and feedback,
+						including eye tracking, think aloud and interviews after completion. It is built to be easy for people with limited
+						food knowledge and suits self-completion from age 11. It received very positive feedback and high System Usability
+						Scale scores in field testing (see <a href="/science-behind#design">the design process</a>).
+					</p>
+					<Conflict title="time to complete one recall" conflicts={completionTime.data.conflicts!} />
+				</div>
+			</section>
+
+			<section class="feat feat--fig" aria-labelledby="portion-size">
+				<div class="prose">
+					<h2 id="portion-size">Portion size</h2>
+					<p>
+						Intake24 has a large set of food portion photographs designed with perception psychologists. They have been tested
+						in a feeding study and against weighed food diaries, and the amounts shown cover the range of portions eaten by UK
+						adults for each food (see <a href="/science-behind#portions">portion size images</a>).
+					</p>
+					<p>
+						Participants can also choose a standard portion (for example, one medium kiwi), a household measure (for example,
+						one teaspoon), or enter the weight if they know it.
+					</p>
+				</div>
+				<figure>
+					<Image
+						src={portions}
+						alt="Portion screen for bananas offering slices, whole fruit or a standard measure, with a row of five banana photographs."
+						widths={[240, 480]}
+						sizes="240px"
+					/>
+					<figcaption>Portion options for bananas.</figcaption>
+				</figure>
+			</section>
+
+			<section class="feat" aria-labelledby="coded">
+				<div class="prose">
+					<h2 id="coded">Automatically coded</h2>
+					<p>
+						Foods in the food list are linked to food composition data, and the system supports links to more than one food
+						composition table. Portion photographs and standard portions are linked to the weight of food eaten, so nutrient data
+						can be downloaded as soon as a recall is submitted. Manual coding is needed only for foods reported through the
+						“missing food” function (see <a href="/how-to-guides/missing-foods">dealing with missing foods</a>).
+					</p>
+				</div>
+			</section>
+
+			<section class="feat" aria-labelledby="quality">
+				<div class="prose">
+					<h2 id="quality">Automated quality control</h2>
+					<p>The system checks a recall as it is entered. It:</p>
+					<ul>
+						<li>prompts for items commonly eaten together</li>
+						<li>asks about drinks when only foods are entered for an eating occasion</li>
+						<li>asks about long gaps with no food reported, and about very low energy totals</li>
+						<li>flags improbable amounts, using a maximum portion size that can be set for each food or drink</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="feat" aria-labelledby="feedback">
+				<div class="prose">
+					<h2 id="feedback">Dietary feedback</h2>
+					<p>
+						Intake24 can give participants feedback on their dietary intake. Studies can show it after each recall, or only after
+						a set number of recalls.
+					</p>
+					<p>
+						To see feedback, the participant enters their year of birth, gender, weight and height. These tailor the feedback to
+						their estimated energy and nutrient requirements.
+					</p>
+					<p>
+						The feedback compares the person's intake with government guidelines and shows which foods contribute most of each
+						nutrient to their diet. It is fully customisable: researchers can write their own detailed feedback by age and gender.
+					</p>
+				</div>
+			</section>
+
+			<section class="feat" aria-labelledby="output">
+				<div class="prose">
+					<h2 id="output">Nutrient output</h2>
+					<p>
+						Data are exported as a spreadsheet (.csv) that opens in Excel or similar software. Nutrient intake is available as
+						soon as the participant finishes. There is one row for each food or drink entered; daily intakes can be calculated
+						with <a href="/how-to-guides/pivot-table-summaries">pivot tables in Excel</a> or in statistical software.
+					</p>
+				</div>
+				<div class="table-scroll" tabindex="0" role="region" aria-labelledby="t-output">
+					<table>
+						<caption id="t-output">Table 1. What each row of the output contains</caption>
+						<thead><tr><th scope="col">Field</th><th scope="col">Contents</th></tr></thead>
+						<tbody>{output.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+					</table>
+				</div>
+				<TbcBox title="working sample output files">
+					<p>
+						The live site links to a sample CSV and a sample Excel file made from demo survey submissions. Both links
+						(intake24.org/assets/output-samples/intake24_output_demo.csv and .xlsx) return 404.
+					</p>
+				</TbcBox>
+			</section>
+
+			<section class="feat feat--fig" aria-labelledby="open-source">
+				<div class="prose">
+					<h2 id="open-source">Open source and customisable</h2>
+					<p>
+						Intake24 is open source. The web application and API server code are available under the{' '}
+						<a href={APACHE_LICENCE_HREF}>Apache License 2.0</a> on <a href={GITHUB_HREF}>GitHub</a>. The food composition
+						databases and portion photographs are available under the <a href={OGL_HREF}>Open Government Licence</a> and a Creative
+						Commons licence. <Tbc text="which Creative Commons licence, and which files it covers" />
+					</p>
+					<p>
+						The visual style is fully customisable, and study logos can be added. Questions can be added before or after each
+						meal and before or after the recall, to collect context, dietary supplement use, usual practice (such as the type
+						of oil used in cooking) or whether the recall was a usual day.
+					</p>
+				</div>
+				<figure>
+					<Image
+						src={questions}
+						alt="Custom question screen asking who the participant ate with, followed by a question about dietary supplements."
+						widths={[240, 480]}
+						sizes="240px"
+					/>
+					<figcaption>Custom questions added by a study.</figcaption>
+				</figure>
+			</section>
+
+			<section class="feat" aria-labelledby="localisation">
+				<div class="prose">
+					<h2 id="localisation">Localisation and internationalisation</h2>
+					<p>Intake24 supports localisation of both the participant interface and the food database.</p>
+					<p>
+						Every label, prompt and help message in the interface can be translated, and right-to-left languages such as Arabic
+						are supported.
+					</p>
+					<p>
+						The food database is flexible: a local database can override a few foods in an existing one, or define a completely
+						different set of foods. Intake24 includes an online collaborative tool for editing localisations and an API for
+						automated data upload. The <a href="/resources#toolkit">localisation toolkit</a> has protocols and templates.
+					</p>
+				</div>
+			</section>
+
+			<div class="strip">
+				<div>
+					<h2>Does it fit your study?</h2>
+					<p>Try the recall as a participant, or ask the team about your country, population and dates.</p>
+				</div>
+				<div class="actions">
+					<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+					<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</Base>
+
+<style>
+	.feat + .feat {
+		margin-top: 48px;
+	}
+	.feat h2 {
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+	}
+	.feat--fig {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 220px;
+		gap: 40px;
+		align-items: start;
+	}
+	.feat--fig figure {
+		margin-top: 18px;
+		background: var(--panel);
+		padding: 12px;
+	}
+	.feat--fig figcaption {
+		margin-top: 8px;
+	}
+	.feat .table-scroll {
+		margin-top: 8px;
+		max-width: 760px;
+	}
+	.feat th[scope='row'] {
+		white-space: nowrap;
+	}
+	.feats .strip {
+		margin-top: 56px;
+	}
+	@media (max-width: 760px) {
+		.feat--fig {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+		.feat--fig figure {
+			max-width: 260px;
+		}
+	}
+</style>

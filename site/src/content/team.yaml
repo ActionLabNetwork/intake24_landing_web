@@ -1,0 +1,229 @@
+# People listed on the "Meet the team" page of the Vue site (/about/behind-intake).
+# Profile links were checked on 2026-12-02.
+#   link: broken  the profile returned 404
+#   link: wrong   the link points at another person's profile
+#   link: none    the Vue site had no link
+- id: ivan-poliakov-newcastle
+  name: Dr Ivan Poliakov
+  role: Lead Developer, Intake24
+  group: newcastle
+  team: technical
+  portrait: ../assets/team/ivan-poliakov.jpg
+  url: https://openlab.ncl.ac.uk/people/ivan-poliakov/
+  order: 1
+
+- id: patrick-olivier
+  name: Prof Patrick Olivier
+  role: Professor, Human computer interaction
+  group: monash
+  team: technical
+  portrait: ../assets/team/patrick-olivier.png
+  url: https://research.monash.edu/en/persons/patrick-olivier
+  order: 1
+- id: dinislam-abdulgalimov
+  name: Dinislam Abdulgalimov
+  role: Software developer, Intake24
+  group: monash
+  team: technical
+  portrait: ../assets/team/dinislam-abdulgalimov.png
+  url: https://www.researchgate.net/profile/Dinislam-Abdulgalimov
+  order: 2
+- id: joshua-seguin
+  name: Joshua Seguin
+  role: Research Fellow, Human computer interaction
+  group: monash
+  team: technical
+  portrait: ../assets/team/joshua-seguin.png
+  url: https://scholar.google.com.au/citations?user=Y2rzZb8AAAAJ&hl=en&oi=ao
+  link: broken
+  order: 3
+- id: emma-foster-monash
+  name: Dr Emma Foster
+  role: Senior research fellow and Nutrition lead, Intake24
+  group: monash
+  team: nutrition
+  portrait: ../assets/team/emma-foster.jpg
+  url: https://www.researchgate.net/profile/Emma-Foster-9
+  order: 1
+- id: tracy-mccaffrey
+  name: Dr Tracy McCaffrey
+  role: Senior lecturer, Nutrition, dietetics and food
+  group: monash
+  team: nutrition
+  portrait: ../assets/team/tracy-mccaffery.png
+  url: https://research.monash.edu/en/persons/tracy-mccaffrey
+  order: 2
+- id: heidi-ng
+  name: Heidi Ng
+  role: Research fellow, Nutrition, dietetics and food
+  group: monash
+  team: nutrition
+  portrait: ../assets/team/heidi-ng.png
+  url: https://research.monash.edu/en/persons/heidi-ng
+  order: 3
+
+- id: lukas-hroch
+  name: Lukas Hroch
+  role: Software Developer
+  group: cambridge
+  team: technical
+  portrait: ../assets/team/lukas-hroch.png
+  url: https://www.mrc-epid.cam.ac.uk/people/lukas-hroch/
+  order: 1
+- id: jamie-sun
+  name: Jamie Sun
+  role: Software Developer
+  group: cambridge
+  team: technical
+  url: https://www.mrc-epid.cam.ac.uk/people/jamie-sun/
+  link: broken
+  order: 2
+- id: polly-page
+  name: Polly Page
+  role: Programme director, Measurement and surveys
+  group: cambridge
+  team: nutrition
+  portrait: ../assets/team/polly-page.png
+  url: https://www.mrc-epid.cam.ac.uk/people/polly-page/
+  order: 1
+- id: toni-steer
+  name: Dr Toni Steer
+  role: Senior nutritionist, Nutrition measurement platform
+  group: cambridge
+  team: nutrition
+  portrait: ../assets/team/toni-steer.png
+  url: https://www.mrc-epid.cam.ac.uk/people/toni-steer/
+  order: 2
+- id: birdem-amoutzopoulos
+  name: Dr Birdem Amoutzopoulos
+  role: Diet and nutrient data manager, Nutrition measurement platform
+  group: cambridge
+  team: nutrition
+  portrait: ../assets/team/birdem-amoutzopoulos.png
+  url: https://www.mrc-epid.cam.ac.uk/people/birdem-amoutzopoulos/
+  order: 3
+- id: jackie-foreman
+  name: Jackie Foreman
+  role: Diet and nutrient data manager, Nutrition measurement platform
+  group: cambridge
+  team: nutrition
+  portrait: ../assets/team/jackie-foreman.png
+  url: https://www.mrc-epid.cam.ac.uk/people/jackie-foreman/
+  link: broken
+  order: 4
+- id: kirsty-trigg
+  name: Kirsty Trigg
+  role: Research assistant, Nutrition measurement platform
+  group: cambridge
+  team: nutrition
+  portrait: ../assets/team/kirsty-trigg.png
+  url: https://www.mrc-epid.cam.ac.uk/people/kirsty-trigg/
+  link: broken
+  order: 5
+- id: suzanna-abraham
+  name: Suzanna Abraham
+  role: Research assistant, Nutrition measurement platform
+  group: cambridge
+  team: nutrition
+  portrait: ../assets/team/suzanna-abraham.jpg
+  url: https://www.mrc-epid.cam.ac.uk/people/suzanna-abraham/
+  order: 6
+- id: angela-mulligan
+  name: Angela Mulligan
+  role: Dietary assessment nutritionist, Nutrition measurement platform
+  group: cambridge
+  team: nutrition
+  portrait: ../assets/team/angela-mulligan.png
+  url: https://www.mrc-epid.cam.ac.uk/people/angela-mulligan/
+  order: 7
+- id: caireen-roberts
+  name: Caireen Roberts
+  role: Senior nutritionist, Nutrition measurement platform
+  group: cambridge
+  team: nutrition
+  portrait: ../assets/team/caireen-roberts.png
+  url: https://www.mrc-epid.cam.ac.uk/people/caireen-roberts/
+  order: 8
+- id: anila-farooq
+  name: Anila Farooq
+  role: Support assistant, Nutrition measurement platform
+  group: cambridge
+  team: nutrition
+  portrait: ../assets/team/anila-farooq.png
+  url: https://www.mrc-epid.cam.ac.uk/people/anila-farooq/
+  order: 9
+
+- id: ivan-poliakov-original
+  name: Ivan Poliakov
+  role: Lead Developer, Intake24
+  group: original
+  team: technical
+  portrait: ../assets/team/ivan-poliakov.jpg
+  url: https://openlab.ncl.ac.uk/people/ivan-poliakov/
+  order: 1
+- id: patrick-olivier-original
+  name: Prof Patrick Olivier
+  role: Professor, Human computer interaction
+  group: original
+  team: technical
+  portrait: ../assets/team/patrick-olivier.png
+  url: https://research.monash.edu/en/persons/patrick-olivier
+  order: 2
+- id: dan-jackson
+  name: Dr Dan Jackson
+  role: Senior software developer
+  group: original
+  team: technical
+  portrait: ../assets/team/dan-jackson.png
+  url: https://openlab.ncl.ac.uk/people/dan-jackson/
+  order: 3
+- id: timur-osadchiy
+  name: Dr Timur Osadchiy
+  role: Software developer
+  group: original
+  team: technical
+  portrait: ../assets/team/timur-osadchiy.png
+  link: none
+  order: 4
+- id: emma-foster-original
+  name: Dr Emma Foster
+  role: Principal Investigator
+  group: original
+  team: nutrition
+  portrait: ../assets/team/emma-foster.jpg
+  url: https://openlab.ncl.ac.uk/people/dan-jackson/
+  link: wrong
+  order: 1
+- id: ashley-adamson
+  name: Prof Ashley Adamson
+  role: Co-investigator
+  group: original
+  team: nutrition
+  portrait: ../assets/team/ashley-adamson.jpg
+  url: https://www.ncl.ac.uk/medical-sciences/people/profile/ashleyadamson.html
+  order: 2
+- id: jen-bradley
+  name: Dr Jen Bradley
+  role: Research nutritionist
+  group: original
+  team: nutrition
+  portrait: ../assets/team/jen-bradley.jpg
+  url: https://www.ncl.ac.uk/medical-sciences/people/profile/jenbradley.html
+  order: 3
+- id: emma-simpson
+  name: Dr Emma Simpson
+  role: Research nutritionist
+  group: original
+  team: nutrition
+  portrait: ../assets/team/emma-simpson.jpeg
+  link: none
+  order: 4
+- id: maisie-rowland
+  name: Ms Maisie Rowland
+  role: Research nutritionist
+  group: original
+  team: nutrition
+  portrait: ../assets/team/maisie-rowland.jpeg
+  url: https://www.ncl.ac.uk/medical-sciences/people/profile/maisierowland.html
+  link: broken
+  order: 5

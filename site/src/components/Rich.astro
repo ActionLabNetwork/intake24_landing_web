@@ -1,0 +1,33 @@
+---
+import { parseRich } from '../lib/rich';
+import Tbc from './Tbc.astro';
+
+/**
+ * Renders a rich string from a content collection: {{cite:id}} becomes a numbered
+ * superscript link into the page's reference list, {{tbc:text}} a TBC placeholder.
+ */
+interface Props {
+	text: string;
+	/** Citation ids in the order the page's reference list shows them. */
+	refs?: string[];
+}
+const { text, refs = [] } = Astro.props;
+const segments = parseRich(text.trim());
+const number = (id: string) => {
+	const n = refs.indexOf(id) + 1;
+	if (n === 0) throw new Error(`Citation ${id} is not in this page's reference list`);
+	return n;
+};
+---
+
+{
+	segments.map((s) =>
+		s.kind === 'text' ? (
+			s.value
+		) : s.kind === 'tbc' ? (
+			<Tbc text={s.value} />
+		) : (
+			<sup><a href={`#ref-${s.id}`} aria-label={`Reference ${number(s.id)}`}>{number(s.id)}</a></sup>
+		),
+	)
+}

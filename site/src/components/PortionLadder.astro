@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import plate from '../assets/portion/chips-153g.jpg';
+import c1 from '../assets/portion/chips-1.png';
+import c2 from '../assets/portion/chips-2.png';
+import c3 from '../assets/portion/chips-3.png';
+import c4 from '../assets/portion/chips-4.png';
+import c5 from '../assets/portion/chips-5.png';
+import c6 from '../assets/portion/chips-6.png';
+import c7 from '../assets/portion/chips-7.png';
+
+interface Props {
+	number: number;
+}
+const { number } = Astro.props;
+const series = [c1, c2, c3, c4, c5, c6, c7];
+const selected = 3;
+---
+
+<figure class="fig ladder-fig" aria-labelledby="fig-portion-cap">
+	<div class="photo">
+		<Image
+			src={plate}
+			alt="A plate of fried chips photographed from above with a knife and fork: the fourth of seven portion photographs."
+			widths={[480, 688]}
+			sizes="(min-width: 1100px) 500px, 100vw"
+			loading="eager"
+		/>
+		<span class="grams">153 g</span>
+	</div>
+	<div class="ladder">
+		<ol aria-label="Seven portion photographs of fried chips, smallest to largest">
+			{
+				series.map((img, i) => (
+					<li aria-current={i === selected ? 'true' : undefined}>
+						<Image src={img} alt={i === selected ? `Portion ${i + 1}, selected` : `Portion ${i + 1}`} />
+						<span aria-hidden="true">{i + 1}</span>
+					</li>
+				))
+			}
+		</ol>
+		<div class="axis" aria-hidden="true"><span>5th centile</span><span>equal steps on a log scale</span><span>95th centile</span></div>
+	</div>
+	<figcaption id="fig-portion-cap">
+		<b>Figure {number}. One portion series, as a participant sees it.</b> Seven photographs of fried chips at equal steps on a
+		log scale, covering the 5th to 95th centile of portions reported in the UK National Diet and Nutrition Survey. The participant
+		picks the closest match and Intake24 records the weight. Screens from the Intake24 documentation.
+	</figcaption>
+</figure>
+
+<style>
+	.photo {
+		position: relative;
+		background: #edeaef;
+		aspect-ratio: 688 / 392;
+		overflow: hidden;
+	}
+	.photo img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.grams {
+		position: absolute;
+		right: 12px;
+		bottom: 12px;
+		background: #fff;
+		color: var(--ink);
+		font-weight: 700;
+		font-size: 0.9375rem;
+		padding: 4px 10px;
+		border: 1px solid var(--ink);
+	}
+	.ladder {
+		margin-top: 14px;
+	}
+	.ladder ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		gap: 6px;
+	}
+	.ladder li img {
+		width: 100%;
+		aspect-ratio: 72 / 52;
+		object-fit: cover;
+		border: 1px solid var(--rule);
+	}
+	.ladder li[aria-current] img {
+		outline: 3px solid var(--orange);
+		outline-offset: 1px;
+		border-color: transparent;
+	}
+	.ladder li span {
+		display: block;
+		text-align: center;
+		font-size: 0.8125rem;
+		color: var(--ink-2);
+		margin-top: 4px;
+	}
+	.ladder li[aria-current] span {
+		color: var(--ink);
+		font-weight: 800;
+	}
+	.axis {
+		display: flex;
+		justify-content: space-between;
+		gap: 8px;
+		margin-top: 6px;
+		font-size: 0.8125rem;
+		color: var(--ink-2);
+		border-top: 1px solid var(--ink-2);
+		padding-top: 5px;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.ladder li img {
+			animation: rise 0.7s var(--ease) both;
+			animation-delay: calc(var(--i, 0) * 50ms);
+		}
+		.ladder li:nth-child(2) { --i: 1; }
+		.ladder li:nth-child(3) { --i: 2; }
+		.ladder li:nth-child(4) { --i: 3; }
+		.ladder li:nth-child(5) { --i: 4; }
+		.ladder li:nth-child(6) { --i: 5; }
+		.ladder li:nth-child(7) { --i: 6; }
+		@keyframes rise {
+			from {
+				transform: translateY(6px);
+				filter: saturate(0.2);
+			}
+		}
+	}
+	@media (max-width: 560px) {
+		.ladder ol {
+			gap: 3px;
+		}
+		.axis span:nth-child(2) {
+			display: none;
+		}
+	}
+</style>

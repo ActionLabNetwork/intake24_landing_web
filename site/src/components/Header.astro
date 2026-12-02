@@ -1,0 +1,193 @@
+---
+import Logo from '../assets/logo.svg';
+import { NAV } from '../lib/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href;
+/** Pages below a nav item, marked with aria-current="true" on that item. */
+const SECTIONS: Record<string, RegExp> = {
+	'/about': /^\/about\//,
+	'/resources': /^\/(how-to-guides|emailing-research)/,
+};
+const isSection = (href: string) => SECTIONS[href]?.test(path) ?? false;
+---
+
+<header class="mast">
+	<div class="wrap">
+		<a class="mast__home" href="/" aria-label="Intake24 home" aria-current={path === '/' ? 'page' : undefined}>
+			<Logo class="mast__logo" width={148} height={34} aria-hidden="true" />
+		</a>
+		<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+				<path class="menu-btn__open" d="M4 7h16M4 12h16M4 17h16"></path>
+				<path class="menu-btn__close" d="M6 6l12 12M18 6L6 18"></path>
+			</svg>
+			Menu
+		</button>
+		<div class="mast__nav" id="site-nav">
+			<nav aria-label="Main">
+				<ul>
+					{
+						NAV.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									aria-current={isCurrent(item.href) ? 'page' : isSection(item.href) ? 'true' : undefined}
+								>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+			<p class="instances">Instances: <a href="/#instances">Asia-Pacific, UK and others</a></p>
+		</div>
+	</div>
+</header>
+
+<style>
+	.mast {
+		border-bottom: 1px solid var(--rule);
+		background: var(--paper);
+	}
+	.mast > .wrap {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+		min-height: 72px;
+	}
+	.mast__home {
+		flex: none;
+		padding: 6px 0;
+	}
+	.mast__logo {
+		width: 148px;
+		height: auto;
+	}
+	.mast__nav {
+		margin-left: auto;
+		display: flex;
+		align-items: center;
+		gap: 20px;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		gap: 2px;
+	}
+	nav a {
+		display: block;
+		padding: 12px 10px;
+		color: var(--ink);
+		text-decoration: none;
+		font-weight: 500;
+		font-size: 0.9375rem;
+		white-space: nowrap;
+	}
+	nav a:hover {
+		text-decoration: underline;
+	}
+	nav a[aria-current] {
+		box-shadow: inset 0 -3px 0 var(--orange);
+		font-weight: 700;
+	}
+	.instances {
+		margin: 0;
+		font-size: 0.875rem;
+		color: var(--ink-2);
+		border-left: 1px solid var(--rule);
+		padding-left: 20px;
+		white-space: nowrap;
+	}
+	.instances a {
+		font-weight: 600;
+		display: inline-block;
+		padding: 10px 0;
+	}
+	.menu-btn {
+		display: none;
+	}
+
+	@media (max-width: 1180px) {
+		.mast > .wrap {
+			flex-wrap: wrap;
+			gap: 0 16px;
+		}
+		.mast__nav {
+			flex-basis: 100%;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			padding-bottom: 12px;
+			margin-top: 8px;
+		}
+		ul {
+			flex-direction: column;
+			gap: 0;
+			border-top: 2px solid var(--ink);
+		}
+		nav a {
+			font-size: 1.0625rem;
+			padding: 13px 0;
+			border-bottom: 1px solid var(--rule);
+		}
+		nav a[aria-current] {
+			box-shadow: inset 4px 0 0 var(--orange);
+			padding-left: 14px;
+		}
+		.instances {
+			border-left: 0;
+			padding: 10px 0 0;
+			white-space: normal;
+			font-size: 0.9375rem;
+		}
+		/* With JS the list collapses behind the menu button; without JS it stays open. */
+		:global(.js) .menu-btn {
+			display: inline-flex;
+			margin-left: auto;
+			align-items: center;
+			gap: 8px;
+			min-height: 44px;
+			padding: 0 14px;
+			border: 2px solid var(--ink);
+			background: none;
+			font: 600 0.9375rem var(--font);
+			color: var(--ink);
+			border-radius: 3px;
+			cursor: pointer;
+		}
+		.menu-btn svg {
+			width: 20px;
+			height: 20px;
+		}
+		.menu-btn[aria-expanded='false'] .menu-btn__close,
+		.menu-btn[aria-expanded='true'] .menu-btn__open {
+			display: none;
+		}
+		:global(.js) .menu-btn[aria-expanded='false'] + .mast__nav {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('.menu-btn');
+	const panel = document.getElementById('site-nav');
+	if (button && panel) {
+		const set = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+		button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+		panel.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+				set(false);
+				button.focus();
+			}
+		});
+		panel.addEventListener('click', (e) => {
+			if ((e.target as Element).closest('a')) set(false);
+		});
+		matchMedia('(min-width: 1181px)').addEventListener('change', (e) => e.matches && set(false));
+	}
+</script>

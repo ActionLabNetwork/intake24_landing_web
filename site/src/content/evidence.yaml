@@ -1,0 +1,90 @@
+# Claims a research buyer would quote, each with its citation and source status.
+#   sourced   the figure appears in the cited work and nowhere else on the site disagrees
+#   tbc       the claim needs a source or a figure from the team
+#   conflict  two pages or sources give different figures; `conflicts` lists them
+- id: national-surveys
+  label: National surveys
+  order: 1
+  home: true
+  source_status: tbc
+  statement: >-
+    Selected in 2018 as the dietary recall for the UK National Diet and Nutrition Survey
+    {{cite:amoutzopoulos-2022}}, and deployed by the Australian Bureau of Statistics and FSANZ for
+    the 2023 National Nutrition and Physical Activity Survey {{tbc:ABS or FSANZ citation for the 2023 survey}}.
+- id: interviewer-comparison
+  label: Against interviewer-led recall
+  order: 2
+  home: true
+  source_status: tbc
+  statement: >-
+    Compared with interviewer-led recall in 180 people aged 11 to 24, mean intakes of energy and
+    macronutrients were very similar {{cite:bradley-2016}}.
+    {{tbc:older portal copy says energy was under-estimated by 1% and nutrients other than NMES were within 4%; confirm against the paper before quoting}}
+- id: doubly-labelled-water
+  label: Doubly labelled water
+  order: 3
+  home: true
+  source_status: tbc
+  statement: >-
+    Validity and reliability were tested against doubly labelled water and in repeated measures
+    {{cite:foster-2019}}. {{tbc:one-line result approved by the authors}}
+- id: portion-photos
+  label: Portion photographs
+  order: 4
+  home: true
+  source_status: conflict
+  statement: >-
+    Portion sizes estimated with the photographs were compared with 4-day weighed food diaries
+    kept by children and their parents {{cite:foster-2017}}.
+  conflicts:
+    - value: 313 children and parents; mean estimates within 7% of the weighed diary
+      where: Science behind page
+    - value: 300 parents and children; mean estimates within 5% of the weighed diary
+      where: About page timeline, 2007
+- id: usability
+  label: Usability
+  order: 5
+  home: true
+  source_status: sourced
+  statement: >-
+    Scored 83 out of 100 on the System Usability Scale after four rounds of testing with
+    think-aloud sessions, eye tracking and interviews. Average completion time fell from 22 to 13
+    minutes across the four rounds {{cite:simpson-2017}}.
+- id: completion-time
+  label: Time to complete
+  order: 6
+  home: false
+  source_status: conflict
+  statement: >-
+    Pages and papers give different average times to complete one recall.
+  conflicts:
+    - value: 15 to 20 minutes
+      where: Home page and Features page
+    - value: 13 minutes on average after the final round of development
+      where: Science behind page
+    - value: Under 20 minutes on average
+      where: Monorepo portal site
+    - value: 14 minutes on average for those who completed four recalls
+      where: Rowland et al. 2018, Nutrients 10(11):1690
+- id: field-test
+  label: Field test
+  order: 7
+  home: true
+  source_status: conflict
+  statement: >-
+    Field tested with past Scottish Health Survey participants aged 11 and over; 230 people
+    completed at least one recall {{cite:rowland-2018}}.
+  conflicts:
+    - value: 88% found it easy and enjoyable, 71% said it captured their diet accurately
+      where: About page timeline, 2014
+    - value: Over 80% found it easy to follow, 57% enjoyed it, over 75% said it captured their intake accurately
+      where: Rowland et al. 2018
+- id: scale
+  label: Scale
+  order: 8
+  home: true
+  source_status: tbc
+  statement: >-
+    {{tbc:number of studies}} studies in {{tbc:number of countries}} countries;
+    {{tbc:number of recalls collected}} recalls collected; 18 listed publications, the most recent
+    from 2022.

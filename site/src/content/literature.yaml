@@ -1,0 +1,82 @@
+# Other literature cited on the Science behind page, carried over from the Vue site.
+- id: holmes-2008
+  authors: Holmes B, Dick K, Nelson M
+  title: "A comparison of four dietary assessment methods in materially deprived households in England"
+  details: "Public Health Nutrition. 2008 May;11(5):444-56"
+  year: 2008
+- id: jackson-2008
+  authors: Jackson KA, Byrne NM, Magarey AM, Hills AP
+  title: "Minimizing random error in dietary intakes assessed by 24-h recall, in overweight and obese adults"
+  details: "European Journal of Clinical Nutrition. 2008 Apr;62(4):537-43"
+  year: 2008
+  note: "The Vue site appends a second work to this entry: “Validity of a multipass, web-based, 24-hour self-administered recall for assessment of total energy intake” by Arab et al., 2011."
+- id: raper-2004
+  authors: Raper N, Perloff B, Ingwersen L, Steinfeldt L, Anand J
+  title: "An overview of USDA's dietary intake data system"
+  details: "Journal of Food Composition and Analysis. 2004 Jun 1;17(3-4):545-55"
+  year: 2004
+- id: baranowski-2012
+  authors: Baranowski T, Islam N, Baranowski J, Martin S, Beltran A, Dadabhoy H, Adame SH, Watson KB, Thompson D, Cullen KW, Subar AF
+  title: "Comparison of a web-based versus traditional diet recall among children"
+  details: "Journal of the Academy of Nutrition and Dietetics. 2012 Apr 1;112(4):527-32"
+  year: 2012
+- id: wark-2018
+  authors: Wark PA, Hardie LJ, Frost GS, Alwan NA, Carter M, Elliott P, Ford HE, Hancock N, Morris MA, Mulla UZ, Noorwali EA
+  title: "Validity of an online 24-h recall tool (myfood24) for dietary assessment in population studies: comparison with biomarkers and standard interviews"
+  details: "BMC Medicine. 2018 Dec;16:1-4"
+  year: 2018
+- id: lafreniere-2018
+  authors: Lafrenière J, Laramée C, Robitaille J, Lamarche B, Lemieux S
+  title: "Assessing the relative validity of a new, web-based, self-administered 24 h dietary recall in a French-Canadian population"
+  details: "Public Health Nutrition. Cambridge University Press; 2018;21(15):2744–52"
+  year: 2018
+- id: timon-2017
+  authors: Timon C, Blain R, McNulty B, Kehoe L, Evans K, Walton J, Flynn A, Gibney E
+  title: "The development, validation, and user evaluation of Foodbook24: a web-based dietary assessment tool developed for the Irish adult population"
+  details: "J Med Internet Res 2017;19(5):e158"
+  year: 2017
+- id: preece-2015
+  authors: Preece J, Sharp H, Rogers Y
+  title: "Interaction design: beyond human-computer interaction"
+  details: "John Wiley & Sons; 2015 May 26"
+  year: 2015
+- id: brooke-1996
+  authors: Brooke J
+  title: "SUS: a quick and dirty usability scale"
+  details: "Usability Evaluation in Industry. 1996 Jun 11;189(194):4-7"
+  year: 1996
+- id: jaaskelainen-2010
+  authors: Jääskeläinen R
+  title: "Think-aloud protocol"
+  details: "Handbook of Translation Studies. 2010 Oct 28;1:371-4"
+  year: 2010
+- id: nelson-1998
+  authors: Nelson M, Haraldsdóttir J
+  title: "Food photographs: practical guidelines II. Development and use of photographic atlases for assessing food portion size"
+  details: "Public Health Nutrition. 1998 Dec;1(4):231-7"
+  year: 1998
+- id: gregory-1995
+  authors: Gregory J
+  title: "National Diet and Nutrition Survey: children aged 1½ to 4½ years"
+  details: "HMSO; 1995"
+  year: 1995
+- id: gregory-2000
+  authors: Gregory J, Lowe S
+  title: "National Diet and Nutrition Survey: young people aged 4 to 18 years"
+  details: "London: HMSO; 2000"
+  year: 2000
+- id: henderson-2002
+  authors: Henderson L, Gregory J, Swan G
+  title: "National Diet and Nutrition Survey: adults aged 19 to 64 years. Volume 1: Types and quantities of food consumed"
+  details: "London: TSO; 2002"
+  year: 2002
+- id: nelson-1994
+  authors: Nelson M, Atkinson M, Darbyshire S
+  title: "Food photography I: the perception of food portion size from photographs"
+  details: "British Journal of Nutrition. 1994 Nov;72(5):649-63"
+  year: 1994
+- id: foster-2008
+  authors: Foster E, Matthews JN, Lloyd J, Marshall L, Mathers JC, Nelson M, Barton KL, Wrieden WL, Cornelissen P, Harris J, Adamson AJ
+  title: "Children's estimates of food portion size: the development and evaluation of three portion size assessment tools for use with children"
+  details: "British Journal of Nutrition. 2008 Jan;99(1):175-84"
+  year: 2008
