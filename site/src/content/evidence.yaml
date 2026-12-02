@@ -15,11 +15,12 @@
   label: Against interviewer-led recall
   order: 2
   home: true
-  source_status: tbc
+  source_status: sourced
   statement: >-
-    Compared with interviewer-led recall in 180 people aged 11 to 24, mean intakes of energy and
-    macronutrients were very similar {{cite:bradley-2016}}.
-    {{tbc:older portal copy says energy was under-estimated by 1% and nutrients other than NMES were within 4%; confirm against the paper before quoting}}
+    Compared with interviewer-led recall in 180 people aged 11 to 24, Intake24 under-estimated energy
+    by 1% on average, and mean intakes of all macronutrients and micronutrients except non-milk
+    extrinsic sugars were within 4%. Limits of agreement for energy were wide, from −49% to +93%
+    {{cite:bradley-2016}}.
 - id: doubly-labelled-water
   label: Doubly labelled water
   order: 3

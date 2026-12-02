@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 // <Tbc> and <TbcBox> put the item text in the attribute value.
-const MARKER = /\bdata-tbc="([^"]*)"/g;
+// A marker without a value still counts, so nothing unconfirmed can slip through.
+const MARKER = /\bdata-tbc(?:="([^"]*)")?/g;
 
 async function htmlFiles(dir) {
 	const out = [];
@@ -45,7 +46,7 @@ export default function tbcGuard() {
 				for (const file of await htmlFiles(root)) {
 					const html = await readFile(file, 'utf8');
 					const route = '/' + path.relative(root, file).replace(/index\.html$/, '').replace(/\.html$/, '');
-					for (const m of html.matchAll(MARKER)) found.push({ route, item: decode(m[1]) });
+					for (const m of html.matchAll(MARKER)) found.push({ route, item: m[1] ? decode(m[1]) : '(marker with no text)' });
 				}
 
 				const byRoute = new Map();

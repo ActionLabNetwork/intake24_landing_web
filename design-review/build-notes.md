@@ -57,7 +57,7 @@ Other checks run on the final build: `astro check` (0 errors, 0 warnings), Impec
 
 - Access and support: access and cost model (free, cost-recovery or self-hosted), what "free of charge where feasible" means, cost compared with interviewer-led recall, typical lead time from first email to first recall, usual reply time, a named contact.
 - Instances: operator of apac.intake24.app, data location for every instance, the list of other instances or the self-hosting route.
-- Evidence: an ABS or FSANZ citation for the 2023 survey, the doubly labelled water result in one line, whether to quote the 1% energy and 4% nutrient figures, counts of studies, countries and recalls, whether the 18-item publication list is complete.
+- Evidence: an ABS or FSANZ citation for the 2023 survey, the doubly labelled water result in one line, counts of studies, countries and recalls, whether the 18-item publication list is complete.
 - Conflicting figures: completion time, portion-photo validation, the 2004 pilot, the field-test figures and year, the country list and status.
 - Participant feedback charts: which study and year, the number of respondents for "I enjoyed using Intake24", and the split between agree and strongly agree on that chart.
 - Science behind page: two reference numbers that look swapped, and a second work (Arab et al. 2011) appended to the Jackson et al. reference.
@@ -66,7 +66,9 @@ Other checks run on the final build: `astro check` (0 errors, 0 warnings), Impec
 - Policies: privacy policy, terms of use, an accessibility statement for the survey app, and the copyright holder and licence for the site's own text and images.
 - Features: working sample output files, and which Creative Commons licence covers which data.
 - Email templates: the survey address format on current instances, and which site to send participants to.
-- Team: five profile links that return 404 (Joshua Seguin's is a Google Scholar link, which may block automated checks, so check it by hand), Dr Emma Foster's original-team link pointing at Dr Dan Jackson's page, and a portrait for Jamie Sun.
+- Team: five profile links that returned 404 when checked on 2026-12-02 (Joshua Seguin's is a Google Scholar link, which may block automated checks, so check it by hand), Dr Emma Foster's original-team link pointing at Dr Dan Jackson's page, and a portrait for Jamie Sun.
+
+Links that answered 403 (Wiley, ScienceDirect, ResearchGate) or timed out (two cambridge.org abstracts) look like bot blocking, not dead pages, so they stay as working links and are not marked TBC. They were not confirmed by hand.
 
 ## What was not carried over
 
@@ -80,7 +82,7 @@ Other checks run on the final build: `astro check` (0 errors, 0 warnings), Impec
 ## Content changed while carrying it over
 
 - Wording was tightened throughout for plain English, and an avoid-ai-writing pass was run on all new copy. Figures, names and claims are unchanged unless listed here.
-- The About timeline now cites four works that it previously described without a reference, matched by title: Rowland et al. 2020 (2018 pilot), Bradley et al. 2016 (2012 comparison), Foster et al. 2014 SCRAN24 (2010), Foster et al. 2008 (2004 pilot). The SUS score and the 22 to 13 minute drop cite Simpson et al. 2017, as the earlier mockup did. Please confirm these matches.
+- Citations the Vue site did not have were added only after checking the source: the 2020 pilot report (79.1% of those who consented completed one or more recalls, the timeline's "almost 80%"), Bradley et al. 2016 abstract (n=180; energy under-estimated by 1%, all nutrients except NMES within 4%), Simpson et al. 2017 full text (SUS 83/100, 22 to 13 minutes), the SCRAN24 abstract (Foster et al. 2014) and Foster et al. 2008 abstract (n=201, ages 4 to 16). The Bradley figures replaced the portal-copy TBC on Home and Science behind. The Foster 2008 figures were added to the 2004 pilot conflict box rather than used to settle it, because the abstract does not give the number of foods.
 - Science behind had three separately numbered reference lists, with numbering that did not always match the text. They are now one list numbered in order of citation; the two mismatched notes are carried over as they were and flagged.
 - The "Dealing with missing foods" guide on the Vue site repeated the filtering steps in its third section and never showed its "copy missing foods to a separate sheet" steps. The build puts those steps under "Adding food codes and portion sizes" and the VLOOKUP steps under "Using VLookup". Please check the order with the guide's author.
 - "Tracy McCaffery" is spelled "McCaffrey", as on her Monash profile.
