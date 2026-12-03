@@ -16,11 +16,13 @@
   status: leadership-to-confirm
   answer: >-
     The study database can be restored to any moment in the previous 24 hours. Before each planned maintenance
-    window we also keep a separate copy of the database as a restore point.
+    window we also keep a separate copy of the database as a restore point. We take no other scheduled backups,
+    so a problem found more than 24 hours after it happened can be rolled back only to the last of those
+    copies.
   decide: >-
-    Keep the 24-hour restore window or raise it to 7 days, so a problem found after a weekend can still be
-    rolled back. Also decide whether a full restore of the live service must be tested before this page is
-    published.
+    Keep the 24-hour restore window, raise it to 7 days, or add a nightly copy kept separately, so a problem
+    found after a weekend can still be rolled back. Also decide whether a full restore of the live service must
+    be tested before this page is published.
   order: 1
 
 - id: retention
