@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import Toc from '../components/Toc.astro';
+import Arrow from '../components/Arrow.astro';
+import ResearcherSections from '../components/ResearcherSections.astro';
+import { researcherPage } from '../lib/researchers';
+import { PLAN_STUDY_HREF, SUPPORT_EMAIL } from '../lib/site';
+
+const sections = await researcherPage();
+---
+
+<Base
+	title="For researchers: security, costs and agreements"
+	description="How the Monash Intake24 service for Australian research handles study data: hosting, who can see data, costs and agreements, participant and researcher access, security, retention and setup times."
+>
+	<PageBand title="Running a study on the Monash Intake24 service">
+		<p>
+			What research teams, ethics committees and university security reviewers usually ask before a study starts: where
+			data is stored, who can see it, what it costs, and how long setup takes.
+		</p>
+		<Fragment slot="actions">
+			<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Email the team to plan a study <Arrow /></a>
+		</Fragment>
+	</PageBand>
+
+	<div class="wrap page page--toc">
+		<Toc items={sections.map((s) => ({ id: `rs-${s.id}`, label: s.title }))} />
+		<div class="prose researchers">
+			<ResearcherSections sections={sections} />
+			<p class="researchers__cta">
+				Ready to start? <a href={PLAN_STUDY_HREF}>Email {SUPPORT_EMAIL}</a> with your planned start date and the team will
+				send the onboarding form.
+			</p>
+		</div>
+	</div>
+</Base>
+
+<style>
+	.researchers :global(.rs__table) {
+		overflow-x: auto;
+		max-width: var(--measure);
+		margin: 0 0 1em;
+	}
+	.researchers :global(.rs__confirm) {
+		display: grid;
+		grid-template-columns: minmax(0, var(--measure)) minmax(0, 17rem);
+		gap: 12px 28px;
+		align-items: start;
+	}
+	.researchers__cta {
+		margin-top: 56px;
+		border-top: 2px solid var(--ink);
+		padding-top: 14px;
+		font-weight: 600;
+	}
+	@media (max-width: 1100px) {
+		.researchers :global(.rs__confirm) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

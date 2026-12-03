@@ -228,6 +228,41 @@ pre code {
 	color: var(--ink-2);
 }
 
+/* Leadership to confirm: an answer awaiting sign-off, set as a margin note. Solid rule and
+   blue wash so it never reads as a dashed TBC placeholder. Draft builds only (see tbc-guard). */
+.confirm-note {
+	border-left: 4px solid #1f5a8a;
+	background: #e8f0f7;
+	padding: 10px 14px;
+	font-size: 0.875rem;
+	color: var(--ink);
+	scroll-margin-top: 24px;
+}
+.confirm-note:target {
+	outline: 3px solid #1f5a8a;
+	outline-offset: 2px;
+}
+.prose .confirm-note p {
+	margin: 0 0 6px;
+}
+.confirm-note > :last-child {
+	margin-bottom: 0;
+}
+.confirm-note__label {
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	font-size: 0.75rem;
+	color: #1f5a8a;
+}
+.confirm-note__kind {
+	font-weight: 600;
+}
+.confirm-note a {
+	color: #1f5a8a;
+	font-weight: 600;
+}
+
 /* Buttons */
 .actions {
 	display: flex;

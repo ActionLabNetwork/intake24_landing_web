@@ -5,7 +5,7 @@ import StartSteps from '../components/StartSteps.astro';
 import Instances from '../components/Instances.astro';
 import Tbc from '../components/Tbc.astro';
 import Arrow from '../components/Arrow.astro';
-import { DEMO_HREF, PLAN_STUDY_HREF, SUPPORT_EMAIL } from '../lib/site';
+import { DEMO_HREF, FOR_RESEARCHERS_HREF, SUPPORT_EMAIL } from '../lib/site';
 ---
 
 <Base
@@ -18,7 +18,7 @@ import { DEMO_HREF, PLAN_STUDY_HREF, SUPPORT_EMAIL } from '../lib/site';
 			<a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
 		</p>
 		<Fragment slot="actions">
-			<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+			<a class="btn btn-ink" href={FOR_RESEARCHERS_HREF}>Plan a study with the team <Arrow /></a>
 			<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
 		</Fragment>
 		<dl class="meta" slot="meta" aria-label="Contact details">

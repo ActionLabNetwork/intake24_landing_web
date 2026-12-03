@@ -13,7 +13,7 @@ import StartSteps from '../components/StartSteps.astro';
 import Instances from '../components/Instances.astro';
 import References from '../components/References.astro';
 import { citeOrder } from '../lib/rich';
-import { DEMO_HREF, PLAN_STUDY_HREF, VIDEO_HREF } from '../lib/site';
+import { DEMO_HREF, FOR_RESEARCHERS_HREF, VIDEO_HREF } from '../lib/site';
 
 const evidence = (await getCollection('evidence')).filter((e) => e.data.home).sort((a, b) => a.data.order - b.data.order);
 const highlights = (await getCollection('studies')).filter((s) => s.data.highlight).sort((a, b) => a.data.order - b.data.order);
@@ -49,7 +49,7 @@ const refs = citeOrder([...evidence.map((e) => e.data.statement), ...reasons.map
 			Intake24 codes every item to a national food composition table, so nutrient data are ready when the recall is submitted.
 		</p>
 		<Fragment slot="actions">
-			<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+			<a class="btn btn-ink" href={FOR_RESEARCHERS_HREF}>Plan a study with the team <Arrow /></a>
 			<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
 		</Fragment>
 		<dl class="meta" slot="meta" aria-label="About this tool">
@@ -177,7 +177,7 @@ const refs = citeOrder([...evidence.map((e) => e.data.statement), ...reasons.map
 				<p>Tell the team about your study, or try the participant demo to see whether it fits your needs.</p>
 			</div>
 			<div class="actions">
-				<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+				<a class="btn btn-ink" href={FOR_RESEARCHERS_HREF}>Plan a study with the team <Arrow /></a>
 				<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
 			</div>
 		</div>

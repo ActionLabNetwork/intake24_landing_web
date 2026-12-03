@@ -1,7 +1,9 @@
 // Publishing gate for unsourced facts.
 //
 // Every unconfirmed fact on the site is rendered through <Tbc> or <TbcBox>,
-// which mark their HTML with `data-tbc`. After the build, this integration
+// which mark their HTML with `data-tbc`, or is an answer still awaiting
+// leadership sign-off, which <ResearcherSections> marks with `data-confirm`.
+// After the build, this integration
 // lists every marker by page and writes the list to `tbc-report.txt`.
 //
 // A production build (no INTAKE24_DRAFT=1) that still contains a marker fails
@@ -10,9 +12,10 @@ import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-// <Tbc> and <TbcBox> put the item text in the attribute value.
+// <Tbc>, <TbcBox> and the Leadership to confirm note put the item text in the attribute value.
 // A marker without a value still counts, so nothing unconfirmed can slip through.
-const MARKER = /\bdata-tbc(?:="([^"]*)")?/g;
+const MARKER = /\bdata-(tbc|confirm)(?:="([^"]*)")?/g;
+const PREFIX = { tbc: '', confirm: 'Leadership to confirm: ' };
 
 async function htmlFiles(dir) {
 	const out = [];
@@ -46,7 +49,8 @@ export default function tbcGuard() {
 				for (const file of await htmlFiles(root)) {
 					const html = await readFile(file, 'utf8');
 					const route = '/' + path.relative(root, file).replace(/index\.html$/, '').replace(/\.html$/, '');
-					for (const m of html.matchAll(MARKER)) found.push({ route, item: m[1] ? decode(m[1]) : '(marker with no text)' });
+					for (const m of html.matchAll(MARKER))
+						found.push({ route, item: PREFIX[m[1]] + (m[2] ? decode(m[2]) : '(marker with no text)') });
 				}
 
 				const byRoute = new Map();

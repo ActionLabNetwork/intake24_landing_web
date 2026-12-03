@@ -1,0 +1,162 @@
+# Answers on the "For researchers" page that came out of the open questions in the
+# researcher-response drafts (docs/researcher-response/open-questions.md in the intake24 repo).
+#
+# status: leadership-to-confirm  the owner wants Monash leadership or the Action Lab nutrition team
+#                                to confirm it after reviewing the prototypes, or it is still open.
+#                                Rendered as a labelled margin note; blocks a production build.
+# status: accepted               the owner accepted the recommended answer.
+#
+# `answer` is the wording on the page. `decide` is what reviewers are asked to settle.
+# `question` is the number in open-questions.md.
+
+- id: backups
+  question: 1
+  title: Backups and restoring data
+  label: Verified
+  status: leadership-to-confirm
+  answer: >-
+    The study database can be restored to any moment in the previous 24 hours. Before each planned maintenance
+    window we also keep a separate copy of the database as a restore point.
+  decide: >-
+    Keep the 24-hour restore window or raise it to 7 days, so a problem found after a weekend can still be
+    rolled back. Also decide whether a full restore of the live service must be tested before this page is
+    published.
+  order: 1
+
+- id: retention
+  question: 2
+  title: How long study data is kept, and deletion
+  label: Suggested
+  status: leadership-to-confirm
+  answer: >-
+    We keep your study's data in Intake24 for 12 months after your survey's end date. Before deleting it, we
+    email the lead researcher and wait 30 days for a reply. You can ask us to delete your data earlier at any
+    time. After deletion, the data stays in our restore history for up to 24 hours and is then gone; copies
+    kept as restore points are deleted within 12 months.
+  decide: Agree the 12-month retention period, the 30-day notice and the 12-month limit on restore-point copies.
+  order: 2
+
+- id: records
+  question: 4
+  title: How long sign-in and export records are kept
+  label: Suggested
+  status: leadership-to-confirm
+  answer: >-
+    We keep the record of every sign-in and every data export for 2 years, and can share the records for your
+    survey's accounts on request.
+  decide: >-
+    Agree 2 years. It covers the 12-month study retention with a year to spare for a late investigation, and
+    limits how long IP addresses are held.
+  order: 3
+
+- id: setup-time
+  question: 8
+  title: Time from onboarding pack to a survey ready to test
+  label: Suggested
+  status: leadership-to-confirm
+  answer: >-
+    Allow 10 working days from a complete onboarding pack (form, ethics approval, data management plan and, for
+    funded projects, a signed agreement) to a survey ready for your testing. Signing the agreement takes extra
+    time that depends on both institutions. Studies that need new foods, translations or questions take longer,
+    and we give you a date once we have seen your requirements.
+  decide: Agree 10 working days, or 5 working days for studies that use an existing food database and the standard recall.
+  order: 4
+
+- id: fees
+  question: 9
+  title: Agreements and hosting fees
+  label: Suggested
+  status: leadership-to-confirm
+  answer: >-
+    Student projects need no agreement and pay no hosting fee. Externally funded projects sign a research
+    services agreement with the Monash Faculty of IT Research Services and pay AUD 95 per month. Data
+    processing terms can be tailored in that agreement.
+  decide: >-
+    Confirm the fee and the agreement rules are current, and decide what student projects get in writing in
+    place of an agreement.
+  order: 5
+
+- id: patching
+  question: 21
+  title: Keeping the service's servers up to date
+  label: Suggested
+  status: leadership-to-confirm
+  answer: >-
+    AWS secures and patches the servers the application runs on. We apply security updates to the parts we
+    manage ourselves within 30 days of their release.
+  decide: Agree the 30-day period for applying security updates.
+  order: 6
+
+- id: monitoring
+  question: 22
+  title: Checking the service is working
+  label: Verified
+  status: leadership-to-confirm
+  answer: >-
+    The service keeps application logs for investigating problems, and an automated check signs in and loads a
+    test survey after every update.
+  decide: Decide whether automatic outage alerts must be in place before this page is published.
+  order: 7
+
+- id: incident-report
+  question: 23
+  title: Handling an incident and reporting on it
+  label: Suggested
+  status: leadership-to-confirm
+  answer: >-
+    A suspected breach of study data is handled the same working day. Affected research teams receive a written
+    incident report within 10 working days of the incident being contained.
+  decide: Agree same-day handling and the 10-working-day report, and name the role that leads incident response.
+  order: 8
+
+- id: breach-notice
+  question: 24
+  title: How quickly we tell you about a breach
+  label: Suggested
+  status: leadership-to-confirm
+  answer: >-
+    If we confirm a breach involving your study's data, we tell your lead researcher within 72 hours of
+    confirming it and help you meet your institution's own notification duties.
+  decide: >-
+    Agree 72 hours, or "as soon as practicable and no later than 5 business days". Also check which privacy
+    law applies to Monash for this data, so the page can name it.
+  order: 9
+
+- id: monash-use
+  question: 7
+  title: How Monash staff use study data
+  label: Suggested
+  status: accepted
+  answer: >-
+    Monash staff use access to your study's data only to set up, support and maintain the service.
+  decide: Accepted by the owner.
+  order: 10
+
+- id: mfa
+  question: 17
+  title: Studies that require multi-factor authentication
+  label: Suggested
+  status: accepted
+  answer: >-
+    If your study requires multi-factor authentication, we give each researcher access to the survey once they
+    have turned it on, and check every month that it is still on.
+  decide: Accepted by the owner.
+  order: 11
+
+- id: export
+  question: 5
+  title: Exporting data and connecting other systems
+  label: Verified
+  status: accepted
+  answer: Intake24 has no connector for Medidata Rave or other electronic data capture systems.
+  decide: Accepted by the owner.
+  order: 12
+
+- id: versions
+  question: 6
+  title: Recording the system and food database versions
+  label: Suggested
+  status: accepted
+  answer: Your survey can be pinned to a published release of the food and nutrient database.
+  decide: Accepted by the owner.
+  order: 13

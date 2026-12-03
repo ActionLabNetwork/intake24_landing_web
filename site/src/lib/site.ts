@@ -3,6 +3,8 @@ export const isDraft = import.meta.env.DEV || process.env.INTAKE24_DRAFT === '1'
 
 export const SUPPORT_EMAIL = 'support@intake24.com';
 export const PLAN_STUDY_HREF = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Planning a study with Intake24')}`;
+/** "Plan a study with the team" leads to the For researchers page, which ends with the email link. */
+export const FOR_RESEARCHERS_HREF = '/for-researchers#rs-plan';
 /** Participant demo on the Asia-Pacific instance, as linked from the live site. */
 export const DEMO_HREF = 'https://apac.intake24.app/survey/demo2/generate-user';
 export const GITHUB_HREF = 'https://github.com/intake24';

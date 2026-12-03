@@ -1,0 +1,167 @@
+# The "For researchers" page: what research teams, ethics committees and security reviewers ask
+# before a study on the Monash instance. Source: docs/researcher-response/public-page.md in the
+# intake24 repo, with the owner's answers of 3 December 2026 applied.
+#
+# Each section holds blocks in order:
+#   - { p: <rich text> }                  a paragraph ({{tbc:...}} allowed)
+#   - { list: [..], ordered: true }       a list
+#   - { table: { head: [..], rows: [[..]] } }
+#   - { answer: <researcher-questions id> } the answer text from researcher-questions.yaml;
+#     when that question's status is leadership-to-confirm, a margin note marks it.
+
+- id: hosting
+  title: Where study data is hosted and stored
+  order: 1
+  blocks:
+    - p: >-
+        Intake24 is an open-source online 24-hour dietary recall tool. Monash University's Action Lab runs an
+        instance of it for Australian research teams, separate from the UK service run by the MRC Epidemiology
+        Unit at the University of Cambridge. Material describing Intake24 hosting on Digital Ocean refers to the
+        UK service.
+    - p: >-
+        The Monash instance runs on Amazon Web Services (AWS) in the Sydney region. Study data is held in a
+        managed database service, run by a specialist provider on AWS infrastructure. The whole environment is
+        defined in version-controlled configuration, so each deployment can be reproduced and reviewed. A
+        security pack with more detail is available on request for security assessments.
+
+- id: governance
+  title: Who at Monash can see study data
+  order: 2
+  blocks:
+    - p: >-
+        Monash operates the service: it sets up studies, keeps the system running and applies updates. A small
+        Monash team has system-wide administrator access, which means it can see the data in every study,
+        including yours.
+    - p: >-
+        Participants are identified by system-generated usernames or links, so the stored recalls are
+        pseudonymous. Pseudonymous data can still identify someone: a participant can type personal details
+        into a free-text answer, and studies can add their own questions. Your data management plan and ethics
+        application should say that the Monash Intake24 team can access the study data held in the service.
+    - answer: monash-use
+    - p: >-
+        We do not use it for our own research and do not share it. Any other use would need your written
+        agreement and its own ethics approval. We export, keep or delete your data only to run the service,
+        when you ask us to, or when the agreed retention period ends.
+
+- id: costs
+  title: Costs and agreements for funded and student projects
+  order: 3
+  blocks:
+    - table:
+        head: [Project type, Agreement, Hosting fee]
+        rows:
+          - [Student project, Not required, None]
+          - [
+              'Externally funded (for example MRFF, ARC, NHMRC)',
+              Research services agreement with the Monash Faculty of IT Research Services,
+              AUD 95 per month,
+            ]
+    - answer: fees
+
+- id: participants
+  title: How participants take part
+  order: 4
+  blocks:
+    - p: >-
+        Participants do not register. The research team gives each one either a personal link that opens the
+        recall directly, or a username and password. Links can be set up for a single recall or for repeat
+        recalls.
+    - p: >-
+        Usernames and passwords come from a generator in the admin portal. Usernames cannot be email addresses,
+        and we recommend a neutral prefix, such as the study code, so they carry no personal information. We
+        provide email templates that walk participants through logging in and completing a recall.
+    - p: >-
+        Participants do not have to give any personal details to log in. Names, email addresses and phone
+        numbers are stored only if the study turns that option on, and it is off by default. If the study turns
+        on the built-in dietary feedback, participants are asked for the measurements the feedback uses, which
+        can include sex, date of birth, height and weight.
+
+- id: onboarding
+  title: Checks before setup and how researchers get access
+  order: 5
+  blocks:
+    - p: 'Before setup, we check that:'
+    - ordered: true
+      list:
+        - Ethics approval is in place.
+        - The project's funding status is confirmed (student or staff-led, funded or unfunded).
+        - >-
+          The data management plan states that Monash operates Intake24 in Australia and that the Monash
+          Intake24 team can access the study data.
+        - If your study requires multi-factor authentication, each researcher has turned it on.
+    - p: >-
+        We then create the survey and an admin account for each researcher listed on the onboarding form, using
+        their institutional email. Researchers receive a password by email and set a new one on first login
+        through "Forgot password". Single sign-on with your university account is not available.
+    - p: >-
+        Once logged in, researchers can change the survey dates, create participant links or usernames and
+        passwords, export participant credentials as CSV, download submitted recalls, and add or remove other
+        researchers on their own survey. A researcher sees only the surveys they are listed on.
+
+- id: security
+  title: Passwords, multi-factor authentication and encryption
+  order: 6
+  blocks:
+    - p: >-
+        Passwords must be at least 10 characters with an upper-case letter, a lower-case letter and a number,
+        and are stored only as salted hashes. Repeated sign-in and password-reset attempts are slowed down, and
+        login forms are protected by a CAPTCHA.
+    - answer: records
+    - p: >-
+        Researchers can turn on multi-factor authentication from their profile, using a security key, a device
+        passkey such as Touch ID or Windows Hello, or an authenticator app. Participants do not use it.
+    - answer: mfa
+    - p: >-
+        All traffic between browsers and the service is encrypted with HTTPS, and the application's own
+        connections to its database are encrypted too. The service sends email only when someone takes an
+        action, such as a password reset or a researcher sending participant invitations.
+    - answer: patching
+    - answer: monitoring
+
+- id: incidents
+  title: Security incidents, backups and restoring data
+  order: 7
+  blocks:
+    - p: >-
+        If we find a security incident, we contain it, investigate the cause, fix it and tell the affected
+        research teams.
+    - answer: incident-report
+    - answer: breach-notice
+    - answer: backups
+
+- id: retention
+  title: How long study data is kept and how to ask for deletion
+  order: 8
+  blocks:
+    - answer: retention
+    - p: >-
+        Long-term storage is your institution's job: keep your exported data under its research data retention
+        rules.
+
+- id: export
+  title: Exporting data and connecting other systems
+  order: 9
+  blocks:
+    - answer: export
+    - p: >-
+        Researchers export recall data as CSV files, one survey at a time, and load them into their own system.
+        For faster transfer, a survey can send each completed recall to a web address your team runs, and your
+        own integration can pass it on. Ask us at setup if you want this, and we will help set it up.
+    - answer: versions
+    - p: >-
+        Each recall then records the release it used, so later exports give the same values. We can also tell
+        you which version of Intake24 was running while you collected data. Tell us at setup if your protocol
+        needs either.
+
+- id: plan
+  title: Setting up a study and how long it takes
+  order: 10
+  blocks:
+    - ordered: true
+      list:
+        - Complete the onboarding form.
+        - Send us your ethics approval and data management plan.
+        - For funded projects, sign the research services agreement.
+        - We set up the survey and researcher accounts and send login details.
+        - You test the recall, then send participant links or credentials.
+    - answer: setup-time

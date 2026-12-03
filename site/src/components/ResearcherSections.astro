@@ -1,0 +1,75 @@
+---
+import Rich from './Rich.astro';
+import { REVIEW_URL, type ResearcherSection } from '../lib/researchers';
+
+/**
+ * Body of the For researchers page, shared by both designs; each design styles the classes.
+ * An answer still to be confirmed gets a "Leadership to confirm" margin note with the anchor
+ * `confirm-<id>`. The note's `data-confirm` marker blocks a production build, as TBC does.
+ */
+interface Props {
+	sections: ResearcherSection[];
+	/** Class on each <section>, for the design's own section layout. */
+	sectionClass?: string;
+}
+const { sections, sectionClass } = Astro.props;
+---
+
+{
+	sections.map((s) => (
+		<section class:list={['rs', sectionClass]} aria-labelledby={`rs-${s.id}`}>
+			<h2 id={`rs-${s.id}`}>{s.title}</h2>
+			{s.blocks.map((b) =>
+				'p' in b ? (
+					<p>
+						<Rich text={b.p} />
+					</p>
+				) : 'list' in b ? (
+					b.ordered ? (
+						<ol>{b.list.map((i) => <li><Rich text={i} /></li>)}</ol>
+					) : (
+						<ul>{b.list.map((i) => <li><Rich text={i} /></li>)}</ul>
+					)
+				) : 'table' in b ? (
+					<div class="rs__table">
+						<table>
+							<thead>
+								<tr>{b.table.head.map((h) => <th scope="col">{h}</th>)}</tr>
+							</thead>
+							<tbody>
+								{b.table.rows.map((r) => (
+									<tr>
+										{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				) : b.answer.data.status === 'leadership-to-confirm' ? (
+					<div class="rs__confirm">
+						<p class="rs__confirm-text">
+							<Rich text={b.answer.data.answer} />
+						</p>
+						<aside
+							class="confirm-note"
+							id={`confirm-${b.answer.id}`}
+							data-confirm={b.answer.data.title}
+							aria-label={`Leadership to confirm: ${b.answer.data.title}`}
+						>
+							<p class="confirm-note__label">Leadership to confirm</p>
+							<p class="confirm-note__kind">{b.answer.data.label === 'Verified' ? 'Verified fact' : 'Suggested wording'}</p>
+							<p>{b.answer.data.decide}</p>
+							<p>
+								<a href={`${REVIEW_URL}#q-${b.answer.id}`}>Answer on the review page</a>
+							</p>
+						</aside>
+					</div>
+				) : (
+					<p>
+						<Rich text={b.answer.data.answer} />
+					</p>
+				),
+			)}
+		</section>
+	))
+}

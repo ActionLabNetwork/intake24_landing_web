@@ -143,4 +143,53 @@ const guides = defineCollection({
 	}),
 });
 
-export const collections = { publications, literature, timeline, team, instances, databases, studies, evidence, guides };
+/**
+ * Answers on the For researchers page that came out of the researcher-response open questions.
+ * `leadership-to-confirm` renders as a labelled margin note and, like TBC, blocks a production build.
+ */
+const researcherQuestions = defineCollection({
+	loader: file('src/content/researcher-questions.yaml'),
+	schema: z.object({
+		/** Question number in docs/researcher-response/open-questions.md (intake24 repo). */
+		question: z.number().int(),
+		title: z.string(),
+		label: z.enum(['Verified', 'Suggested']),
+		status: z.enum(['leadership-to-confirm', 'accepted']),
+		answer: z.string(), // rich
+		/** What reviewers are asked to settle. */
+		decide: z.string(),
+		order: z.number(),
+	}),
+});
+
+const researcherBlock = z.union([
+	z.object({ p: z.string() }).strict(), // rich
+	z.object({ list: z.array(z.string()).min(1), ordered: z.boolean().default(false) }).strict(),
+	z.object({ table: z.object({ head: z.array(z.string()), rows: z.array(z.array(z.string())) }) }).strict(),
+	/** Id of a `researcherQuestions` entry whose answer text goes here. */
+	z.object({ answer: z.string() }).strict(),
+]);
+
+/** Sections of the For researchers page: security, governance, onboarding, costs and agreements. */
+const researchers = defineCollection({
+	loader: file('src/content/researchers.yaml'),
+	schema: z.object({
+		title: z.string(),
+		order: z.number(),
+		blocks: z.array(researcherBlock).min(1),
+	}),
+});
+
+export const collections = {
+	publications,
+	literature,
+	timeline,
+	team,
+	instances,
+	databases,
+	studies,
+	evidence,
+	guides,
+	researcherQuestions,
+	researchers,
+};

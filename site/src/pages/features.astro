@@ -11,7 +11,7 @@ import Toc from '../components/Toc.astro';
 import Arrow from '../components/Arrow.astro';
 import mealEntry from '../assets/screens/meal-entry.png';
 import associatedFoods from '../assets/screens/associated-foods.png';
-import { APACHE_LICENCE_HREF, DEMO_HREF, GITHUB_HREF, OGL_HREF, PLAN_STUDY_HREF } from '../lib/site';
+import { APACHE_LICENCE_HREF, DEMO_HREF, GITHUB_HREF, OGL_HREF, FOR_RESEARCHERS_HREF } from '../lib/site';
 
 const completionTime = (await getCollection('evidence')).find((e) => e.id === 'completion-time')!;
 
@@ -44,7 +44,7 @@ const output = [
 			local foods.
 		</p>
 		<Fragment slot="actions">
-			<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+			<a class="btn btn-ink" href={FOR_RESEARCHERS_HREF}>Plan a study with the team <Arrow /></a>
 			<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
 		</Fragment>
 	</PageBand>
@@ -230,7 +230,7 @@ const output = [
 					<p>Try the recall as a participant, or ask the team about your country, population and dates.</p>
 				</div>
 				<div class="actions">
-					<a class="btn btn-ink" href={PLAN_STUDY_HREF}>Plan a study with the team <Arrow /></a>
+					<a class="btn btn-ink" href={FOR_RESEARCHERS_HREF}>Plan a study with the team <Arrow /></a>
 					<a class="btn btn-line" href={DEMO_HREF}>Try the participant demo</a>
 				</div>
 			</div>
