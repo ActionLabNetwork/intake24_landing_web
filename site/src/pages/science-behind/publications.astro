@@ -3,67 +3,199 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageBand from '../../components/PageBand.astro';
 import Tbc from '../../components/Tbc.astro';
-import Toc from '../../components/Toc.astro';
 
-const pubs = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year || a.id.localeCompare(b.id));
 const sections = [
-	{ id: 'paper', heading: 'Scientific papers' },
-	{ id: 'report', heading: 'Project reports' },
-	{ id: 'abstract', heading: 'Conference abstracts' },
-	{ id: 'formative', heading: 'Formative research' },
+	{ id: 'about', heading: 'Papers about Intake24' },
+	{ id: 'used', heading: 'Studies that used Intake24' },
+	{ id: 'formative', heading: 'Precursor work' },
 ] as const;
-const total = pubs.length;
-const latest = Math.max(...pubs.map((p) => p.data.year));
+const counted = pubs.filter((p) => p.data.group !== 'formative');
+const about = pubs.filter((p) => p.data.group === 'about').length;
+const used = counted.length - about;
+const first = Math.min(...counted.map((p) => p.data.year));
+const latest = Math.max(...counted.map((p) => p.data.year));
+
+const options = (pick: (p: (typeof pubs)[number]) => string[]) =>
+	[...new Set(pubs.flatMap(pick))].sort((a, b) => a.localeCompare(b));
+const populations = options((p) => p.data.population_groups);
+const countries = options((p) => p.data.countries);
+/** Pipe-delimited so a CSS-free attribute match cannot confuse "adults" with "older adults 65+". */
+const tagAttr = (tags: string[]) => `|${tags.join('|')}|`;
+const partial = (read?: string) => (read && !read.startsWith('full text') && !read.startsWith('conference abstract (complete') ? read : undefined);
 ---
 
 <Base
 	title="Publications"
-	description={`${total} papers, reports and abstracts on the development and validation of Intake24, from 2010 to ${latest}.`}
+	description={`${counted.length} publications on Intake24 from ${first} to ${latest}: ${about} about the tool and ${used} studies that used it, with data from 14 countries.`}
 >
 	<PageBand title="Publications" crumbs={[{ href: '/science-behind', label: 'Science behind' }]}>
 		<p>
-			{total} papers, reports and conference abstracts on how Intake24 and its portion photographs were developed and validated.
-			<Tbc text={`is this list complete? The newest entry is from ${latest}`} />
+			{counted.length} papers, reports and conference abstracts from {first} to {latest}. {about} are about Intake24 itself: how it was
+			built, tested and adapted. The other {used} used it to collect dietary data for research on something else, from school
+			food policy to pregnancy and dementia risk. There are 14 countries with published data.
 		</p>
 	</PageBand>
 
-	<div class="wrap page page--toc">
-		<Toc items={sections.map((s) => ({ id: s.id, label: s.heading }))} />
-		<div>
-			{
-				sections.map((s) => {
-					const list = pubs.filter((p) => p.data.category === s.id);
-					return (
-						<section class="pubs" aria-labelledby={s.id}>
-							<h2 id={s.id}>
-								{s.heading} <span class="count">{list.length}</span>
-							</h2>
-							<ol>
-								{list.map(({ id, data }) => (
-									<li id={id}>
-										<p class="year">{data.year}</p>
-										<div>
-											<p class="title">{data.url && data.link === 'ok' ? <a href={data.url}>{data.title}</a> : data.title}</p>
-											<p class="by">{data.authors}</p>
-											<p class="venue">{data.details}</p>
-											{data.link === 'broken' && <Tbc text="the published link to this document returns 404" detail={`${data.title}: link returns 404 (${data.url})`} />}
-										</div>
-									</li>
-								))}
-							</ol>
-						</section>
-					);
-				})
-			}
-		</div>
+	<div class="wrap page">
+		<section class="method" aria-labelledby="method-h">
+			<h2 id="method-h">How this list was compiled</h2>
+			<p>
+				The list comes from searches of Europe PMC, PubMed and Crossref on 3 December 2026, the publications page on intake24.org
+				and the UK National Diet and Nutrition Survey reports. It counts publications, not studies: several papers report the same
+				cohort, and some conference abstracts and reports describe work also published as a paper. A country counts only when a
+				paper names it as the place data were collected, so Brazil and Malaysia, which have published protocols but no data yet,
+				are listed but not counted. The topic, population and country labels were assigned from titles and abstracts and have not
+				all been checked by hand. Entries marked with what was read had no open full text.
+			</p>
+		</section>
+
+		<form class="filters" aria-label="Filter publications">
+			<label>
+				<span>Topic</span>
+				<select name="group">
+					<option value="">All publications</option>
+					<option value="about">About Intake24</option>
+					<option value="used">Used Intake24</option>
+					<option value="formative">Precursor work</option>
+				</select>
+			</label>
+			<label>
+				<span>Population</span>
+				<select name="pop">
+					<option value="">All populations</option>
+					{populations.map((p) => <option value={p}>{p}</option>)}
+				</select>
+			</label>
+			<label>
+				<span>Country</span>
+				<select name="country">
+					<option value="">All countries</option>
+					{countries.map((c) => <option value={c}>{c}</option>)}
+				</select>
+			</label>
+			<p class="shown" aria-live="polite"><span data-shown>{pubs.length}</span> of {pubs.length} shown</p>
+		</form>
+
+		{
+			sections.map((s) => {
+				const list = pubs.filter((p) => p.data.group === s.id);
+				return (
+					<section class="pubs" aria-labelledby={s.id} data-section>
+						<h2 id={s.id}>
+							{s.heading} <span class="count">{list.length}</span>
+						</h2>
+						<ol>
+							{list.map(({ id, data }) => (
+								<li
+									id={id}
+									data-group={data.group}
+									data-pop={tagAttr(data.population_groups)}
+									data-country={tagAttr(data.countries)}
+								>
+									<p class="year">{data.year}</p>
+									<div>
+										<p class="title">{data.url && data.link === 'ok' ? <a href={data.url}>{data.title}</a> : data.title}</p>
+										<p class="by">{data.authors}</p>
+										<p class="venue">{data.details}</p>
+										{(data.countries.length > 0 || data.design_type || partial(data.text_read)) && (
+											<p class="tags">
+												{[data.design_type, data.countries.join(', ')].filter(Boolean).join(' · ')}
+												{partial(data.text_read) && <span class="read">Read: {partial(data.text_read)}</span>}
+											</p>
+										)}
+										{data.link === 'broken' && <Tbc text="the published link to this document returns 404" detail={`${data.title}: link returns 404 (${data.url})`} />}
+									</div>
+								</li>
+							))}
+						</ol>
+					</section>
+				);
+			})
+		}
+		<p class="none" hidden data-none>No publications match these filters.</p>
 	</div>
 </Base>
 
+<script>
+	const form = document.querySelector<HTMLFormElement>('.filters')!;
+	const items = [...document.querySelectorAll<HTMLLIElement>('.pubs li[data-group]')];
+	const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+	const shown = form.querySelector('[data-shown]')!;
+	const none = document.querySelector<HTMLElement>('[data-none]')!;
+	const apply = () => {
+		const f = new FormData(form);
+		const group = f.get('group');
+		const pop = f.get('pop');
+		const country = f.get('country');
+		let n = 0;
+		for (const li of items) {
+			const ok =
+				(!group || li.dataset.group === group) &&
+				(!pop || li.dataset.pop!.includes(`|${pop}|`)) &&
+				(!country || li.dataset.country!.includes(`|${country}|`));
+			li.hidden = !ok;
+			if (ok) n++;
+		}
+		for (const s of sections) s.hidden = !s.querySelector('li:not([hidden])');
+		shown.textContent = String(n);
+		none.hidden = n > 0;
+	};
+	form.addEventListener('change', apply);
+	apply();
+</script>
+
 <style>
+	.method {
+		max-width: var(--measure);
+		margin-bottom: 32px;
+	}
+	.method h2 {
+		font-size: var(--step-0);
+	}
+	.method p {
+		font-size: 0.9375rem;
+		color: var(--ink-2);
+	}
+	.filters {
+		display: none;
+		flex-wrap: wrap;
+		align-items: end;
+		gap: 12px 20px;
+		padding: 16px 0;
+		margin-bottom: 32px;
+		border-top: 2px solid var(--ink);
+		border-bottom: 1px solid var(--rule);
+	}
+	:global(.js) .filters {
+		display: flex;
+	}
+	.filters label {
+		display: grid;
+		gap: 4px;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+	.filters select {
+		font: inherit;
+		font-weight: 400;
+		min-height: 44px;
+		padding: 0 10px;
+		border: 1px solid var(--ink-2);
+		border-radius: 4px;
+		background: var(--paper);
+		color: var(--ink);
+		max-width: 100%;
+	}
+	.shown {
+		margin: 0 0 10px;
+		font-size: 0.875rem;
+		color: var(--ink-2);
+	}
 	.pubs + .pubs {
 		margin-top: 48px;
 	}
-	h2 {
+	.pubs h2 {
 		border-top: 2px solid var(--ink);
 		padding-top: 14px;
 		display: flex;
@@ -88,6 +220,10 @@ const latest = Math.max(...pubs.map((p) => p.data.year));
 		border-bottom: 1px solid var(--rule);
 		scroll-margin-top: 16px;
 	}
+	li[hidden],
+	[data-section][hidden] {
+		display: none;
+	}
 	li:target {
 		background: var(--orange-wash);
 	}
@@ -102,10 +238,16 @@ const latest = Math.max(...pubs.map((p) => p.data.year));
 		font-weight: 600;
 	}
 	.by,
-	.venue {
+	.venue,
+	.tags {
 		font-size: 0.875rem;
 		color: var(--ink-2);
 		margin-top: 2px;
+	}
+	.read {
+		display: inline-block;
+		margin-left: 8px;
+		font-style: italic;
 	}
 	li .tbc {
 		display: inline-block;

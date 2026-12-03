@@ -6,8 +6,9 @@
   body: >-
     The system is being developed for Malaysia, including translation into Malay, Mandarin and
     Tamil and the addition of local foods and portion images. Once developed, Intake24 Malaysia
-    will undergo relative validation against interviewer-led recalls.
-    {{tbc:has the Malaysian validation started or finished?}}
+    will undergo relative validation against interviewer-led recalls. The validation protocol was
+    published in 2026, with no results yet {{cite:nik-2026}}.
+    {{tbc:has fieldwork for the Malaysian validation started?}}
   partners: Monash Malaysia
 - id: "2020"
   year: 2020
@@ -61,17 +62,16 @@
   year: 2014
   title: Field testing in the Scottish Health Survey population
   body: >-
-    Intake24 was field tested in the Scottish Health Survey population (n=230). Users reported the
-    system to be easy and enjoyable to use (88%), felt it accurately captured their diet (71%) and
-    said it did not take too long to complete (87%).
+    Intake24 was field tested with past Scottish Health Survey participants aged 11 and over; 230
+    people completed at least one recall. Over 80% of answers agreed it was easy to follow and
+    understand, 57% that it was enjoyable, over 75% that it captured intake accurately and 79% that
+    it could be completed in a reasonable time {{cite:rowland-2018}}.
   partners: Newcastle University
   conflicts:
-    - value: Field test dated 2014, n=230; 88% easy and enjoyable, 71% accurate, 87% not too long
+    - value: Field test dated 2014
       where: About page timeline
-    - value: Field test report dated 2016
-      where: Publications page (Rowland et al. 2016)
-    - value: 230 completed a recall; over 80% found it easy to follow, 57% enjoyed it, over 75% said it captured their intake accurately
-      where: Rowland et al. 2018, Nutrients 10(11):1690
+    - value: Field test report dated 2016; paper published 2018
+      where: Publications page (Rowland et al. 2016, Rowland et al. 2018)
 - id: "2012"
   year: 2012
   title: Development and relative validation of Intake24
@@ -96,15 +96,10 @@
   title: Development and validation of IPSAS and the Young Person's Food Atlas
   body: >-
     IPSAS and the food photographs were extended to cover the top 100 foods (UK) and tested with
-    parents and their children against weighed food diaries (n=300). Mean estimates were within
-    5% of the weighed diary, and children aged 11 years and over were as good as their parents at
-    estimating portion size.
+    313 children and their parents against 4-day weighed food diaries. Mean estimates of portion
+    size were within 7% of the weighed diary, and children aged 11 years and over were at least as
+    accurate as their parents {{cite:foster-2017}}.
   partners: Newcastle University
-  conflicts:
-    - value: n=300, mean estimates within 5% of the weighed diary
-      where: About page timeline
-    - value: n=313 children and parents, mean estimates within 7% of the weighed diary
-      where: Science behind page
 - id: "2004"
   year: 2004
   title: Pilot study of portion size tools for children

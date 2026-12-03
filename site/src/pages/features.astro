@@ -1,10 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import Phone from '../components/Phone.astro';
 import PizzaSet from '../components/PizzaSet.astro';
 import Base from '../layouts/Base.astro';
 import PageBand from '../components/PageBand.astro';
-import Conflict from '../components/Conflict.astro';
 import TbcBox from '../components/TbcBox.astro';
 import Tbc from '../components/Tbc.astro';
 import Toc from '../components/Toc.astro';
@@ -12,8 +10,6 @@ import Arrow from '../components/Arrow.astro';
 import mealEntry from '../assets/screens/meal-entry.png';
 import associatedFoods from '../assets/screens/associated-foods.png';
 import { APACHE_LICENCE_HREF, DEMO_HREF, GITHUB_HREF, OGL_HREF, FOR_RESEARCHERS_HREF } from '../lib/site';
-
-const completionTime = (await getCollection('evidence')).find((e) => e.id === 'completion-time')!;
 
 const output = [
 	['Date and time', 'Date and time of consumption'],
@@ -93,7 +89,10 @@ const output = [
 						food knowledge and suits self-completion from age 11. It received very positive feedback and high System Usability
 						Scale scores in field testing (see <a href="/science-behind#design">the design process</a>).
 					</p>
-					<Conflict title="time to complete one recall" conflicts={completionTime.data.conflicts!} />
+					<p>
+						In the UK National Diet and Nutrition Survey the median recall took 14 minutes, across 14,025 recalls. Other studies
+						report medians from 13 to 19 minutes (<a href="/science-behind#results">sources and settings</a>).
+					</p>
 					<p>
 						<Tbc text="accessibility conformance of the survey app: the live site claims WCAG 2.0 AA with no audit or date" />
 					</p>

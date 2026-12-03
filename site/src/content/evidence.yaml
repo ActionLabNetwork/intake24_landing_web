@@ -1,91 +1,440 @@
-# Claims a research buyer would quote, each with its citation and source status.
-#   sourced   the figure appears in the cited work and nowhere else on the site disagrees
+# Claims a research buyer would quote, each with its citation and source status. Imported from
+# design-review/evidence/key-findings.yaml (2026-12-03); {{cite:id}} points to publications.yaml.
+#   sourced   the figure appears in the cited work and the cited sources agree
 #   tbc       the claim needs a source or a figure from the team
-#   conflict  two pages or sources give different figures; `conflicts` lists them
+#   conflict  sources give different figures; `conflicts` lists them
+#   quotes    the sentence each figure comes from, copied from the source; `location` says whether it
+#             sits in the abstract, the full text or a report
+#   closes    the gap in design-review/build-notes.md the claim fills
+#   confirm   who should confirm the claim before it is used, and why
+#   other_values  other published figures for the same measure, with their settings
 - id: national-surveys
   label: National surveys
   order: 1
   home: true
-  source_status: tbc
+  source_status: sourced
   statement: >-
-    Selected in 2018 as the dietary recall for the UK National Diet and Nutrition Survey
-    {{cite:amoutzopoulos-2022}}, and deployed by the Australian Bureau of Statistics and FSANZ for
-    the 2023 National Nutrition and Physical Activity Survey {{tbc:ABS or FSANZ citation for the 2023 survey}}.
-- id: interviewer-comparison
-  label: Against interviewer-led recall
+    Selected for the UK National Diet and Nutrition Survey after a review of available tools and a
+    full evaluation of the shortlisted ones, and used for its dietary data since October 2019
+    {{cite:ohid-2025-ndns-stage3}}. Also used in the 2021 Scottish Health Survey
+    {{cite:curtis-2026}} and the South Asia Biobank in Bangladesh, India, Pakistan and Sri Lanka
+    {{cite:bhagtani-2025}}. Its Australian food list was used for the 2023 National Nutrition and
+    Physical Activity Survey, and a New Zealand version was built from it for a future national
+    survey {{cite:mackay-2025}}.
+  quotes:
+    - cite: ohid-2025-ndns-stage3
+      location: report
+      quote: "Following a review of available automated tools and full evaluation of 3 shortlisted tools, Intake24, an automated, web-based, multiple pass, 24-hour recall tool, was selected to replace the paper food diary."
+    - cite: ohid-2025-ndns-stage3
+      location: report
+      quote: "Data collection using Intake24 began in October 2019."
+    - cite: curtis-2026
+      location: abstract
+      quote: "Cross-sectional analysis of 2021 Scottish Health Survey data using 2-d dietary recalls via Intake24 classified by NOVA."
+    - cite: bhagtani-2025
+      location: abstract
+      quote: "We adapted Intake24 for dietary assessment in the South Asia Biobank (SAB), a large population-based study in Bangladesh, India, Pakistan, and Sri Lanka."
+    - cite: mackay-2025
+      location: full text
+      quote: "Firstly, a baseline food list was selected (Australian Intake24 food list used for the 2023 National Nutrition and Physical Activity Survey)."
+    - cite: mackay-2025
+      location: abstract
+      quote: "Intake24, an automated United Kingdom tool, was selected and modified for use in New Zealand in 2023."
+  closes: >-
+    Gives a published source for the 2023 Australian survey. It is a New Zealand paper that names
+    the survey, not an ABS or FSANZ document.
+  confirm: >-
+    The team should add the ABS or FSANZ survey documentation as the primary source for the 2023
+    survey, and confirm that ABS and FSANZ agree to be named (already TBC on the site). Keep the
+    number of shortlisted tools out of marketing copy; the evaluation reports describe four
+    shortlisted, three with merit, and one selected.
+
+- id: doubly-labelled-water
+  label: Doubly labelled water
   order: 2
   home: true
   source_status: sourced
   statement: >-
-    Compared with interviewer-led recall in 180 people aged 11 to 24, Intake24 under-estimated energy
-    by 1% on average, and mean intakes of all macronutrients and micronutrients except non-milk
-    extrinsic sugars were within 4%. Limits of agreement for energy were wide, from −49% to +93%
-    {{cite:bradley-2016}}.
-- id: doubly-labelled-water
-  label: Doubly labelled water
+    Checked against doubly labelled water in 98 UK adults aged 40 to 65, people under-reported
+    their energy intake with Intake24 by 25% on average. The authors found this was the same degree
+    of under-reporting seen with interviewer-led recalls and estimated food diaries
+    {{cite:foster-2019}}. In the UK National Diet and Nutrition Survey, a doubly labelled water
+    study of 279 people aged 4 and over found reported intake was 70% of measured energy use with
+    Intake24, against 71% with the paper food diary used before it, a difference that was not
+    significant {{cite:ohid-2023-ndns-stage2}}.
+  quotes:
+    - cite: foster-2019
+      location: abstract
+      quote: "The validity of energy intakes (EI) reported using Intake24, an online 24-h recall system, was assessed against concurrent measurement of total energy expenditure (TEE) using doubly labelled water in ninety-eight UK adults (40-65 years)."
+    - cite: foster-2019
+      location: abstract
+      quote: "Compared with TEE, participants under-reported EI by 25 % (95 % limits of agreement -73 % to +68 %) in the first recall, 22 % (-61 % to +41 %) for average of first two, and 25 % (-60 % to +28 %) for first three recalls."
+    - cite: foster-2019
+      location: abstract
+      quote: "EI reported with Intake24 was moderately correlated with objectively measured TEE and underestimated on average to the same extent as seen with interviewer-led 24-h recalls and estimated weight food diaries."
+    - cite: ohid-2023-ndns-stage2
+      location: report
+      quote: "279 participants provided valid total energy expenditure (TEE) as measured by DLW and energy intake (EI) data as reported using Intake24."
+    - cite: ohid-2023-ndns-stage2
+      location: report
+      quote: "The EI:TEE ratio did not differ significantly between years 12 to 14 (0.70) and years 6 and 7 (0.71) or when years 1 and 3 and 6 and 7 were combined (0.73)."
+  closes: The doubly labelled water result in one line (build notes, Evidence).
+  confirm: >-
+    The site's TBC asked for a line "approved by the authors". Send the first two sentences to
+    Emma Foster (Foster et al. 2019) for approval. Under-reporting is the headline number, so the
+    framing matters: the comparison with other methods is the authors' own conclusion and should
+    stay attached to the 25% figure.
+
+- id: feeding-study
+  label: Against observed intake
   order: 3
-  home: false
-  source_status: tbc
-  statement: >-
-    Validity and reliability were tested against doubly labelled water and in repeated measures
-    {{cite:foster-2019}}. {{tbc:one-line result approved by the authors}}
-- id: portion-photos
-  label: Portion photographs
-  order: 4
   home: true
-  source_status: conflict
+  source_status: sourced
   statement: >-
-    Portion sizes estimated with the photographs were compared with 4-day weighed food diaries
-    kept by children and their parents {{cite:foster-2017}}.
-  conflicts:
-    - value: 313 children and parents; mean estimates within 7% of the weighed diary
-      where: Science behind page
-    - value: 300 parents and children; mean estimates within 5% of the weighed diary
-      where: About page timeline, 2007
-- id: usability
-  label: Usability
+    In a controlled feeding study of 152 adults in Australia, average energy intake from Intake24
+    was within 1.7% of the weighed true intake (95% CI −2.9% to 6.3%). Of the four
+    technology-assisted methods tested, Intake24 was the only one that estimated the spread of
+    energy and protein intakes accurately {{cite:whitton-2024}}.
+  quotes:
+    - cite: whitton-2024
+      location: abstract
+      quote: "The mean difference between true and estimated energy intake as a percentage of true intake was 5.4% (95% CI: 0.6, 10.2%) using ASA24, 1.7% (95% CI: -2.9, 6.3%) using Intake24, 1.3% (95% CI: -1.1, 3.8%) using mFR-TA, and 15.0% (95% CI: 11.6, 18.3%) using IA-24HR."
+    - cite: whitton-2024
+      location: abstract
+      quote: "Under controlled conditions, Intake24, ASA24, and mFR-TA estimated average energy and nutrient intakes with reasonable validity, but intake distributions were estimated accurately by Intake24 only (energy and protein)."
+    - cite: whitton-2024
+      location: full text
+      quote: "Bland–Altman plots ( Figure 2 ) illustrated broad limits of agreement, which were close to ±50% for ASA24-Australia and Intake24-Australia, but within 30% for mFR-TA."
+  confirm: >-
+    Sourced as written. Keep "average" in any shorter version: individual estimates varied by up to
+    about ±50%. The participants were mostly university staff and students in Perth.
+
+- id: interviewer-comparison
+  label: Against interviewer-led recall
+  order: 4
+  home: false
+  source_status: sourced
+  statement: >-
+    Compared with interviewer-led recall in young people aged 11 to 24 (180 planned, 168 with at
+    least one paired recall), Intake24 under-estimated
+    energy by 1% on average, and mean intakes of all macronutrients and micronutrients except
+    non-milk extrinsic sugars were within 4%. Limits of agreement for energy were wide, from −49%
+    to +93% {{cite:bradley-2016}}.
+  quotes:
+    - cite: bradley-2016
+      location: full text
+      quote: "Analysing both age groups together INTAKE24 provided estimates of energy intake that were just 1% lower on average than the interviewer-led recall with the limits of agreement ranging from minus 49% to plus 93%."
+    - cite: bradley-2016
+      location: full text
+      quote: "Mean intakes of all macronutrients and micronutrients (except non-milk extrinsic sugars) were within 4% of the interviewer-led recall."
+  confirm: >-
+    Already on the site, which says "180 people". The paper's abstract describes a comparison in
+    180 people, 168 completed at least one paired recall, and the FSA report and the 2016
+    conference abstract give 167. The statement now gives both figures.
+
+- id: scale
+  label: Scale
   order: 5
   home: true
   source_status: sourced
   statement: >-
-    Scored 83 out of 100 on the System Usability Scale after four rounds of testing with
-    think-aloud sessions, eye tracking and interviews. Average completion time fell from 22 to 13
-    minutes across the four rounds {{cite:simpson-2017}}.
+    116,431 adults in Bangladesh, India, Pakistan and Sri Lanka had Intake24 data in the South
+    Asia Biobank by December 2024 {{cite:andretti-2025}}, collected by trained interviewers
+    {{cite:bhagtani-2025}}. The
+    UK National Diet and Nutrition Survey collected 14,025 Intake24 recalls from October 2019 to May
+    2023 {{cite:ohid-2025-ndns-stage3}}. Intake24 appears in 139 publications from 2014 to 2026: 39
+    about the tool and 100 that used it, of which 78 report data collected with it and 22 are
+    protocols. There are 14 countries with published data.
+    {{tbc:total number of recalls collected across all instances}}
+  quotes:
+    - cite: andretti-2025
+      location: full text
+      quote: "As such, a total of 116,431 participants filled in the Intake24 questionnaire (Additional file 1 : Sect. 1)."
+    - cite: andretti-2025
+      location: full text
+      quote: "In this cross-sectional study, we retrieved health surveillance data from November 2018 to December 2024 from the South Asia Biobank (SAB) [ 21 ]."
+    - cite: bhagtani-2025
+      location: full text
+      quote: "The SAB data collection started in November 2018 and dietary assessment using Intake24 for collection of a single 24-h dietary recall was introduced in January 2020."
+    - cite: bhagtani-2025
+      location: full text
+      quote: "Intake24 was administered using a standardized protocol by trained interviewers."
+    - cite: ohid-2025-ndns-stage3
+      location: report
+      quote: "Quality indicators, to help determine whether participants were using Intake24 as intended, were assessed for a total of 14,025 recalls completed from October 2019 to May 2023."
+  closes: >-
+    Counts of studies and countries (build notes, Evidence; evidence.yaml `scale`). The total
+    number of recalls ever collected is not in the literature; the two figures above are the
+    largest found in this search (2026-12-03), not a ranking of all deployments.
+  confirm: >-
+    The publication and country counts come from this review (see README), not from a source the
+    reader can check, so the site should link to the publication list. They count publications,
+    not distinct studies: several papers report the same cohort (South Asia Biobank, NoHoW,
+    FUEL, the Fiji survey), and seven entries are conference abstracts or reports of studies also
+    published as papers. Countries count only where a paper names them; five papers name none.
+    Canada, Ireland and the United States come from one online sample (ferri-2026). The 116,431,
+    60,714 and 29,113 figures for the South Asia Biobank are the same cohort at different
+    cut-offs; never add them. The team should also give its own count of recalls across all
+    instances.
+
 - id: completion-time
   label: Time to complete
   order: 6
   home: false
-  source_status: conflict
+  source_status: sourced
   statement: >-
-    Pages and papers give different average times to complete one recall.
-  conflicts:
-    - value: 15 to 20 minutes
-      where: Home page and Features page
-    - value: 13 minutes on average after the final round of development
-      where: Science behind page
-    - value: Under 20 minutes on average
-      where: Monorepo portal site
+    In the UK National Diet and Nutrition Survey the median time to complete a recall was 14
+    minutes, across 14,025 recalls {{cite:ohid-2025-ndns-stage3}}.
+  other_values:
+    - value: 13 minutes (median), interviewer-administered
+      where: South Asia Biobank, 29,113 adults {{cite:bhagtani-2025}}
+    - value: 19 minutes (median, 25th to 75th percentile 13 to 35)
+      where: Australian feeding study, 152 adults {{cite:whitton-2024}}
+    - value: 15 minutes (median)
+      where: NDNS year 12 only {{cite:phe-2021-ndns-stage1}}
+    - value: Under 16 minutes on average
+      where: Scottish Health Survey pilot {{cite:rowland-2020-report}}
     - value: 14 minutes on average for those who completed four recalls
-      where: Rowland et al. 2018, Nutrients 10(11):1690
-- id: field-test
-  label: Field test
+      where: Field test {{cite:rowland-2018}}
+    - value: Under 12 minutes on average, against 20 to 25 minutes for an interviewer-led recall
+      where: FSA comparison study, 11 to 24 year olds {{cite:foster-2014-report}}
+    - value: 13 minutes on average after the final round of development
+      where: Development study {{cite:simpson-2017}}
+  quotes:
+    - cite: ohid-2025-ndns-stage3
+      location: report
+      quote: "For the years 12 to 15 combined data set, the median recall completion time was 14 minutes (mean was 33 minutes)."
+    - cite: bhagtani-2025
+      location: abstract
+      quote: "Median recall completion time was 13 min."
+    - cite: whitton-2024
+      location: full text
+      quote: "Self-administered recalls were typically completed in under 30 min with median (25th, 75th percentiles) as follows: for ASA24, 26 min (18, 37 min) and Intake24, 19 min (13, 35 min)."
+    - cite: foster-2014-report
+      location: report
+      quote: "The system was very quick to complete with an average recall taking under 12 minutes, whereas an average interviewer led recall took around 20-25 minutes."
+  closes: >-
+    The completion-time conflict on the site (15 to 20 minutes, 13 minutes, under 20 minutes,
+    14 minutes). Suggested site wording: "about 15 minutes (median 14 minutes across 14,025
+    recalls in the UK National Diet and Nutrition Survey)".
+  confirm: >-
+    Use the median, not the mean. The NDNS mean is 33 minutes because the clock runs while a
+    participant takes a break; the report says so. "15 to 20 minutes" on the current Home page has
+    no source.
+
+- id: usability
+  label: Usability
   order: 7
   home: false
-  source_status: conflict
+  source_status: sourced
   statement: >-
-    Field tested with past Scottish Health Survey participants aged 11 and over; 230 people
-    completed at least one recall {{cite:rowland-2018}}.
-  conflicts:
-    - value: 88% found it easy and enjoyable, 71% said it captured their diet accurately
-      where: About page timeline, 2014
-    - value: Over 80% found it easy to follow, 57% enjoyed it, over 75% said it captured their intake accurately
-      where: Rowland et al. 2018
-- id: scale
-  label: Scale
+    Scored 83 out of 100 on the System Usability Scale in the final round of development
+    {{cite:simpson-2017}}, and 71.5, rated "good", from 742 respondents who answered the usability
+    questions in a Scottish Health Survey pilot {{cite:rowland-2020-report}}. In one Australian
+    crossover think-aloud study with 55 students,
+    participants met 1.9 times fewer problems with Intake24 than with ASA24, and 68% preferred
+    Intake24 {{cite:mackenzie-2022}}.
+  quotes:
+    - cite: simpson-2017
+      location: full text
+      quote: "The scores for each stage of testing were above average, and overall INTAKE24 can be considered user friendly with a score of 83/100 for the final system tested."
+    - cite: rowland-2020-report
+      location: report
+      quote: "In addition, Intake24 scored well through the System Usability Scale with a classification of 71.5 and ‘good’, comparing favourably to other online 24-hour recall tools [9] [10]."
+    - cite: rowland-2020-report
+      location: report
+      quote: "The average score for Intake24 based on all respondents completing the SUS questions (n=742) was 71.5, which is classed as ‘good’ [46]."
+    - cite: mackenzie-2022
+      location: full text
+      quote: "On average, participants had 15.8, 95% CI [−19.8, −11.9] fewer perceived problems using INTAKE24© which was 1.9× fewer compared to ASA24 ® p < 0.001."
+    - cite: mackenzie-2022
+      location: full text
+      quote: "Of the participants, 68% reported a preference for INTAKE24© over ASA24®."
+  confirm: >-
+    The SUS score of 83 comes from 20 young people in the last of four development rounds
+    (80 in total); the 71.5 comes from a national survey pilot and is the better figure for adults.
+    The two studies differ in population and setting, so present them as separate results, not a
+    range. In the pilot, adults over 65 gave the lowest score (67.7).
+
+- id: portion-photos
+  label: Portion photographs
   order: 8
   home: false
-  source_status: tbc
+  source_status: sourced
   statement: >-
-    {{tbc:number of studies}} studies in {{tbc:number of countries}} countries;
-    {{tbc:number of recalls collected}} recalls collected; 18 listed publications, the most recent
-    from 2022.
+    The food photographs used for portion sizes were built from portion sizes in the UK National
+    Diet and Nutrition Surveys {{cite:foster-2014-report}}. Tested against 4-day weighed food
+    diaries kept for 313 children aged 18 months to 16 years, mean portion estimates were within 7%
+    of the weighed amounts {{cite:foster-2017}}.
+  quotes:
+    - cite: foster-2014-report
+      location: report
+      quote: "The portion size of the foods reported is estimated using a series of food photographs. These have been developed based on the portion sizes of foods reported in the UK National Diet and Nutrition Surveys and have been extensively validated in both a feeding study and a relative validation against 4-day weighed intakes."
+    - cite: foster-2017
+      location: abstract
+      quote: "Mean estimates of portion size consumed were within 7% of the weight of food recorded in the weighed food diary."
+    - cite: foster-2017
+      location: full text
+      quote: "Total 411 379 313 (83%)"
+  closes: >-
+    The portion-photo conflict (313 and 7% against 300 and 5%). The paper reports 313 children
+    completing and a recruitment target of 300; no source for 5% was found.
+  confirm: >-
+    The 2017 paper tests the printed Young Person's Food Atlas, not the Intake24 screens. The team
+    should confirm which Intake24 photo sets come from the atlas, and whether newer sets (adult
+    portions, other countries) have been tested.
+
+- id: portion-vs-models
+  label: Portion photographs against food models
+  order: 9
+  home: false
+  source_status: sourced
+  statement: >-
+    In 70 pupils aged 11 to 12, energy intake estimated with Intake24's portion photographs was 1%
+    lower on average than with 3D food models, and mean intakes of all nutrients were within 6%
+    {{cite:bradley-2021}}.
+  quotes:
+    - cite: bradley-2021
+      location: abstract
+      quote: "Intake24 provided estimates of energy intake that were 1% lower on average than estimates of energy intake using the food models. Mean intakes of all macro and micronutrients using Intake24 were within 6% of the food model estimates."
+  confirm: Sourced. A comparison of two estimation aids, so it shows agreement, not accuracy.
+
+- id: field-test
+  label: Field test
+  order: 10
+  home: false
+  source_status: sourced
+  statement: >-
+    Field tested with past Scottish Health Survey participants aged 11 and over; 230 people
+    completed at least one recall. Over 80% found it easy to follow and understand, 57% enjoyed
+    using it, and over 75% said it captured their intake accurately {{cite:rowland-2018}}.
+  quotes:
+    - cite: rowland-2018
+      location: full text
+      quote: "Over 67% of answers disagreed that the system was unnecessarily complex or had too many inconsistencies and over 80% agreed that the system was easy to follow and understand."
+    - cite: rowland-2018
+      location: full text
+      quote: "Users also found Intake24 enjoyable to use, with 57% of answers agreeing with the statement ‘I enjoyed using Intake24′ and just 9% disagreeing with this statement ( Figure 2 )."
+    - cite: rowland-2018
+      location: full text
+      quote: "More than 75% of answers agreed that Intake24 accurately captured dietary intakes and 79% of answers agreed that Intake24 could be completed in a reasonable time."
+  closes: >-
+    The field-test conflict. The About page's "88% easy and enjoyable, 71% captured their diet"
+    appears in no source found; the paper's figures should replace it.
+  confirm: >-
+    Ask the team where 88% and 71% came from (perhaps the 2016 report, whose link is broken) before
+    dropping them.
+
+- id: survey-participation
+  label: Taking part in a national survey
+  order: 11
+  home: false
+  source_status: sourced
+  statement: >-
+    In a pilot inside the Scottish Health Survey, 72.3% of eligible respondents agreed to use
+    Intake24 and 79.1% of those completed at least one recall {{cite:rowland-2020-report}}. In the
+    first year of the UK National Diet and Nutrition Survey with Intake24, 81% of participants who
+    completed one recall went on to complete all four {{cite:phe-2021-ndns-stage1}}.
+  quotes:
+    - cite: rowland-2020-report
+      location: report
+      quote: "The mean response rate was 44.1% of the eligible SHeS sample. Less than 3 in 4 (72.3%) of the eligible SHeS sample consented to take part in Intake24. Of these, around 1 in 5 (20.9%) failed to complete one recall, and after completing one recall, less than 1 in 4 (22.7%) did not complete their second recall."
+    - cite: phe-2021-ndns-stage1
+      location: report
+      quote: "467 (81%) completed all 4 recalls, 14 (2%) completed a total of 3 recalls, 33 (6%) completed 2 recalls only and 60 (10%) completed one recall only."
+  confirm: >-
+    79.1% is 100% minus the report's 20.9%, as the build notes already use it. Only 44.1% of the
+    eligible sample completed two or more recalls, and the year-12 NDNS figures cover 574 people
+    before COVID-19 stopped fieldwork; keep these caveats next to the numbers.
+
+- id: localisation
+  label: Adapted for other countries
+  order: 12
+  home: false
+  source_status: sourced
+  statement: >-
+    Published adaptations exist for Australia {{cite:whitton-2024}}, New Zealand
+    {{cite:mackay-2025}}, South Asia (Bangladesh, India, Pakistan and Sri Lanka)
+    {{cite:bhagtani-2025}} and Fiji {{cite:webster-2023}}. Protocols describe versions for Malaysia
+    {{cite:nik-2026}} and Brazil {{cite:buss-2026}}.
+  quotes:
+    - cite: whitton-2024
+      location: full text
+      quote: "Participants received a personalized weblink via email to access Intake24-Australia [ 36 ] and were asked to complete the 24HR by the end of the day."
+    - cite: mackay-2025
+      location: abstract
+      quote: "Intake24, an automated United Kingdom tool, was selected and modified for use in New Zealand in 2023."
+    - cite: bhagtani-2025
+      location: abstract
+      quote: "The South Asia Intake24 food database included 2283 items and demonstrated good coverage of foods consumed across SAB regions."
+    - cite: webster-2023
+      location: full text
+      quote: "This was adapted for Fiji from the New Zealand food composition database, by including nutrient information from the top 100 most consumed foods in Fiji, which came from the National Nutrition Survey and discussions with key stakeholders [ 17 ]."
+    - cite: nik-2026
+      location: abstract
+      quote: "This paper aims to describe a protocol for the development and relative validation of Intake24 Malaysia (Intake24-MY) for the Malaysian population."
+    - cite: buss-2026
+      location: title
+      quote: "Cross-Cultural Adaptation and Relative Validation of Intake24 Brazil: A Multicenter Study Protocol"
+  confirm: >-
+    Compare with the site's country table (databases.yaml), which has a known conflict. "Abu Dhabi
+    Food Intake24" (UAE, 2026) is left out: the paper treats it as a separate app from the UK
+    Intake24, and the owner decided to exclude it. Studies also ran in Denmark, Portugal,
+    China and India (Delhi schools), but none of those papers describes a localised food database,
+    and the Delhi study matched foods to UK food tables.
+
+- id: running-cost
+  label: Cost and licence
+  order: 13
+  home: false
+  source_status: sourced
+  statement: >-
+    The evaluation for the UK National Diet and Nutrition Survey concluded that Intake24 "is more
+    cost efficient and scalable than the food diary method" {{cite:ohid-2025-ndns-stage3}}. A New
+    Zealand review of online recall tools found Intake24 charges no licence fee
+    {{cite:follong-2024}}.
+  quotes:
+    - cite: ohid-2025-ndns-stage3
+      location: report
+      quote: "The Intake24 method is more cost efficient and scalable than the food diary method. The evaluation has shown that the new method is compatible with NDNS requirements."
+    - cite: follong-2024
+      location: full text
+      quote: "Both ASA24 and Intake24 charge no licence fee, while Myfood24 has an annual licence fee and an additional fee per anticipated use of the system (e.g. based on the number of participants, recalls and time points)."
+  confirm: >-
+    No paper gives a cost figure. "No licence fee" is a third party's description; the team must
+    confirm it matches the access and cost model, which is still TBC on the site.
+
+- id: omitted-foods
+  label: Prompts for forgotten foods
+  order: 14
+  home: false
+  source_status: sourced
+  statement: >-
+    A recommender built from past recalls reminds people of foods they may have forgotten. In two
+    studies it caught more omitted foods than prompts written by nutritionists, though with lower
+    precision {{cite:osadchiy-2019-abstract}}.
+  quotes:
+    - cite: osadchiy-2019-abstract
+      location: abstract
+      quote: "The results of our studies demonstrate that the recommender system is able to capture a higher number of foods omitted by respondents of online dietary surveys than prompts hand-coded by nutritionists. However, the considerably lower precision of generated prompts indicates an opportunity for further improvement of the system."
+  confirm: >-
+    Abstract only; the full ESWA paper was not reachable. The team should confirm the recommender
+    is what the live survey uses for associated-food prompts.
+
+- id: older-adults
+  label: Older adults
+  order: 15
+  home: false
+  source_status: sourced
+  statement: >-
+    91 UK adults aged 65 to 87 rated Intake24's ease of use at 7.8 out of 10
+    {{cite:kelly-2022}}.
+  quotes:
+    - cite: kelly-2022
+      location: conference abstract
+      quote: "The average ease of use rating out of 10 (with 10 being the highest) for eNutri and Intake24 were 7.6 (SD± 1.9) and 7.8 (SD± 1.9) respectively."
+  confirm: >-
+    Pair with the limitations: in the New Zealand usability study older adults gave lower
+    ease-of-use scores (mean 3.0, against 3.8 for all participants), and most of the help that 12
+    of 37 participants needed went to children and older adults {{cite:follong-2024b}}. In the
+    Scottish pilot, adults over 64 were less likely to agree to take part {{cite:rowland-2020-report}}.

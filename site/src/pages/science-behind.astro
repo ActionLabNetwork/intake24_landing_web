@@ -15,6 +15,7 @@ import beans from '../assets/science/beans-log-scale.png';
 import { citeOrder } from '../lib/rich';
 
 const evidence = (await getCollection('evidence')).sort((a, b) => a.data.order - b.data.order);
+const limitations = (await getCollection('limitations')).sort((a, b) => a.data.order - b.data.order);
 
 // Order of first citation in the body text below the summary.
 const bodyCites = [
@@ -23,8 +24,13 @@ const bodyCites = [
 	'preece-2015', 'brooke-1996', 'jaaskelainen-2010', 'simpson-2017',
 	'nelson-1998', 'gregory-1995', 'gregory-2000', 'henderson-2002', 'nelson-1994', 'foster-2008', 'foster-2017',
 ];
-const refs = [...new Set([...citeOrder(evidence.map((e) => e.data.statement)), ...bodyCites])];
-const portion = evidence.find((e) => e.id === 'portion-photos')!;
+const refs = [
+	...new Set([
+		...citeOrder(evidence.flatMap((e) => [e.data.statement, ...(e.data.other_values ?? []).map((v) => v.where)])),
+		...citeOrder(limitations.map((l) => l.data.text)),
+		...bodyCites,
+	]),
+];
 ---
 
 <Base
@@ -46,6 +52,7 @@ const portion = evidence.find((e) => e.id === 'portion-photos')!;
 		<Toc
 			items={[
 				{ id: 'results', label: 'Summary of results' },
+				{ id: 'limits', label: 'Limitations of the published evidence' },
 				{ id: 'recall', label: 'What is dietary recall?' },
 				{ id: 'design', label: 'An evidence-based design process' },
 				{ id: 'portions', label: 'Portion size images' },
@@ -65,7 +72,36 @@ const portion = evidence.find((e) => e.id === 'portion-photos')!;
 										<Rich text={data.statement} refs={refs} />
 									</p>
 									{data.conflicts && <Conflict conflicts={data.conflicts} />}
+									{data.other_values && (
+										<ul class="others" aria-label={`Other published figures: ${data.label.toLowerCase()}`}>
+											{data.other_values.map((v) => (
+												<li>
+													{v.value} <span class="where">(<Rich text={v.where} refs={refs} />)</span>
+												</li>
+											))}
+										</ul>
+									)}
 								</div>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section aria-labelledby="limits" class="limits">
+				<h2 id="limits" class="rule-top">Limitations of the published evidence</h2>
+				<p class="lede">
+					These results come from the same papers as the ones above and qualify them. Read them before you plan sample sizes or
+					the number of recalls per person.
+				</p>
+				<ul class="ruled">
+					{
+						limitations.map(({ data }) => (
+							<li>
+								<span class="k">{data.label}</span>
+								<p>
+									<Rich text={data.text} refs={refs} />
+								</p>
 							</li>
 						))
 					}
@@ -261,7 +297,6 @@ const portion = evidence.find((e) => e.id === 'portion-photos')!;
 						energy intake was under-estimated by 3% on average, protein and fat by 5%, and carbohydrate by 2%. Wide limits of
 						agreement for all nutrients show low precision at the individual level.
 					</p>
-					<Conflict title="sample size and agreement in the weighed-diary study" conflicts={portion.data.conflicts!} />
 				</section>
 			</div>
 
@@ -277,6 +312,21 @@ const portion = evidence.find((e) => e.id === 'portion-photos')!;
 	}
 	.prose {
 		margin-top: 56px;
+	}
+	.limits {
+		margin-top: 56px;
+	}
+	.lede {
+		max-width: var(--measure);
+	}
+	.others {
+		margin: 8px 0 0;
+		padding-left: 1.1em;
+		font-size: 0.875rem;
+		color: var(--ink-2);
+	}
+	.others .where {
+		color: var(--ink-2);
 	}
 	.beans {
 		margin: 24px 0;

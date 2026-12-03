@@ -1,0 +1,74 @@
+# What the published evidence does not show, from design-review/evidence/README.md (2026-12-03).
+# Shown on Science behind next to the results each one qualifies. `text` is rich.
+- id: under-reporting
+  label: Energy under-reporting
+  order: 1
+  text: >-
+    Against doubly labelled water, UK adults aged 40 to 65 under-reported energy by about 25%
+    {{cite:foster-2019}}. Under-reporting was larger at 40 (42.6%) than at 60 (18.7%), and the
+    correlation with true energy use was 0.69 in people of normal weight against 0.23 with
+    overweight and 0.17 with obesity. In the NDNS sub-study, reported intake ranged from 60% of
+    expenditure in men aged 16 to 49 to 84% in boys aged 4 to 10 {{cite:ohid-2023-ndns-stage2}}.
+- id: individual-precision
+  label: Precision for one person
+  order: 2
+  text: >-
+    Limits of agreement for energy ran from −49% to +93% against interviews {{cite:bradley-2016}}
+    and about ±50% against weighed intake {{cite:whitton-2024}}. The feeding study also found low
+    intakes over-estimated and high intakes under-estimated, and protein, fibre, potassium, iron and
+    folate estimated below true intake.
+- id: reliability
+  label: Repeat recalls
+  order: 3
+  text: >-
+    A single recall had an intra-class correlation of 0.35 for energy, rising to 0.52 for pairs of
+    recalls {{cite:foster-2019}}. Studies need more than one recall per person.
+- id: teenagers
+  label: Teenagers
+  order: 4
+  text: >-
+    In the NDNS, 40% of recalls by 11 to 18 year olds took under 10 minutes, against 8% for adults
+    over 65, and 24% of their recall days had fewer than 10 foods, against 14% of diary days. The
+    report reads this as possible extra under-reporting in this age group
+    {{cite:ohid-2025-ndns-stage3}}.
+- id: taking-part
+  label: Taking part
+  order: 5
+  text: >-
+    In the Scottish Health Survey pilot, adults over 64 were less likely to consent, and children
+    aged 11 to 15 and adults aged 16 to 24 were least likely to complete two recalls. Only 44.1% of
+    the eligible sample completed two or more recalls {{cite:rowland-2020-report}}. In the field
+    test, completion differed by area deprivation {{cite:rowland-2018}}.
+- id: help-needed
+  label: Older adults and help
+  order: 6
+  text: >-
+    In New Zealand testing, older adults gave lower ease-of-use scores than the group as a whole,
+    and 12 of 37 participants needed help, mostly children and older adults {{cite:follong-2024b}}.
+    In a beetroot juice trial with older adults, 19 of 50 found Intake24 difficult
+    {{cite:babateen-2021}}, and a gestational diabetes trial reported the diet tool was
+    "particularly poorly completed" {{cite:parsons-2022}}.
+- id: finding-foods
+  label: Finding foods
+  order: 7
+  text: >-
+    Search is the most common complaint. 24 of 37 New Zealand participants had trouble with it
+    {{cite:follong-2024b}}, and 10% of NDNS recalls had at least one food the participant could not
+    find {{cite:ohid-2025-ndns-stage3}}.
+- id: survey-continuity
+  label: Survey time trends
+  order: 8
+  text: >-
+    The NDNS found step changes when it moved from the paper diary to Intake24, including 1.1 fewer
+    5 A Day portions a day in adults aged 19 to 64, and could not continue its time trends across
+    the change {{cite:roberts-2026}}{{cite:ohid-2025-ndns-stage3}}.
+- id: untested-adaptations
+  label: Country versions without accuracy data
+  order: 9
+  text: >-
+    The South Asia evaluation reported quality checks but no comparison with another method; its
+    recalls were taken by interviewers using an English interface, translating into regional
+    languages as needed {{cite:bhagtani-2025}}. In New Zealand, agreement between Intake24 and
+    urinary sodium and potassium in 27 children was "poor" {{cite:eyles-2018}}, and a 2025 pilot
+    found recalled energy about 15% below energy use estimated from an accelerometer
+    {{cite:lee-2025}}. No accuracy study was found for the Fiji version.

@@ -10,18 +10,39 @@ import { z } from 'astro/zod';
 
 const link = z.enum(['ok', 'broken', 'none']);
 
-/** Intake24's own papers, reports and abstracts, as listed on the Publications page. */
+/**
+ * Published research on Intake24, listed on the Publications page: papers about the tool (`about`),
+ * studies that used it (`used`) and precursor work (`formative`).
+ */
+const tags = z.array(z.string()).default([]);
 const publications = defineCollection({
 	loader: file('src/content/publications.yaml'),
 	schema: z.object({
-		category: z.enum(['paper', 'report', 'abstract', 'formative']),
+		group: z.enum(['about', 'used', 'formative']),
 		authors: z.string(),
 		title: z.string(),
 		details: z.string(),
 		year: z.number().int(),
 		url: z.url().optional(),
+		doi: z.string().optional(),
+		/** What was read: full text, abstract only, title only and so on. */
+		text_read: z.string().optional(),
+		topics: tags,
+		research_areas: tags,
+		population_groups: tags,
+		countries: tags,
+		design_type: z.string().optional(),
 		/** `broken`: the published link returned 404 when checked; shown as TBC. */
 		link: link.default('ok'),
+	}),
+});
+
+/** What the published evidence does not show, shown next to the results on Science behind. */
+const limitations = defineCollection({
+	loader: file('src/content/limitations.yaml'),
+	schema: z.object({
+		label: z.string(),
+		text: z.string(), // rich
 		order: z.number(),
 	}),
 });
@@ -122,6 +143,13 @@ const evidence = defineCollection({
 			statement: z.string(), // rich
 			source_status: z.enum(['sourced', 'tbc', 'conflict']),
 			conflicts: z.array(z.object({ value: z.string(), where: z.string() })).optional(),
+			/** Other published figures for the same measure; `where` is rich. */
+			other_values: z.array(z.object({ value: z.string(), where: z.string() })).optional(),
+			/** The sentences each figure rests on, copied from the source; `location`: abstract, full text, report. */
+			quotes: z.array(z.object({ cite: z.string(), location: z.string(), quote: z.string() })).default([]),
+			/** The build-notes gap this claim closes, and who should confirm it before use. */
+			closes: z.string().optional(),
+			confirm: z.string().optional(),
 			home: z.boolean().default(false),
 			order: z.number(),
 		})
@@ -183,6 +211,7 @@ const researchers = defineCollection({
 export const collections = {
 	publications,
 	literature,
+	limitations,
 	timeline,
 	team,
 	instances,

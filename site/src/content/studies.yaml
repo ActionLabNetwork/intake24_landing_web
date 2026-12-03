@@ -12,7 +12,7 @@
   name: Malay, Mandarin and Tamil versions
   country: Malaysia
   partners: Monash Malaysia
-  tbc: validation status
+  tbc: whether validation fieldwork has started (protocol published 2026, no results yet)
   order: 2
 - id: south-asia-biobank
   year: '2019'

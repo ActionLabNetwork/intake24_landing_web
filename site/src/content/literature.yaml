@@ -1,4 +1,5 @@
 # Other literature cited on the Science behind page, carried over from the Vue site.
+# Works that are also in publications.yaml (foster-2008) live there only.
 - id: holmes-2008
   authors: Holmes B, Dick K, Nelson M
   title: "A comparison of four dietary assessment methods in materially deprived households in England"
@@ -75,8 +76,3 @@
   title: "Food photography I: the perception of food portion size from photographs"
   details: "British Journal of Nutrition. 1994 Nov;72(5):649-63"
   year: 1994
-- id: foster-2008
-  authors: Foster E, Matthews JN, Lloyd J, Marshall L, Mathers JC, Nelson M, Barton KL, Wrieden WL, Cornelissen P, Harris J, Adamson AJ
-  title: "Children's estimates of food portion size: the development and evaluation of three portion size assessment tools for use with children"
-  details: "British Journal of Nutrition. 2008 Jan;99(1):175-84"
-  year: 2008

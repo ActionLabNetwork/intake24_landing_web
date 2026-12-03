@@ -16,6 +16,7 @@ import { citeOrder } from '../lib/rich';
 import { DEMO_HREF, FOR_RESEARCHERS_HREF, VIDEO_HREF } from '../lib/site';
 
 const evidence = (await getCollection('evidence')).filter((e) => e.data.home).sort((a, b) => a.data.order - b.data.order);
+const publicationCount = (await getCollection('publications')).filter((p) => p.data.group !== 'formative').length;
 const highlights = (await getCollection('studies')).filter((s) => s.data.highlight).sort((a, b) => a.data.order - b.data.order);
 const databases = (await getCollection('databases')).sort((a, b) => a.data.order - b.data.order);
 const dbNames = (status: string) => databases.filter((d) => d.data.status === status).map((d) => d.data.name);
@@ -76,7 +77,7 @@ const refs = citeOrder([...evidence.map((e) => e.data.statement), ...reasons.map
 				}
 			</ul>
 			<p class="more">
-				<a href="/science-behind#results">All results, including figures that sources give differently</a>
+				<a href="/science-behind#results">All results and their limitations</a> · <a href="/science-behind/publications">All {publicationCount} publications</a>
 			</p>
 		</section>
 		<PortionLadder number={1} />
