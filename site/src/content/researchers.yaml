@@ -104,8 +104,7 @@
   blocks:
     - p: >-
         Passwords must be at least 10 characters with an upper-case letter, a lower-case letter and a number,
-        and are stored only as salted hashes. Repeated sign-in and password-reset attempts are slowed down, and
-        login forms are protected by a CAPTCHA.
+        and are stored only as salted hashes. Login forms are protected by a CAPTCHA.
     - answer: records
     - p: >-
         Researchers can turn on multi-factor authentication from their profile, using a security key, a device

@@ -38,15 +38,13 @@
 
 - id: records
   question: 4
-  title: How long sign-in and export records are kept
+  title: How long we keep records of account activity
   label: Suggested
   status: leadership-to-confirm
   answer: >-
-    We keep the record of every sign-in and every data export for 2 years, and can share the records for your
-    survey's accounts on request.
-  decide: >-
-    Agree 2 years. It covers the 12-month study retention with a year to spare for a late investigation, and
-    limits how long IP addresses are held.
+    We keep records of account activity for 2 years, and can share the records for your survey's accounts on
+    request.
+  decide: Agree 2 years, which covers the 12-month study retention with a year to spare.
   order: 3
 
 - id: setup-time
@@ -78,24 +76,20 @@
 
 - id: patching
   question: 21
-  title: Keeping the service's servers up to date
+  title: How we keep the service up to date
   label: Suggested
   status: leadership-to-confirm
-  answer: >-
-    AWS secures and patches the servers the application runs on. We apply security updates to the parts we
-    manage ourselves within 30 days of their release.
-  decide: Agree the 30-day period for applying security updates.
+  answer: We apply security updates to the service within 30 days of their release.
+  decide: Agree the 30-day period.
   order: 6
 
 - id: monitoring
   question: 22
-  title: Checking the service is working
+  title: How we monitor the service
   label: Verified
   status: leadership-to-confirm
-  answer: >-
-    The service keeps application logs for investigating problems, and an automated check signs in and loads a
-    test survey after every update.
-  decide: Decide whether automatic outage alerts must be in place before this page is published.
+  answer: We check that the service works after every update.
+  decide: Agree how the team monitors the service before this page is published.
   order: 7
 
 - id: incident-report
