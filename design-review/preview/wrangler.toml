@@ -1,0 +1,12 @@
+# Preview shell for the intake24.app redesign: the start page (branch main) and the review
+# page with its Pages Functions. The two designs deploy to the same project as branches
+# direction-a and hallmark; see README.md. Cloudflare Access protects every address.
+name = "intake24-redesign-preview"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "intake24-redesign-review"
+database_id = "b36fe0fc-5247-434a-84f0-4bcefe8fe170"
+migrations_dir = "migrations"

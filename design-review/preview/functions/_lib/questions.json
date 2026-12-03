@@ -1,0 +1,74 @@
+[
+	{
+		"id": "backups",
+		"question": 1,
+		"title": "Backups and restoring data",
+		"label": "Verified",
+		"answer": "The study database can be restored to any moment in the previous 24 hours. Before each planned maintenance window we also keep a separate copy of the database as a restore point.",
+		"decide": "Keep the 24-hour restore window or raise it to 7 days, so a problem found after a weekend can still be rolled back. Also decide whether a full restore of the live service must be tested before this page is published."
+	},
+	{
+		"id": "retention",
+		"question": 2,
+		"title": "How long study data is kept, and deletion",
+		"label": "Suggested",
+		"answer": "We keep your study's data in Intake24 for 12 months after your survey's end date. Before deleting it, we email the lead researcher and wait 30 days for a reply. You can ask us to delete your data earlier at any time. After deletion, the data stays in our restore history for up to 24 hours and is then gone; copies kept as restore points are deleted within 12 months.",
+		"decide": "Agree the 12-month retention period, the 30-day notice and the 12-month limit on restore-point copies."
+	},
+	{
+		"id": "records",
+		"question": 4,
+		"title": "How long we keep records of account activity",
+		"label": "Suggested",
+		"answer": "We keep records of account activity for 2 years, and can share the records for your survey's accounts on request.",
+		"decide": "Agree 2 years, which covers the 12-month study retention with a year to spare."
+	},
+	{
+		"id": "setup-time",
+		"question": 8,
+		"title": "Time from onboarding pack to a survey ready to test",
+		"label": "Suggested",
+		"answer": "Allow 10 working days from a complete onboarding pack (form, ethics approval, data management plan and, for funded projects, a signed agreement) to a survey ready for your testing. Signing the agreement takes extra time that depends on both institutions. Studies that need new foods, translations or questions take longer, and we give you a date once we have seen your requirements.",
+		"decide": "Agree 10 working days, or 5 working days for studies that use an existing food database and the standard recall."
+	},
+	{
+		"id": "fees",
+		"question": 9,
+		"title": "Agreements and hosting fees",
+		"label": "Suggested",
+		"answer": "Student projects need no agreement and pay no hosting fee. Externally funded projects sign a research services agreement with the Monash Faculty of IT Research Services and pay AUD 95 per month. Data processing terms can be tailored in that agreement.",
+		"decide": "Confirm the fee and the agreement rules are current, and decide what student projects get in writing in place of an agreement."
+	},
+	{
+		"id": "updates",
+		"question": 21,
+		"title": "How we keep the service up to date",
+		"label": "Suggested",
+		"answer": "We apply security updates to the service within 30 days of their release.",
+		"decide": "Agree the 30-day period."
+	},
+	{
+		"id": "monitoring",
+		"question": 22,
+		"title": "How we monitor the service",
+		"label": "Verified",
+		"answer": "We check that the service works after every update.",
+		"decide": "Agree how the team monitors the service before this page is published."
+	},
+	{
+		"id": "incident-report",
+		"question": 23,
+		"title": "Handling an incident and reporting on it",
+		"label": "Suggested",
+		"answer": "A suspected breach of study data is handled the same working day. Affected research teams receive a written incident report within 10 working days of the incident being contained.",
+		"decide": "Agree same-day handling and the 10-working-day report, and name the role that leads incident response."
+	},
+	{
+		"id": "breach-notice",
+		"question": 24,
+		"title": "How quickly we tell you about a breach",
+		"label": "Suggested",
+		"answer": "If we confirm a breach involving your study's data, we tell your lead researcher within 72 hours of confirming it and help you meet your institution's own notification duties.",
+		"decide": "Agree 72 hours, or \"as soon as practicable and no later than 5 business days\". Also check which privacy law applies to Monash for this data, so the page can name it."
+	}
+]

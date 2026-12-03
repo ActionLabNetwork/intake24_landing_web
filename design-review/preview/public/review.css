@@ -1,0 +1,21 @@
+body { font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1b; max-width: 46rem; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.5rem 0; }
+h2 { font-size: 1.35rem; margin-top: 2.5rem; padding-top: 0.75rem; border-top: 2px solid #1d1d1b; }
+h3 { font-size: 1.1rem; margin: 0 0 0.25rem; }
+a { color: #a93c0c; }
+.item { margin: 1.5rem 0; padding: 1rem 1.1rem; border: 1px solid #cfc8c2; border-radius: 6px; scroll-margin-top: 1rem; }
+.item:target { outline: 3px solid #1f5a8a; outline-offset: 2px; }
+.meta { margin: 0 0 0.6rem; font-size: 0.9rem; color: #4a423d; }
+.tag { display: inline-block; margin-right: 0.4rem; padding: 0 0.4rem; border-left: 3px solid #1f5a8a; background: #e8f0f7; color: #1f5a8a; font-weight: 600; }
+blockquote { margin: 0 0 0.75rem; padding: 0.5rem 0.9rem; border-left: 3px solid #cfc8c2; background: #f6f4f2; }
+label { display: block; font-weight: 600; margin-top: 0.5rem; }
+label.inline { display: inline-block; font-weight: 400; margin-right: 1rem; }
+fieldset { border: 0; margin: 0.25rem 0 0; padding: 0; }
+legend { font-weight: 600; padding: 0; }
+textarea { box-sizing: border-box; width: 100%; margin-top: 0.3rem; padding: 0.5rem; font: inherit; border: 1.5px solid #6b625c; border-radius: 4px; }
+textarea:focus, input:focus-visible, button:focus-visible { outline: 3px solid #a93c0c; outline-offset: 2px; }
+.when, .note { font-size: 0.85rem; color: #4a423d; margin: 0.3rem 0 0; }
+.saved { padding: 0.6rem 0.9rem; background: #e6f2e8; border-left: 4px solid #2e7a3d; }
+.actions { position: sticky; bottom: 0; padding: 0.75rem 0; background: #fff; border-top: 1px solid #cfc8c2; }
+button { font: 600 1rem system-ui, sans-serif; padding: 0.7rem 1.4rem; border: 0; border-radius: 6px; background: #1d1d1b; color: #fff; cursor: pointer; }
+.back { margin: 0; font-size: 0.9rem; }

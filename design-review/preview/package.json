@@ -1,0 +1,15 @@
+{
+  "name": "intake24-redesign-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/questions.mjs",
+    "dev": "node scripts/questions.mjs && wrangler pages dev",
+    "deploy": "node scripts/questions.mjs && wrangler pages deploy --branch main"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250124.0",
+    "wrangler": "4.170.0",
+    "yaml": "^2.9.1"
+  }
+}
