@@ -74,7 +74,7 @@
     place of an agreement.
   order: 5
 
-- id: patching
+- id: updates
   question: 21
   title: How we keep the service up to date
   label: Suggested

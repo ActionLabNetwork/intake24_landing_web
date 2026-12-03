@@ -114,7 +114,7 @@
         All traffic between browsers and the service is encrypted with HTTPS, and the application's own
         connections to its database are encrypted too. The service sends email only when someone takes an
         action, such as a password reset or a researcher sending participant invitations.
-    - answer: patching
+    - answer: updates
     - answer: monitoring
 
 - id: incidents
