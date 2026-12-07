@@ -61,6 +61,22 @@ Site-wide links (demo, support email, toolkit pages) are in `src/lib/site.ts`.
 - Images go through `astro:assets` and are written as WebP with width and height set. The one exception is the looping recall clip, `public/media/recall-portion.webp` (an animated WebP made from demo-survey screenshots with `img2webp`), which `Phone` serves through `<picture>` only when the visitor has not asked for reduced motion.
 - The usage map (`UsageMap`, `src/lib/world-map.ts`) is projected at build time from Natural Earth 1:110m data (`world-atlas`, public domain) with `d3-geo` and `topojson-client`. These are dev dependencies; the page gets a static SVG and no script.
 
+### Title band variants for review
+
+The title band (`PageBand`) has three alternative treatments, chosen at build time with `INTAKE24_HERO`, for the owner to compare with the orange field. Unset, the band stays orange. Any other value fails the build.
+
+| `INTAKE24_HERO` | Field | Orange is used for | Primary button |
+|---|---|---|---|
+| `white` | White | A 6px top rule | Deep orange `#BD430F`, white text (5.3:1) |
+| `peach` | `#FDEDE6`, 12% brand orange | Deep-orange rule over the metadata | Ink, white text |
+| `edge` | White | The left margin beside the band; a 16px top strip below 1100px | Ink, white text |
+
+```sh
+INTAKE24_HERO=peach pnpm build:draft
+```
+
+The comparison is in `../design-review/hero-variants/`. Once one is chosen, make it the default in `src/styles/global.css` and remove the switch from `src/lib/site.ts` and `src/layouts/Base.astro`.
+
 ## Deploying to intake24.app
 
 intake24.app is served from an S3 bucket behind CloudFront. Deploying is a static upload of `dist/` to that bucket, plus two one-off changes to the distribution, which today maps every path to `index.html` with status 200:

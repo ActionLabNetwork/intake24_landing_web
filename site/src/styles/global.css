@@ -6,6 +6,8 @@
 	--orange: #ee672d; /* brand fill; dark text only on it (5.7:1) */
 	--orange-ink: #a93c0c; /* orange text and links on white (6.3:1) */
 	--orange-wash: #fce3d6; /* target highlight */
+	--orange-deep: #bd430f; /* brand deep: white text on it 5.3:1 */
+	--peach: #fdede6; /* 12% brand orange on white: ink 16:1, --orange-ink 5.5:1, --orange-deep 4.6:1 */
 	--ink: #1a1410;
 	--ink-2: #4a423d; /* secondary text, 9.6:1 on white */
 	--rule: #d9d3ce;
@@ -382,6 +384,65 @@ pre code {
 }
 .meta dd {
 	margin: 0;
+}
+
+/* Title band variants for review (INTAKE24_HERO, see README). Same layout and content; the
+   orange leaves the text field. Contrast on white and peach is in the token comments above. */
+[data-hero] .band :focus-visible {
+	outline-color: var(--ink);
+	box-shadow: none;
+}
+[data-hero] .band a:not(.btn) {
+	color: var(--orange-ink);
+}
+[data-hero] .band .meta div {
+	border-bottom-color: var(--rule);
+}
+
+/* white: orange as a top rule and on the primary action */
+[data-hero='white'] .band {
+	background: var(--paper);
+	border-top: 6px solid var(--orange);
+	border-bottom: 1px solid var(--rule);
+}
+[data-hero='white'] .band .btn-ink {
+	background: var(--orange-deep);
+}
+[data-hero='white'] .band .btn-ink:hover {
+	background: var(--orange-ink);
+}
+
+/* peach: a tint of the brand orange, deep-orange rules */
+[data-hero='peach'] .band {
+	background: var(--peach);
+}
+[data-hero='peach'] .band .meta {
+	border-top-color: var(--orange-deep);
+}
+[data-hero='peach'] .band .meta div {
+	border-bottom-color: rgb(189 67 15 / 0.28);
+}
+
+/* edge: the orange fills the left margin beside a white field; a top strip below 1100px */
+[data-hero='edge'] .band {
+	position: relative;
+	background: var(--paper);
+	border-bottom: 1px solid var(--rule);
+}
+[data-hero='edge'] .band::before {
+	content: '';
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: max(24px, calc(max(0px, (100% - var(--wrap)) / 2) + var(--gutter) - 32px));
+	background: var(--orange);
+}
+@media (max-width: 1100px) {
+	[data-hero='edge'] .band {
+		border-top: 16px solid var(--orange);
+	}
+	[data-hero='edge'] .band::before {
+		content: none;
+	}
 }
 
 /* Page body */

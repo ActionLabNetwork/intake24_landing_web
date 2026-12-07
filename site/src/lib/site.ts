@@ -1,6 +1,18 @@
 /** True in `astro dev` and in `pnpm build:draft`. Draft output shows TBC placeholders and is not indexed. */
 export const isDraft = import.meta.env.DEV || process.env.INTAKE24_DRAFT === '1';
 
+/**
+ * Review previews only: the title band treatment, from INTAKE24_HERO at build time. Unset keeps the
+ * full orange field. `white`: white field, orange top rule and deep-orange primary button. `peach`: pale
+ * peach field with deep-orange accents. `edge`: white field with the orange moved to the left margin.
+ */
+const HERO_VARIANTS = ['white', 'peach', 'edge'] as const;
+const hero = process.env.INTAKE24_HERO || undefined;
+if (hero && !(HERO_VARIANTS as readonly string[]).includes(hero)) {
+	throw new Error(`INTAKE24_HERO must be one of ${HERO_VARIANTS.join(', ')}; got "${hero}"`);
+}
+export const heroVariant = hero as (typeof HERO_VARIANTS)[number] | undefined;
+
 export const SUPPORT_EMAIL = 'support@intake24.com';
 export const PLAN_STUDY_HREF = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Planning a study with Intake24')}`;
 /** "Plan a study with the team" leads to the For researchers page, which ends with the email link. */
